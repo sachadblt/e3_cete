@@ -1,11 +1,13 @@
 public class Coordonnees {
 
 
-/**
- * La classe Coordonnees représente les coordonnées (i,j) d'une Carte sur la Table
- * ou i représenta la ligne et j la colonne
- * Cette classe est utilisée uniquement pour intéragir avec l'utilisateur
- *  */
+    /**
+     * La classe Coordonnees représente les coordonnées (i,j) d'une Carte sur la Table
+     * ou i représenta la ligne et j la colonne
+     * Cette classe est utilisée uniquement pour intéragir avec l'utilisateur
+     */
+    private int i;
+    private int j;
 
 
     /**
@@ -13,7 +15,8 @@ public class Coordonnees {
      * Action : Construit des Coordonnées ayant x comme numéro de ligne et y comme numéro de colonne
      */
     public Coordonnees(int x, int y) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        this.i = x;
+        this.j = y;
     }
 
     /**
@@ -23,7 +26,11 @@ public class Coordonnees {
     public Coordonnees(String input) {
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        this.i=splited[0];
+        this.j=splited[1];
+
+
+
     }
 
     /**
