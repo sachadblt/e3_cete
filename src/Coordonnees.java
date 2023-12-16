@@ -26,8 +26,10 @@ public class Coordonnees {
     public Coordonnees(String input) {
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
-        this.i = splited[0];
-        this.j = splited[1];
+        if (splited.length >= 2) {
+            this.i = Integer.parseInt(splited[0]);
+            this.j = Integer.parseInt(splited[1]);
+        }
 
 
     }
@@ -52,7 +54,6 @@ public class Coordonnees {
      * Aide : On peut utiliser Ut.estNombre pour vérifier qu'une chaîne de caractères est bien un nombre.
      */
     public static boolean formatEstValide(String input) {
-
         return Ut.estNombre(input);//pas sur
     }
 }
