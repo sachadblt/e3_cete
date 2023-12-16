@@ -91,9 +91,19 @@ public class Carte {
 
     @Override
     public String toString() {
-    String carte="la carte avec"+this.nbFigures+" "+this.figure+" et qui est "+this.texture;
-    return carte;
-    //il faut mettre la couleure
+        String carte = "la carte avec" + this.nbFigures + " " + this.figure + " et qui est " + this.texture;
+        String textecouleur = null;
+        if (this.couleur == Couleur.rouge) {
+            textecouleur = "\u001B[31m" + carte;
+        } else if (this.couleur == Couleur.jaune) {
+            textecouleur = "\u001B[33m" + carte;
+        } else if (this.couleur == Couleur.vert) {
+            textecouleur = "\u001B[32m" + carte;
+        }
+
+
+        return textecouleur;
+        //il faut mettre la couleure
     }
 
 }
