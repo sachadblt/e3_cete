@@ -26,9 +26,8 @@ public class Coordonnees {
     public Coordonnees(String input) {
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
-        this.i=splited[0];
-        this.j=splited[1];
-
+        this.i = splited[0];
+        this.j = splited[1];
 
 
     }
@@ -37,14 +36,14 @@ public class Coordonnees {
      * Action : Retourne le numéro de la ligne
      */
     public int getLigne() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        return this.i;
     }
 
     /**
      * Action : Retourne le numéro de la colonne
      */
     public int getColonne() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        return this.j;
     }
 
     /**
@@ -53,6 +52,7 @@ public class Coordonnees {
      * Aide : On peut utiliser Ut.estNombre pour vérifier qu'une chaîne de caractères est bien un nombre.
      */
     public static boolean formatEstValide(String input) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+
+        return Ut.estNombre(input);//pas sur
     }
 }
