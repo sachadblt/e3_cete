@@ -1,15 +1,15 @@
 /**
  * La classe Table représente une table de jeu contenant des cartes.
- *
+ * <p>
  * La table est représentée graphiquement par une matrice.
  * On peut donc avoir des tables de dimensions 3x3, 3x4, 4x4, 5x5, 10x15...
  * En mémoire, la Table est représentée par un simple tableau (à une dimension)
  * Quand elle est initialisée, la table est vide.
- *
+ * <p>
  * Pour désigner une carte sur la table, on utilise des coordonées (i,j) ou i représenta la ligne et j la colonne.
  * Les lignes et colonnes sont numérotés à partir de 1.
  * Les cartes sont numérotées à partir de 1.
- *
+ * <p>
  * Par exemple, sur une table 3x3, la carte en position (1,1) est la premiere carte du tableau, soit celle à l'indice 0.
  * La carte (2,1) => carte numéro 4 stockée à l'indice 3  dans le tableau représenatnt la table
  * La carte (3,3) => carte numéro 9 stockée à l'indice 8  dans le tableau représenatnt la table
@@ -18,13 +18,13 @@ public class Table {
 
     /**
      * Pre-requis : hauteur >=3, largeur >=3
-     *
+     * <p>
      * Action : Construit une table "vide" avec les dimensions précisées en paramètre.
-     *
+     * <p>
      * Exemple : hauteur : 3, largeur : 3 => construit une table 3x3 (pouvant donc accueillir 9 cartes).
      */
 
-    public Table(int hauteur, int largeur){
+    public Table(int hauteur, int largeur) {
 
     }
 
@@ -56,13 +56,12 @@ public class Table {
 
     /**
      * Pre-requis :
-     *  Il reste des cartes sur la table.
-     *
+     * Il reste des cartes sur la table.
+     * <p>
      * Action : Fait sélectionner au joueur (par saisie de ses coordonnées) une carte valide (existante) de la table.
      * L'algorithme doit faire recommencer la saisie au joueur s'il ne saisit pas une carte valide.
-     *
+     * <p>
      * Résullat : Le numéro de carte sélectionné.
-     *
      */
 
     public int faireSelectionneUneCarte() {

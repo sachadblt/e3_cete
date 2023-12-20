@@ -1,25 +1,25 @@
 /**
  * La classe Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.
- *
+ * <p>
  * Règles :
- *
- *  - On possède un paquet de cartes qui représentent entre une et trois figures (losange, carre ou ovale), une texture
- *   (vide, hachuré ou plein) et une couleur (rouge, jaune ou bleu). La cardinalité des énumérations est fixée à 3 pour cette partie 2 de la SAE uniquement.
- *
- *  - Une table 3x3 permet de stocker 9 cartes. Au début de la partie, on dispose 9 cartes sur la table, piochées sur le dessus du paquet.
- *
- *  - A chaque tour, le joueur doit essayer de trouver un E3C.
- *
- *  - Le joueur doit désigner trois cartes par leurs coordonnées.
- *      - Si ces cartes forment un E3C, il gagne trois points sur son score.
- *      - Si ce n'est pas un E3C, il perd 1 point sur son score.
- *
- *   - Les trois cartes sont remplacées par de nouvelles cartes piochées dans le paquet.
- *
- *   - La partie se termine quand il n'y a plus de cartes dans le paquet (même s'il reste des cartes sur la table).
- *
+ * <p>
+ * - On possède un paquet de cartes qui représentent entre une et trois figures (losange, carre ou ovale), une texture
+ * (vide, hachuré ou plein) et une couleur (rouge, jaune ou bleu). La cardinalité des énumérations est fixée à 3 pour cette partie 2 de la SAE uniquement.
+ * <p>
+ * - Une table 3x3 permet de stocker 9 cartes. Au début de la partie, on dispose 9 cartes sur la table, piochées sur le dessus du paquet.
+ * <p>
+ * - A chaque tour, le joueur doit essayer de trouver un E3C.
+ * <p>
+ * - Le joueur doit désigner trois cartes par leurs coordonnées.
+ * - Si ces cartes forment un E3C, il gagne trois points sur son score.
+ * - Si ce n'est pas un E3C, il perd 1 point sur son score.
+ * <p>
+ * - Les trois cartes sont remplacées par de nouvelles cartes piochées dans le paquet.
+ * <p>
+ * - La partie se termine quand il n'y a plus de cartes dans le paquet (même s'il reste des cartes sur la table).
+ * <p>
  * On a donc besoin :
- *
+ * <p>
  * - D'un paquet pour stocker toutes les cartes et avoir une pioche.
  * - D'une table.
  * - De quoi stocker le score du joueur (humain ou ordinateur).
@@ -64,8 +64,8 @@ public class Jeu {
     /**
      * Action : Recherche un E3C parmi les cartes disposées sur la table.
      * Résullat :
-     *  - Si un E3C existe, un tableau contenant les numéros de cartes (de la table) qui forment un E3C.
-     *  - Sinon, la valeur null.
+     * - Si un E3C existe, un tableau contenant les numéros de cartes (de la table) qui forment un E3C.
+     * - Sinon, la valeur null.
      */
 
     public int[] chercherE3CSurTableOrdinateur() {
@@ -94,8 +94,8 @@ public class Jeu {
      * Action : Fait jouer un tour à un joueur humain.
      * La Table et le score du joueur sont affichés.
      * Le joueur sélectionne 3 cartes.
-     *  - Si c'est un E3C, il gagne trois points.
-     *  - Sinon, il perd un point.
+     * - Si c'est un E3C, il gagne trois points.
+     * - Sinon, il perd un point.
      * Les cartes sélectionnées sont remplacées.
      * Divers messages d'informations doivent être affichés pour l'ergonomie.
      */
@@ -117,8 +117,8 @@ public class Jeu {
      * Action : Fait jouer un tour à l'ordinateur.
      * La Table et le score de l'ordinateur sont affichés.
      * L'ordinateur sélectionne des cartes :
-     *  - L'ordinateur essaye toujours de trouver un E3C sur la table. S'il en trouve un, il gagne donc trois points.
-     *  - S'il n'en trouve pas, il se rabat sur 3 cartes sélectionnées aléatoirement et perd un point.
+     * - L'ordinateur essaye toujours de trouver un E3C sur la table. S'il en trouve un, il gagne donc trois points.
+     * - S'il n'en trouve pas, il se rabat sur 3 cartes sélectionnées aléatoirement et perd un point.
      * Les cartes sélectionnées sont remplacées.
      * Divers messages d'informations doivent être affichés pour l'ergonomie.
      */
@@ -141,9 +141,9 @@ public class Jeu {
     /**
      * Action : Permet de lancer des parties de "E3Cète" au travers d'un menu.
      * Le menu permet au joueur de sélectionner une option parmi :
-     *  - humain : lance une partie avec un joueur humain
-     *  - ordinateur : lance une partie avec un ordinateur
-     *  - terminer : arrête le programme.
+     * - humain : lance une partie avec un joueur humain
+     * - ordinateur : lance une partie avec un ordinateur
+     * - terminer : arrête le programme.
      * Après la fin de chaque partie, les données de jeu sont ré-initialisées et le menu est ré-affiché
      * (afin de faire une nouvelle sélection).
      * Les erreurs de saisie doivent être gérées (si l'utilisateur sélectionne une option inexistante).

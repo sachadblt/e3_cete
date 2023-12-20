@@ -12,17 +12,17 @@ public class Paquet {
 
     /**
      * Pre-requis : figures.length > 0, couleurs.length > 0, textures.length > 0, nbFiguresMax > 0
-     *
+     * <p>
      * Action : Construit un paquet de cartes mélangé contenant toutes les cartes incluant 1 à nbFiguresMax figures
      * qu'il est possibles de créer en combinant les différentes figures, couleurs et textures précisées en paramètre.
      * Bien sûr, il n'y a pas de doublons.
-     *
+     * <p>
      * Exemple :
-     *  - couleurs = [Rouge, Jaune]
-     *  - nbFiguresMax = 2
-     *  - figures = [A, B]
-     *  - textures = [S, T]
-     *  Génère un paquet (mélangé) avec toutes les combinaisons de cartes possibles pour ces caractéristiques : 1-A-S (rouge), 1-A-T (rouge), etc...
+     * - couleurs = [Rouge, Jaune]
+     * - nbFiguresMax = 2
+     * - figures = [A, B]
+     * - textures = [S, T]
+     * Génère un paquet (mélangé) avec toutes les combinaisons de cartes possibles pour ces caractéristiques : 1-A-S (rouge), 1-A-T (rouge), etc...
      */
 
     public Paquet(Couleur[] couleurs, int nbFiguresMax, Figure[] figures, Texture[] textures) {
@@ -40,7 +40,7 @@ public class Paquet {
 
     /**
      * Pre-requis : figures.length > 0, couleurs.length > 0, textures.length > 0, nbFiguresMax > 0
-     *
+     * <p>
      * Resultat : Le nombre de cartes uniques contenant entre 1 et nbFiguresMax figures qu'il est possible de générer en
      * combinant les différentes figures, couleurs et textures précisées en paramètre.
      */
@@ -110,15 +110,15 @@ public class Paquet {
 
     /**
      * Pre-requis : 0 < nbCartes <= nombre de cartes restantes dans le paquet.
-     *
+     * <p>
      * Action : Pioche nbCartes Cartes au dessus du Paquet this (et met à jour son état).
-     *
+     * <p>
      * Résultat : Un tableau contenant les nbCartes Cartes piochees dans le Paquet.
-     *
+     * <p>
      * Exemple :
      * Contenu paquet : [A,B,C,D,E,F,G]
      * Nombre de cartes restantes : 5. On considère donc seulement les cartes de 0 à 4.
-     *
+     * <p>
      * piocher(3)
      * Contenu paquet : [A,B,C,D,E,F,G]
      * Nombre de cartes restantes : 2
@@ -148,7 +148,7 @@ public class Paquet {
     /**
      * Résultat : Une chaîne de caractères représentant le paquet sous la forme d'un tableau
      * [X, Y, Z...] représentant les cartes restantes dans le paquet.
-     *
+     * <p>
      * Exemple :
      * Contenu paquet : 1-O-P (rouge), 2-C-V (jaune), 3-L-P (jaune), 3-L-P (rouge), 1-L-V (bleu)
      * Nombre de cartes restantes : 3

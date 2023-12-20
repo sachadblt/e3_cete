@@ -3,8 +3,16 @@ public enum Figure {
     /**
      * Représente la figure (forme) d'une Carte : ovale , triangle ...
      */
-        losange,
-        ovale,
-        rectangle;
+        losange('L'),
+        ovale('O'),
+        rectangle('R');
+
+    private char abreviation ;
+    private Figure(char a) {
+        this.abreviation = a ;
+    }
+    public char getAbreviation() {
+        return this.abreviation ;
+    }
 
 }

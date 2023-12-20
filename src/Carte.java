@@ -78,7 +78,34 @@ public class Carte {
      */
 
     public int compareTo(Carte carte) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        if (this.couleur.ordinal() > carte.couleur.ordinal()) {
+            return 1;
+        } else if (this.couleur.ordinal() < carte.couleur.ordinal()) {
+            return -1;
+
+        }
+
+        if (this.nbFigures > carte.nbFigures) {
+            return 1;
+        } else if (this.nbFigures < carte.nbFigures) {
+            return -1;
+
+        }
+        if (this.figure.ordinal() > carte.figure.ordinal()) {
+            return 1;
+        } else if (this.figure.ordinal() < carte.figure.ordinal()) {
+            return -1;
+
+        }
+        if (this.texture.ordinal() > carte.texture.ordinal()) {
+            return 1;
+        } else if (this.texture.ordinal() < carte.texture.ordinal()) {
+            return -1;
+
+        }
+
+
+        return 0;
     }
 
     /**
@@ -92,7 +119,7 @@ public class Carte {
     @Override
     public String toString() {
         String carte = "la carte avec" + this.nbFigures + " " + this.figure + " et qui est " + this.texture;
-        String textecouleur = null;
+        String textecouleur = "\u001B[31m";
         if (this.couleur == Couleur.rouge) {
             textecouleur = "\u001B[31m" + carte;
         } else if (this.couleur == Couleur.jaune) {
@@ -103,7 +130,6 @@ public class Carte {
 
 
         return textecouleur;
-        //il faut mettre la couleure
     }
 
 }
