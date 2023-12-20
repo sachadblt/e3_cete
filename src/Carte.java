@@ -118,7 +118,7 @@ public class Carte {
 
     @Override
     public String toString() {
-        String carte = "la carte avec" + this.nbFigures + " " + this.figure + " et qui est " + this.texture;
+        String carte = "la carte avec " + this.nbFigures + " " + this.figure + " et qui est " + this.texture;
         String textecouleur = "\u001B[31m";
         if (this.couleur == Couleur.rouge) {
             textecouleur = "\u001B[31m" + carte;
