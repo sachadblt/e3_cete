@@ -15,7 +15,17 @@ public enum Couleur {
     JAUNE("\u001B[33m"),
     BLEU("\u001B[34m"),
     MAGENTA("\u001B[35m"),
-    CYAN("\u001B[36m");
+    CYAN("\u001B[36m"),
+    ROSE_CLAIR("\u001B[38;2;255;182;193m"),
+    ROUGE_TOMATE("\u001B[38;2;255;99;71m"),
+    ORANGE_BRULE("\u001B[38;2;255;69;0m"),
+    JAUNE_SOUS_MARIN("\u001B[38;2;255;218;185m"),
+    VERT_CHARTREUSE("\u001B[38;2;127;255;0m"),
+    VERT_FOUGERE("\u001B[38;2;154;205;50m"),
+    BLEU_CIEL("\u001B[38;2;173;216;230m"),
+    BLEU_STEEL("\u001B[38;2;70;130;180m"),
+    INDIGO("\u001B[38;2;75;0;130m"),
+    VIOLET_FONCE("\u001B[38;2;148;0;211m");
 
 
 
