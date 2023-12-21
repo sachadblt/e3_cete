@@ -82,7 +82,6 @@ public class Carte {
             return 1;
         } else if (this.couleur.ordinal() < carte.couleur.ordinal()) {
             return -1;
-
         }
 
         if (this.nbFigures > carte.nbFigures) {
@@ -126,6 +125,8 @@ public class Carte {
             textecouleur = "\u001B[33m" + carte;
         } else if (this.couleur == Couleur.vert) {
             textecouleur = "\u001B[32m" + carte;
+        }else if (this.couleur == Couleur.bleu) {
+            textecouleur = "\u001B[34m" + carte;
         }
 
 

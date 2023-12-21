@@ -7,7 +7,8 @@ public enum Couleur {
      */
     rouge('r'),
     jaune('j'),
-    vert('v');
+    vert('v'),
+    bleu('b');
 
     private char abreviation;
 

@@ -10,6 +10,9 @@
  */
 public class Paquet {
 
+    private Carte[] cartes ;
+    private int indice;
+
     /**
      * Pre-requis : figures.length > 0, couleurs.length > 0, textures.length > 0, nbFiguresMax > 0
      * <p>
@@ -26,7 +29,17 @@ public class Paquet {
      */
 
     public Paquet(Couleur[] couleurs, int nbFiguresMax, Figure[] figures, Texture[] textures) {
-
+            cartes=new Carte[getNombreCartesAGenerer(couleurs,nbFiguresMax,figures,textures)];
+            for (int coul=0;coul<couleurs.length;coul++){
+                for (int nbFig=0;nbFig<nbFiguresMax;nbFig++){
+                    for (int fig=0;fig<figures.length;fig++){
+                        for (int text=0;text<textures.length;text++){
+                            this.cartes[this.indice] = new Carte(couleurs[coul],nbFig,figures[fig],textures[text]);
+                            this.indice++;
+                        }
+                    }
+                }
+            }
     }
 
     /**
@@ -34,7 +47,10 @@ public class Paquet {
      */
 
     public Paquet(Paquet paquet) {
-
+        for (int i=0;i<this.indice;i++){
+            paquet.cartes[i]=this.cartes[i];
+        }
+        paquet.indice=this.indice;
     }
 
 
@@ -46,7 +62,7 @@ public class Paquet {
      */
 
     public static int getNombreCartesAGenerer(Couleur[] couleurs, int nbFiguresMax, Figure[] figures, Texture[] textures) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        return (couleurs.length*nbFiguresMax*figures.length* textures.length);
     }
 
     /**
@@ -157,6 +173,10 @@ public class Paquet {
 
     @Override
     public String toString() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        String str ="";
+        for (int i=0;i<this.indice;i++){
+            str+=this.cartes[i].toString()+"\n";
+        }
+        return str;
     }
 }
