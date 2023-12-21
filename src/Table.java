@@ -15,6 +15,7 @@
  * La carte (3,3) => carte numéro 9 stockée à l'indice 8  dans le tableau représenatnt la table
  */
 public class Table {
+    private Carte[] table;
 
     /**
      * Pre-requis : hauteur >=3, largeur >=3
@@ -25,6 +26,7 @@ public class Table {
      */
 
     public Table(int hauteur, int largeur) {
+        this.table = new Carte[hauteur * largeur];
 
     }
 
@@ -33,7 +35,7 @@ public class Table {
      */
 
     public int getTaille() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        return this.table.length;
     }
 
     /**

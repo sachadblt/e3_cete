@@ -5,18 +5,19 @@ public enum Couleur {
      * En plus de donner une liste énumérative des couleurs possibles,
      * cette enumération doit permettre à la méthode toString d'une Carte de réaliser un affichage en couleur.
      */
-    rouge('r'),
-    jaune('j'),
-    vert('v'),
-    bleu('b');
+    rouge("\u001B[31m"),
+    jaune("\u001B[33m"),
+    vert("\u001B[32m"),
+    bleu("\u001B[34m");
 
-    private char abreviation;
 
-    private Couleur(char a) {
+    private String abreviation;
+
+    private Couleur(String a) {
         this.abreviation = a;
     }
 
-    public char getAbreviation() {
+    public String getAbreviation() {
         return this.abreviation;
     }
 }
