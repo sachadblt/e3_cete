@@ -40,6 +40,7 @@ public class Paquet {
                     }
                 }
             }
+            melanger();
     }
 
     /**
@@ -71,7 +72,13 @@ public class Paquet {
      */
 
     public void melanger() {
-
+        for (int i=0;i<10000000;i++){
+            int carte1 = Ut.randomMinMax(0,this.indice-1);
+            int carte2 = Ut.randomMinMax(0,this.indice-1);
+            Carte c1 = this.cartes[carte1];
+            this.cartes[carte1]=this.cartes[carte2];
+            this.cartes[carte2]= c1;
+        }
     }
 
     /**
