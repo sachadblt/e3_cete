@@ -16,6 +16,8 @@
  */
 public class Table {
     private Carte[] table;
+    private int largeur;
+    private int hauteur;
 
     /**
      * Pre-requis : hauteur >=3, largeur >=3
@@ -27,6 +29,8 @@ public class Table {
 
     public Table(int hauteur, int largeur) {
         this.table = new Carte[hauteur * largeur];
+        this.hauteur=hauteur;
+        this.largeur=largeur;
 
     }
 
@@ -46,7 +50,13 @@ public class Table {
      */
 
     public String toString() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        String table=" ";
+        for (int i =0;i<table.length();i++){
+            for (int j=0;j<largeur;j++){
+                table= table + this.table[i];
+            }
+        }
+        return table;
     }
 
     /**
