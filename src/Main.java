@@ -12,7 +12,7 @@ public class Main {
 
 
 
-        Paquet p = new Paquet(Couleur.values(),3,Figure.values(),Texture.values());
+        Paquet p = new Paquet(Couleur.values(),100,Figure.values(),Texture.values());
         System.out.println(p);
 
     }
