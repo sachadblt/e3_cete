@@ -15,7 +15,8 @@ public enum Couleur {
     JAUNE("\u001B[33m"),
     BLEU("\u001B[34m"),
     MAGENTA("\u001B[35m"),
-    CYAN("\u001B[36m"),
+    CYAN("\u001B[36m");
+    /*
     ROSE_CLAIR("\u001B[38;2;255;182;193m"),
     ROUGE_TOMATE("\u001B[38;2;255;99;71m"),
     ORANGE_BRULE("\u001B[38;2;255;69;0m"),
@@ -37,6 +38,8 @@ public enum Couleur {
     LAVANDE("\u001B[38;2;230;230;250m"),
     PÊCHE("\u001B[38;2;255;218;185m"),
     CUIVRE("\u001B[38;2;184;115;51m"),;
+
+     */
 
 
 

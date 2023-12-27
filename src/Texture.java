@@ -6,6 +6,7 @@ public enum Texture {
     pleine('P'),
     vide('V'),
     rayure('R');
+
     private char abreviation;
 
     private Texture(char a) {
