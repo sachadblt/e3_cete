@@ -29,8 +29,8 @@ public class Table {
 
     public Table(int hauteur, int largeur) {
         this.table = new Carte[hauteur * largeur];
-        this.hauteur=hauteur;
-        this.largeur=largeur;
+        this.hauteur = hauteur;
+        this.largeur = largeur;
 
     }
 
@@ -50,10 +50,10 @@ public class Table {
      */
 
     public String toString() {
-        String table=" ";
-        for (int i =0;i<table.length();i++){
-            for (int j=0;j<largeur;j++){
-                table= table + this.table[i];
+        String table = " ";
+        for (int i = 0; i < this.hauteur; i++) {
+            for (int j = 0; j < this.largeur; j++) {
+                table = table + this.table[i];
             }
         }
         return table;
@@ -63,7 +63,11 @@ public class Table {
      * Résullat : Vrai la carte située aux coordonnées précisées en paramètre est une carte possible pour la table.
      */
     public boolean carteExiste(Coordonnees coordonnees) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        if (this.hauteur < coordonnees.getLigne() && this.largeur < coordonnees.getColonne()) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -77,7 +81,14 @@ public class Table {
      */
 
     public int faireSelectionneUneCarte() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        Coordonnees coo;
+        do {
+            System.out.println("selectioner une carte avec les coordonnes");
+            coo = new Coordonnees(Ut.saisirChaine());
+        } while (carteExiste(coo));
+
+//pas compris le num de carte
+        return 0;
     }
 
     /**
@@ -88,17 +99,21 @@ public class Table {
      */
 
     public int[] selectionnerCartesJoueur(int nbCartes) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        int[] lesCarte=new int[nbCartes];
+        for (int i = 0; i < nbCartes; i++) {
+            lesCarte[i]=faireSelectionneUneCarte();
+        }
+        return lesCarte;
+        }
+
+        /**
+         * Action : Affiche les cartes de la table correspondantes aux numéros de cartes contenus dans selection
+         * Exemple de format d'affichage : "Sélection : 2-O-H 3-O-H 2-C-H"
+         * Les cartes doivent être affichées "colorées"
+         */
+
+        public void afficherSelection ( int[] selection){
+            throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        }
+
     }
-
-    /**
-     * Action : Affiche les cartes de la table correspondantes aux numéros de cartes contenus dans selection
-     * Exemple de format d'affichage : "Sélection : 2-O-H 3-O-H 2-C-H"
-     * Les cartes doivent être affichées "colorées"
-     */
-
-    public void afficherSelection(int[] selection) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
-    }
-
-}
