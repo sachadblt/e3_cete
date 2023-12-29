@@ -85,11 +85,13 @@ public class Table {
         do {
             System.out.println("selectioner une carte avec les coordonnes");
             coo = new Coordonnees(Ut.saisirChaine());
-        } while (carteExiste(coo));
+        } while (!carteExiste(coo));
 
 //pas compris le num de carte
-        return 0;
+        return (coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1)+1;
     }
+ // La carte (2,1) => carte numéro 4 stockée à l'indice 3  dans le tableau représenatnt la table
+
 
     /**
      * Pre-requis : 1<=nbCartes <= nombre de Cartes de this
@@ -113,7 +115,10 @@ public class Table {
          */
 
         public void afficherSelection ( int[] selection){
-            throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+            String carteSelect= " selection : ";
+            for (int i =0; i<selection.length;i++){
+                carteSelect+=table[selection[i]-1];
+            }
+            System.out.println(carteSelect);
         }
-
     }
