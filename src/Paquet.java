@@ -40,7 +40,7 @@ public class Paquet {
                     }
                 }
             }
-            melanger();
+            //melanger();
     }
 
     /**
@@ -90,9 +90,25 @@ public class Paquet {
      * https://www.youtube.com/watch?v=Ns4TPTC8whw&t=2s vidéo explicative
      */
 
-    public Paquet trierSelection() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+
+    public void trierSelection() {
+        int taillePaquet = this.indice;
+
+        for (int i = 0; i < taillePaquet - 1; i++) {
+            int indiceMin = i;
+            for (int j = i + 1; j < taillePaquet; j++) {
+                if (this.cartes[j].compareTo(this.cartes[indiceMin]) < 0) {
+                    indiceMin = j;
+                }
+            }
+            Carte temp = new Carte(this.cartes[i].getCouleur(), this.cartes[i].getNbFigures(),
+                    this.cartes[i].getFigure(), this.cartes[i].getTexture());
+            this.cartes[i] = new Carte(this.cartes[indiceMin].getCouleur(), this.cartes[indiceMin].getNbFigures(),
+                    this.cartes[indiceMin].getFigure(), this.cartes[indiceMin].getTexture());
+            this.cartes[indiceMin] = temp;
+        }
     }
+
 
     /**
      * Action : Calcule et renvoie un paquet trié à partir du paquet courant (this) selon la méthode du tri bulles.
@@ -104,8 +120,20 @@ public class Paquet {
      * vidéo explicative
      */
 
-    public Paquet trierBulles() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+    public void trierBulles() {
+        int taillePaquet = this.indice;
+
+        for (int i = 0; i < taillePaquet - 1; i++) {
+            for (int j = 0; j < taillePaquet - i - 1; j++) {
+                if (this.cartes[j].compareTo(this.cartes[j + 1]) > 0) {
+                    Carte temp = new Carte(this.cartes[j].getCouleur(), this.cartes[j].getNbFigures(),
+                            this.cartes[j].getFigure(), this.cartes[j].getTexture());
+                    this.cartes[j] = new Carte(this.cartes[j + 1].getCouleur(), this.cartes[j + 1].getNbFigures(),
+                            this.cartes[j + 1].getFigure(), this.cartes[j + 1].getTexture());
+                    this.cartes[j + 1] = temp;
+                }
+            }
+        }
     }
 
     /**
@@ -117,8 +145,23 @@ public class Paquet {
      * https://www.youtube.com/watch?v=ROalU379l3U&t=1s : vidéo explicative
      */
 
-    public Paquet trierInsertion() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+    public void trierInsertion() {
+        // Nombre de cartes dans le paquet (ignorer les cartes déjà piochées)
+        int taillePaquet = this.indice;
+
+        // Appliquer le tri par insertion
+        for (int i = 1; i < taillePaquet; ++i) {
+            Carte cle = this.cartes[i];
+            int j = i - 1;
+
+            // Déplacer les éléments du paquet[0..i-1] qui sont plus grands que cle
+            // vers une position avant leur position actuelle
+            while (j >= 0 && this.cartes[j].compareTo(cle) > 0) {
+                this.cartes[j + 1] = this.cartes[j];
+                j = j - 1;
+            }
+            this.cartes[j + 1] = cle;
+        }
     }
 
     /**
@@ -127,8 +170,69 @@ public class Paquet {
      * Des messages d'informations devront être affichés.
      * La méthode est "static" et ne s'effectue donc pas sur la paquet courant "this".
      */
+    /*
     public static void testTris() {
+        // Créer un paquet
+        Paquet paquet = new Paquet(Couleur.values(), 2, Figure.values(), Texture.values());
 
+        // Mélanger le paquet
+        paquet.melanger();
+
+        // Afficher le paquet avant les tris
+        System.out.println("Paquet avant les tris :");
+        System.out.println(paquet);
+
+        // Tester le tri par sélection
+        Paquet p1 = new Paquet(paquet);
+        p1.trierSelection();
+        System.out.println("Paquet après le tri par sélection :");
+        System.out.println(p1);
+
+        // Remélanger le paquet
+        paquet.melanger();
+
+        // Tester le tri à bulles
+        Paquet p2 = new Paquet(paquet);
+        p2.trierBulles();
+        System.out.println("Paquet après le tri à bulles :");
+        System.out.println(p2);
+
+        // Remélanger le paquet
+        paquet.melanger();
+
+        // Tester le tri par insertion
+        Paquet p3 = new Paquet(paquet);
+        p3.trierInsertion();
+        System.out.println("Paquet après le tri par insertion :");
+        System.out.println(p3);
+    }
+     */
+
+    public static void testTris(){
+        Paquet paquet = new Paquet(Couleur.values(), 2, Figure.values(), Texture.values());
+        paquet.melanger();
+
+        System.out.println("Paquet avant le tri par selection :");
+        System.out.println(paquet);
+        paquet.trierSelection();
+        System.out.println("\nPaquet après le tri par selection -------------------------------");
+        System.out.println(paquet);
+
+        paquet.melanger();
+
+        System.out.println("Paquet avant le tri à bulles :");
+        System.out.println(paquet);
+        paquet.trierBulles();
+        System.out.println("Paquet après le tri à bulles --------------------------------------");
+        System.out.println(paquet);
+
+        paquet.melanger();
+
+        System.out.println("Paquet avant le tri par insertion :");
+        System.out.println(paquet);
+        paquet.trierInsertion();
+        System.out.println("Paquet après le tri par insertion ----------------------------------");
+        System.out.println(paquet);
     }
 
     /**
@@ -149,15 +253,23 @@ public class Paquet {
      */
 
     public Carte[] piocher(int nbCartes) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        if (nbCartes <= 0 || nbCartes > this.indice) {
+            throw new IllegalArgumentException("nbCartes n'est pas entre 1 et le nb cartes restantes"); //incroyable ça trop pratique
+        }
+        Carte[] cartesPiochees = new Carte[nbCartes];
+        for (int i = 0; i < nbCartes; i++) {
+            cartesPiochees[i] = this.cartes[this.indice - 1 - i];
+        }
+        this.indice -= nbCartes;
+        return cartesPiochees;
     }
 
     /**
      * Résultat : Vrai s'il reste assez de cartes dans le paquet pour piocher nbCartes.
      */
 
-    public boolean peutPicoher(int nbCartes) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+    public boolean peutPiocher(int nbCartes) {
+        return nbCartes > 0 && nbCartes <= this.indice;
     }
 
     /**
@@ -165,7 +277,7 @@ public class Paquet {
      */
 
     public boolean estVide() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        return this.indice == 0;
     }
 
     /**
