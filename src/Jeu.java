@@ -38,8 +38,10 @@ public class Jeu {
     public Jeu() {
         this.score = 0;
         this.paquet = new Paquet(Couleur.values(),3, Figure.values(),Texture.values() );
+        paquet.melanger();
         this.table = new Table(3,3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
+        System.out.println(table);
     }
 
     /**

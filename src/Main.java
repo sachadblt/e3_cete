@@ -12,7 +12,6 @@ public class Main {
         //Paquet.testTris();
 
         Jeu jeu = new Jeu();
-        System.out.println(jeu);
 
         /*
         Table t = new Table(3,3);

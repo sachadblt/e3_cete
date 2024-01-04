@@ -12,8 +12,8 @@ public enum Couleur {
     //NOIR("\u001B[30m"),
     ROUGE("\u001B[31m"),
     //VERT("\u001B[32m"),
-    JAUNE("\u001B[33m");
-    /*
+    JAUNE("\u001B[33m"),
+
     BLEU("\u001B[34m"),
     MAGENTA("\u001B[35m"),
     CYAN("\u001B[36m");

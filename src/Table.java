@@ -51,12 +51,14 @@ public class Table {
 
     public String toString() {
         String table = "\n";
-        for (int i = 0; i < this.hauteur; i++) {
-            for (int j = 0; j < this.largeur; j++) {
-                table = table + this.table[i]+"  ";
-            }
+        for (int i = 0; i < this.hauteur*this.largeur; i++) {
+            table = table + this.table[i]+"  ";
+            if ((i+1)%this.largeur==0){
             table += "\n";
+            }
         }
+
+
         return table;
     }
 
