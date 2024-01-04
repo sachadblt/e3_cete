@@ -16,8 +16,7 @@ public class Main {
         System.out.println(t);
         //t.carteExiste(coo);
         //System.out.println(coo);
-
-
+        Jeu j=new jeu();
     }
 
 
