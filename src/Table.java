@@ -50,12 +50,12 @@ public class Table {
      */
 
     public String toString() {
-        String table = " ";
+        String table = "\n";
         for (int i = 0; i < this.hauteur; i++) {
             for (int j = 0; j < this.largeur; j++) {
-                table = table + this.table[i];
+                table = table + this.table[i]+"  ";
             }
-            table += "/n";
+            table += "\n";
         }
         return table;
     }

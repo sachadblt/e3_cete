@@ -9,9 +9,7 @@ public class Main {
         //System.out.println(c2.compareTo(c1));
         String str = "2,3";
         Coordonnees coo= new Coordonnees(1,3);
-
-
-        Paquet.testTris();
+        //Paquet.testTris();
 
 
         Table t = new Table(3,3);
