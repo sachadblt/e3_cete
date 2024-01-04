@@ -11,7 +11,7 @@
 public class Paquet {
 
     private Carte[] cartes ;
-    private int indice;
+    public int indice;
 
     /**
      * Pre-requis : figures.length > 0, couleurs.length > 0, textures.length > 0, nbFiguresMax > 0
