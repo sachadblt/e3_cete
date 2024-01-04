@@ -251,9 +251,6 @@ public class Paquet {
      */
 
     public Carte[] piocher(int nbCartes) {
-        if (nbCartes <= 0 || nbCartes > this.indice) {
-            throw new IllegalArgumentException("nbCartes n'est pas entre 1 et le nb cartes restantes"); //incroyable ça trop pratique
-        }
         Carte[] cartesPiochees = new Carte[nbCartes];
         for (int i = 0; i < nbCartes; i++) {
             cartesPiochees[i] = this.cartes[this.indice - 1 - i];

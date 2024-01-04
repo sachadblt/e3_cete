@@ -47,7 +47,10 @@ public class Jeu {
      */
 
     public void piocherEtPlacerNouvellesCartes(int[] numerosDeCartes) {
+        paquet.melanger();
+        for (int i=0;i<table.getTaille();i++){
 
+        }
     }
 
     /**
