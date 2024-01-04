@@ -74,16 +74,16 @@ public class Jeu {
 
     public static boolean estUnE3C(Carte[] cartes) {
         int compteE3C = 0;
-        if ((cartes[1].getCouleur()==cartes[2].getCouleur()&&cartes[2].getCouleur()==cartes[3].getCouleur())||(cartes[1].getCouleur()!=cartes[2].getCouleur()&&cartes[2].getCouleur()!=cartes[3].getCouleur()&&cartes[1].getCouleur()!=cartes[3].getCouleur())){
+        if ((cartes[0].getCouleur()==cartes[1].getCouleur()&&cartes[1].getCouleur()==cartes[2].getCouleur())||(cartes[0].getCouleur()!=cartes[1].getCouleur()&&cartes[1].getCouleur()!=cartes[2].getCouleur()&&cartes[0].getCouleur()!=cartes[2].getCouleur())){
             compteE3C++;
         }
-        if ((cartes[1].getTexture()==cartes[2].getTexture()&&cartes[2].getTexture()==cartes[3].getTexture())||(cartes[1].getTexture()!=cartes[2].getTexture()&&cartes[2].getTexture()!=cartes[3].getTexture()&&cartes[1].getTexture()!=cartes[3].getTexture())) {
+        if ((cartes[0].getTexture()==cartes[1].getTexture()&&cartes[1].getTexture()==cartes[2].getTexture())||(cartes[0].getTexture()!=cartes[1].getTexture()&&cartes[1].getTexture()!=cartes[2].getTexture()&&cartes[0].getTexture()!=cartes[2].getTexture())) {
             compteE3C++;
         }
-        if ((cartes[1].getFigure()==cartes[2].getFigure()&&cartes[2].getFigure()==cartes[3].getFigure())||(cartes[1].getFigure()!=cartes[2].getFigure()&&cartes[2].getFigure()!=cartes[3].getFigure()&&cartes[1].getFigure()!=cartes[3].getFigure())) {
+        if ((cartes[0].getFigure()==cartes[1].getFigure()&&cartes[1].getFigure()==cartes[2].getFigure())||(cartes[0].getFigure()!=cartes[1].getFigure()&&cartes[1].getFigure()!=cartes[2].getFigure()&&cartes[0].getFigure()!=cartes[2].getFigure())) {
             compteE3C++;
         }
-        if ((cartes[1].getNbFigures()==cartes[2].getNbFigures()&&cartes[2].getNbFigures()==cartes[3].getNbFigures())||(cartes[1].getNbFigures()!=cartes[2].getNbFigures()&&cartes[2].getNbFigures()!=cartes[3].getNbFigures()&&cartes[1].getNbFigures()!=cartes[3].getNbFigures())) {
+        if ((cartes[0].getNbFigures()==cartes[1].getNbFigures()&&cartes[1].getNbFigures()==cartes[2].getNbFigures())||(cartes[0].getNbFigures()!=cartes[1].getNbFigures()&&cartes[1].getNbFigures()!=cartes[2].getNbFigures()&&cartes[0].getNbFigures()!=cartes[2].getNbFigures())) {
             compteE3C++;
         }
         if (compteE3C==4){
