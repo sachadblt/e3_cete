@@ -94,6 +94,7 @@ public class Paquet {
     public Paquet trierSelection() {
         int taillePaquet = this.indice;
 
+
         for (int i = 0; i < taillePaquet - 1; i++) {
             int indiceMin = i;
             for (int j = i + 1; j < taillePaquet; j++) {
@@ -107,6 +108,7 @@ public class Paquet {
                     this.cartes[indiceMin].getFigure(), this.cartes[indiceMin].getTexture());
             this.cartes[indiceMin] = temp;
         }
+        return this;
     }
 
 
