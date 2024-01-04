@@ -91,7 +91,7 @@ public class Paquet {
      */
 
 
-    public void trierSelection() {
+    public Paquet trierSelection() {
         int taillePaquet = this.indice;
 
         for (int i = 0; i < taillePaquet - 1; i++) {
