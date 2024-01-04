@@ -113,17 +113,15 @@ public class Jeu {
             if (estUnE3C(aTest)) {
 
 
-                int compte =0;
                 for (int j=0;j<3;j++){
                     Carte c1 = aTest[j];
-                    for (int k=0;k<this.table.getTaille();k++){
+                    for (int k=1;k<=this.table.getTaille();k++){
                         if(c1.compareTo(this.table.getCarte(k))==0){
                             t[j]=k;
-                            k=this.table.getTaille()-1;
+                            k=this.table.getTaille();
                         }
-                        compte++;
+
                     }
-                    compte=0;
 
                 }
                 return t;
@@ -221,11 +219,12 @@ public class Jeu {
         System.out.println(table);
         int[] numeroCartesSelectionnees = new int[3];
         Carte[] cartesSelectionnees = new Carte[3];
+        int i=1;
         if (chercherE3CSurTableOrdinateur()!=null) {
             numeroCartesSelectionnees = chercherE3CSurTableOrdinateur();
 
-            for (int i = 0; i < 3; i++) {
-                cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+            for (; i < 4; i++) {
+                cartesSelectionnees[i-1] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
             if (estUnE3C(cartesSelectionnees)) {
                 this.score += 3;
@@ -233,10 +232,11 @@ public class Jeu {
             }
         }
         else {
-            for (int i = 0; i < 3; i++) {
-                cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+            for (; i <4; i++) {
+                numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
+
+                cartesSelectionnees[i-1] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
-            numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
             this.score-=1;
             System.out.println("Oh non... l'Ordi perdez 1 point...");
         }
