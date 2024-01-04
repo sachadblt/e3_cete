@@ -179,6 +179,7 @@ public class Jeu {
         for (int i=0;i<3;i++){
             cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
         }
+        table.afficherSelection(numeroCartesSelectionnees);
         if (estUnE3C(cartesSelectionnees)){
             this.score+=3;
             System.out.println("\u001B[32m"+"Bravo ! Vous gagnez 3 points !"+"\u001B[0m");
