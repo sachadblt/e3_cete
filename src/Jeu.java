@@ -37,8 +37,8 @@ public class Jeu {
 
     public Jeu() {
         this.score = 0;
-        this.paquet = paquet;
-        this.table = table;
+        this.paquet = new Paquet(Couleur.values(),3, Figure.values(),Texture.values() );
+        this.table = new Table(3,3);
     }
 
     /**
