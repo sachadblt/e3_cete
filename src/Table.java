@@ -123,7 +123,7 @@ public class Table {
 
     }
 
-    public void AjoutCarte(Carte[] ajout){
+    public void ajoutCarte(Carte[] ajout){
         for (int i=0;i< ajout.length;i++){
             table[i]=ajout[i];
         }
