@@ -257,7 +257,7 @@ public class Jeu {
     public void jouerOrdinateur() {
         while (!partieEstTerminee()){
             joueurTourOrdinateur();
-            Ut.pause(500);
+            //Ut.pause(500);
         }
         System.out.println("Partie finie avec un score de "+this.score+"   👍👍👍");
     }
@@ -287,13 +287,13 @@ public class Jeu {
             if (reponse1 == 1) {
                 System.out.println("Vous avez sélectionné l'option (1) : Jouer");
                 System.out.println("Préparez vous au lancement de la partie...");
-                Ut.pause(1000);
+                //Ut.pause(1000);
                 jouerHumain();
                 resetJeu();
             } else if (reponse1 == 2) {
                 System.out.println("Vous avez sélectionné l'option (2) : Laisser l'Ordi jouer");
                 System.out.println("Préparez vous au lancement de la partie...");
-                Ut.pause(1000);
+                //Ut.pause(1000);
                 jouerOrdinateur();
                 resetJeu();
             }
