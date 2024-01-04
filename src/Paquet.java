@@ -168,43 +168,6 @@ public class Paquet {
      * Des messages d'informations devront être affichés.
      * La méthode est "static" et ne s'effectue donc pas sur la paquet courant "this".
      */
-    /*
-    public static void testTris() {
-        // Créer un paquet
-        Paquet paquet = new Paquet(Couleur.values(), 2, Figure.values(), Texture.values());
-
-        // Mélanger le paquet
-        paquet.melanger();
-
-        // Afficher le paquet avant les tris
-        System.out.println("Paquet avant les tris :");
-        System.out.println(paquet);
-
-        // Tester le tri par sélection
-        Paquet p1 = new Paquet(paquet);
-        p1.trierSelection();
-        System.out.println("Paquet après le tri par sélection :");
-        System.out.println(p1);
-
-        // Remélanger le paquet
-        paquet.melanger();
-
-        // Tester le tri à bulles
-        Paquet p2 = new Paquet(paquet);
-        p2.trierBulles();
-        System.out.println("Paquet après le tri à bulles :");
-        System.out.println(p2);
-
-        // Remélanger le paquet
-        paquet.melanger();
-
-        // Tester le tri par insertion
-        Paquet p3 = new Paquet(paquet);
-        p3.trierInsertion();
-        System.out.println("Paquet après le tri par insertion :");
-        System.out.println(p3);
-    }
-     */
 
     public static void testTris(){
         Paquet paquet = new Paquet(Couleur.values(), 2, Figure.values(), Texture.values());
@@ -252,11 +215,12 @@ public class Paquet {
 
     public Carte[] piocher(int nbCartes) {
         Carte[] cartesPiochees = new Carte[nbCartes];
-        for (int i = 0; i < nbCartes; i++) {
-            cartesPiochees[i] = this.cartes[this.indice-i-1];
+        if (peutPicoher(nbCartes)){
+            for (int i = 0; i < nbCartes; i++) {
+                cartesPiochees[i] = this.cartes[this.indice-i-1];
+            }
+            this.indice -= nbCartes;
         }
-        this.indice -= nbCartes;
-
         return cartesPiochees;
     }
 
@@ -264,7 +228,7 @@ public class Paquet {
      * Résultat : Vrai s'il reste assez de cartes dans le paquet pour piocher nbCartes.
      */
 
-    public boolean peutPiocher(int nbCartes) {
+    public boolean peutPicoher(int nbCartes) {
         return nbCartes > 0 && nbCartes <= this.indice;
     }
 
