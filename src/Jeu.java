@@ -26,6 +26,9 @@
  */
 public class Jeu {
 
+    private int score;
+    private Paquet paquet;
+    private Table table;
     /**
      * Action :
      * - Initialise le jeu "E3Cète" en initialisant le score du joueur, le paquet et la table.
@@ -33,7 +36,9 @@ public class Jeu {
      */
 
     public Jeu() {
-
+        this.score = 0;
+        this.paquet = paquet;
+        this.table = table;
     }
 
     /**
