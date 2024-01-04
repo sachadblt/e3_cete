@@ -50,8 +50,8 @@ public class Jeu {
      */
 
     public void piocherEtPlacerNouvellesCartes(int[] numerosDeCartes) {
-        paquet.melanger();
-        for (int i=0;i<table.getTaille();i++){
+        for (int i=0;i<numerosDeCartes.length;i++){
+            table.ajoutPrecis(numerosDeCartes[i],paquet.piocher(1)[0]);
 
         }
     }

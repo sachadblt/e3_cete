@@ -130,4 +130,7 @@ public class Table {
             table[i]=ajout[i];
         }
     }
+    public void ajoutPrecis(int numCarte, Carte carte){
+        table[numCarte-1]=carte;
+    }
 }
