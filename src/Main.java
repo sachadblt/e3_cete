@@ -12,6 +12,8 @@ public class Main {
         //Paquet.testTris();
 
         Jeu jeu = new Jeu();
+        jeu.resetJeu();
+
 
         /*
         Table t = new Table(3,3);

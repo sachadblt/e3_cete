@@ -52,7 +52,6 @@ public class Jeu {
     public void piocherEtPlacerNouvellesCartes(int[] numerosDeCartes) {
         for (int i=0;i<numerosDeCartes.length;i++){
             table.ajoutPrecis(numerosDeCartes[i],paquet.piocher(1)[0]);
-
         }
     }
 
@@ -61,6 +60,11 @@ public class Jeu {
      */
 
     public void resetJeu() {
+        paquet.melanger();
+        paquet.indice=0;
+        this.table = new Table(3,3);
+        this.table.ajoutCarte(paquet.piocher(table.getTaille()));
+        System.out.println(table);
 
     }
 
@@ -69,7 +73,23 @@ public class Jeu {
      */
 
     public static boolean estUnE3C(Carte[] cartes) {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        int compteE3C = 0;
+        if ((cartes[1].getCouleur()==cartes[2].getCouleur()&&cartes[2].getCouleur()==cartes[3].getCouleur())||(cartes[1].getCouleur()!=cartes[2].getCouleur()&&cartes[2].getCouleur()!=cartes[3].getCouleur()&&cartes[1].getCouleur()!=cartes[3].getCouleur())){
+            compteE3C++;
+        }
+        if ((cartes[1].getTexture()==cartes[2].getTexture()&&cartes[2].getTexture()==cartes[3].getTexture())||(cartes[1].getTexture()!=cartes[2].getTexture()&&cartes[2].getTexture()!=cartes[3].getTexture()&&cartes[1].getTexture()!=cartes[3].getTexture())) {
+            compteE3C++;
+        }
+        if ((cartes[1].getFigure()==cartes[2].getFigure()&&cartes[2].getFigure()==cartes[3].getFigure())||(cartes[1].getFigure()!=cartes[2].getFigure()&&cartes[2].getFigure()!=cartes[3].getFigure()&&cartes[1].getFigure()!=cartes[3].getFigure())) {
+            compteE3C++;
+        }
+        if ((cartes[1].getNbFigures()==cartes[2].getNbFigures()&&cartes[2].getNbFigures()==cartes[3].getNbFigures())||(cartes[1].getNbFigures()!=cartes[2].getNbFigures()&&cartes[2].getNbFigures()!=cartes[3].getNbFigures()&&cartes[1].getNbFigures()!=cartes[3].getNbFigures())) {
+            compteE3C++;
+        }
+        if (compteE3C==4){
+            return true;
+        }
+        return false;
     }
 
     /**
