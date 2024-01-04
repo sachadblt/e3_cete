@@ -94,7 +94,6 @@ public class Paquet {
     public Paquet trierSelection() {
         int taillePaquet = this.indice;
 
-
         for (int i = 0; i < taillePaquet - 1; i++) {
             int indiceMin = i;
             for (int j = i + 1; j < taillePaquet; j++) {
@@ -102,11 +101,11 @@ public class Paquet {
                     indiceMin = j;
                 }
             }
-            Carte temp = new Carte(this.cartes[i].getCouleur(), this.cartes[i].getNbFigures(),
+            Carte c1 = new Carte(this.cartes[i].getCouleur(), this.cartes[i].getNbFigures(),
                     this.cartes[i].getFigure(), this.cartes[i].getTexture());
             this.cartes[i] = new Carte(this.cartes[indiceMin].getCouleur(), this.cartes[indiceMin].getNbFigures(),
                     this.cartes[indiceMin].getFigure(), this.cartes[indiceMin].getTexture());
-            this.cartes[indiceMin] = temp;
+            this.cartes[indiceMin] = c1;
         }
         return this;
     }
@@ -122,20 +121,21 @@ public class Paquet {
      * vidéo explicative
      */
 
-    public void trierBulles() {
+    public Paquet trierBulles() {
         int taillePaquet = this.indice;
 
         for (int i = 0; i < taillePaquet - 1; i++) {
             for (int j = 0; j < taillePaquet - i - 1; j++) {
                 if (this.cartes[j].compareTo(this.cartes[j + 1]) > 0) {
-                    Carte temp = new Carte(this.cartes[j].getCouleur(), this.cartes[j].getNbFigures(),
+                    Carte c1 = new Carte(this.cartes[j].getCouleur(), this.cartes[j].getNbFigures(),
                             this.cartes[j].getFigure(), this.cartes[j].getTexture());
                     this.cartes[j] = new Carte(this.cartes[j + 1].getCouleur(), this.cartes[j + 1].getNbFigures(),
                             this.cartes[j + 1].getFigure(), this.cartes[j + 1].getTexture());
-                    this.cartes[j + 1] = temp;
+                    this.cartes[j + 1] = c1;
                 }
             }
         }
+        return this;
     }
 
     /**
@@ -147,23 +147,19 @@ public class Paquet {
      * https://www.youtube.com/watch?v=ROalU379l3U&t=1s : vidéo explicative
      */
 
-    public void trierInsertion() {
-        // Nombre de cartes dans le paquet (ignorer les cartes déjà piochées)
+    public Paquet trierInsertion() {
         int taillePaquet = this.indice;
 
-        // Appliquer le tri par insertion
         for (int i = 1; i < taillePaquet; ++i) {
-            Carte cle = this.cartes[i];
+            Carte c1 = this.cartes[i];
             int j = i - 1;
-
-            // Déplacer les éléments du paquet[0..i-1] qui sont plus grands que cle
-            // vers une position avant leur position actuelle
-            while (j >= 0 && this.cartes[j].compareTo(cle) > 0) {
+            while (j >= 0 && this.cartes[j].compareTo(c1) > 0) {
                 this.cartes[j + 1] = this.cartes[j];
                 j = j - 1;
             }
-            this.cartes[j + 1] = cle;
+            this.cartes[j + 1] = c1;
         }
+        return this;
     }
 
     /**
