@@ -4,7 +4,7 @@ public enum Texture {
      * Représente la texture d'une Carte : pleine , à pois...
      */
     pleine('P'),
-    //vide('V'),
+    vide('V'),
     rayure('R');
 
     private char abreviation;

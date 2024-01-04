@@ -55,6 +55,7 @@ public class Table {
             for (int j = 0; j < this.largeur; j++) {
                 table = table + this.table[i];
             }
+            table += "/n";
         }
         return table;
     }
@@ -88,9 +89,9 @@ public class Table {
         } while (!carteExiste(coo));
 
 //pas compris le num de carte
-        return (coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1)+1;
+        return (coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1) + 1;
     }
- // La carte (2,1) => carte numéro 4 stockée à l'indice 3  dans le tableau représenatnt la table
+    // La carte (2,1) => carte numéro 4 stockée à l'indice 3  dans le tableau représenatnt la table
 
 
     /**
@@ -101,24 +102,24 @@ public class Table {
      */
 
     public int[] selectionnerCartesJoueur(int nbCartes) {
-        int[] lesCarte=new int[nbCartes];
+        int[] lesCarte = new int[nbCartes];
         for (int i = 0; i < nbCartes; i++) {
-            lesCarte[i]=faireSelectionneUneCarte();
+            lesCarte[i] = faireSelectionneUneCarte();
         }
         return lesCarte;
-        }
-
-        /**
-         * Action : Affiche les cartes de la table correspondantes aux numéros de cartes contenus dans selection
-         * Exemple de format d'affichage : "Sélection : 2-O-H 3-O-H 2-C-H"
-         * Les cartes doivent être affichées "colorées"
-         */
-
-        public void afficherSelection ( int[] selection){
-            String carteSelect= " selection : ";
-            for (int i =0; i<selection.length;i++){
-                carteSelect+=table[selection[i]-1];
-            }
-            System.out.println(carteSelect);
-        }
     }
+
+    /**
+     * Action : Affiche les cartes de la table correspondantes aux numéros de cartes contenus dans selection
+     * Exemple de format d'affichage : "Sélection : 2-O-H 3-O-H 2-C-H"
+     * Les cartes doivent être affichées "colorées"
+     */
+
+    public void afficherSelection(int[] selection) {
+        String carteSelect = " selection : ";
+        for (int i = 0; i < selection.length; i++) {
+            carteSelect = table[selection[i]].getCouleur().getAbreviation() + carteSelect + table[selection[i]].getNbFigures() +"-"+table[selection[i]].getTexture().getAbreviation() +"-" +table[selection[i]].getFigure().getAbreviation() +"-";
+        }
+
+    }
+}
