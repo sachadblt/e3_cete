@@ -118,7 +118,7 @@ public class Carte {
 
     @Override
     public String toString() {
-        String carte = this.nbFigures + "-" + this.figure.getAbreviation() + "-" + this.texture.getAbreviation() + "-" + this.couleur;
+        String carte = this.nbFigures + "-" + this.figure.getAbreviation() + "-" + this.texture.getAbreviation();
         return getCouleur().getAbreviation()+carte;
     }
 
