@@ -112,6 +112,7 @@ public class Jeu {
 
             if (estUnE3C(aTest)) {
 
+
                 int compte =0;
                 for (int j=0;j<3;j++){
                     Carte c1 = aTest[j];

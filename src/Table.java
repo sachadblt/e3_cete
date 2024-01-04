@@ -90,7 +90,6 @@ public class Table {
             coo = new Coordonnees(Ut.saisirChaine());
         } while (!carteExiste(coo));
 
-//pas compris le num de carte
         return (coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1) + 1;
     }
     // La carte (2,1) => carte numéro 4 stockée à l'indice 3  dans le tableau représenatnt la table
