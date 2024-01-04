@@ -170,9 +170,9 @@ public class Jeu {
      */
 
     public void jouerTourHumain() {
-        System.out.println("                ____");
-        System.out.println("Votre score :   | "+this.score+" |");
-        System.out.println("                ____");
+        System.out.println("\u001B[38;2;148;0;211m"+"                *****");
+        System.out.println("Votre score :   * "+this.score+" *");
+        System.out.println("                *****"+"\u001B[0m");
         System.out.println(table);
         int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
         Carte[] cartesSelectionnees = new Carte[3];
@@ -181,11 +181,11 @@ public class Jeu {
         }
         if (estUnE3C(cartesSelectionnees)){
             this.score+=3;
-            System.out.println("Bravo ! Vous gagnez 3 points !");
+            System.out.println("\u001B[32m"+"Bravo ! Vous gagnez 3 points !"+"\u001B[0m");
         }
         else {
             this.score-=1;
-            System.out.println("Oh non... vous perdez 1 point...");
+            System.out.println("\u001B[31m"+"Oh non... vous perdez 1 point..."+"\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
@@ -214,9 +214,9 @@ public class Jeu {
      */
 
     public void joueurTourOrdinateur() {
-        System.out.println("                ____");
-        System.out.println("Score de l'Ordi :   | "+this.score+" |");
-        System.out.println("                ____");
+        System.out.println("\u001B[38;2;148;0;211m"+"                    *****");
+        System.out.println("Score de l'Ordi :   * "+this.score+" *");
+        System.out.println("                    *****"+"\u001B[0m");
         System.out.println(table);
         int[] numeroCartesSelectionnees = new int[3];
         Carte[] cartesSelectionnees = new Carte[3];
@@ -229,7 +229,7 @@ public class Jeu {
             }
             if (estUnE3C(cartesSelectionnees)) {
                 this.score += 3;
-                System.out.println("Bravo ! L'Ordi gagnez 3 points !");
+                System.out.println("\u001B[32m"+"Bravo ! L'Ordi gagnez 3 points !"+"\u001B[0m");
             }
         }
         else {
@@ -239,7 +239,7 @@ public class Jeu {
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
             this.score-=1;
-            System.out.println("Oh non... l'Ordi perdez 1 point...");
+            System.out.println("\u001B[31m"+"Oh non... l'Ordi perd 1 point..."+"\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
@@ -277,9 +277,9 @@ public class Jeu {
         int reponse1;
         do {
             System.out.println("Nouvelle partie, que voulez-vous faire ?");
-            System.out.println("(1) ***** Jouer");
-            System.out.println("(2) ***** Laisser l'Ordi jouer");
-            System.out.println("(3) ***** Quitter");
+            System.out.println("\u001B[38;2;128;0;128m"+"(1)"+"\u001B[0m"+" ***** Jouer");
+            System.out.println("\u001B[38;2;128;0;128m"+"(2)"+"\u001B[0m"+" ***** Laisser l'Ordi jouer");
+            System.out.println("\u001B[38;2;128;0;128m"+"(3)"+"\u001B[0m"+" ***** Quitter");
             do {
                 reponse1 = Ut.saisirEntier();
             } while (reponse1 != 1 && reponse1 != 2 && reponse1 != 3);
