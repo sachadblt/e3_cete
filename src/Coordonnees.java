@@ -60,8 +60,6 @@ public class Coordonnees {
         boolean estNombre=true;
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
-        System.out.println(Arrays.toString(splited));
-        System.out.println(input);
         for (int i=0;i<2;i++){
             estNombre=Ut.estNombre(splited[i]);
             if (!estNombre){

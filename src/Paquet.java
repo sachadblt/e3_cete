@@ -253,9 +253,10 @@ public class Paquet {
     public Carte[] piocher(int nbCartes) {
         Carte[] cartesPiochees = new Carte[nbCartes];
         for (int i = 0; i < nbCartes; i++) {
-            cartesPiochees[i] = this.cartes[i];
+            cartesPiochees[i] = this.cartes[this.indice-i-1];
         }
         this.indice -= nbCartes;
+
         return cartesPiochees;
     }
 

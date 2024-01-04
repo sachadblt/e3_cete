@@ -139,7 +139,7 @@ public class Table {
     }
 
     public Carte getCarte(int a){
-        return table[a];
+        return table[a-1];
     }
 
 }
