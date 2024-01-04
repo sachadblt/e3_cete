@@ -14,10 +14,11 @@ public class Main {
         //Paquet.testTris();
 
         Jeu jeu = new Jeu();
-        //jeu.resetJeu();
-        System.out.println((jeu.chercherE3CSurTableOrdinateur()));
+        jeu.jouer();
 
 
+
+        //System.out.println((Arrays.toString(jeu.chercherE3CSurTableOrdinateur())));
         /*
         Table t = new Table(3,3);
         System.out.println(t);

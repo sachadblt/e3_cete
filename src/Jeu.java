@@ -42,7 +42,6 @@ public class Jeu {
         paquet.melanger();
         this.table = new Table(3, 3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
-        System.out.println(table);
     }
 
     /**
@@ -53,8 +52,6 @@ public class Jeu {
     public void piocherEtPlacerNouvellesCartes(int[] numerosDeCartes) {
         for (int i = 0; i < numerosDeCartes.length; i++) {
             table.ajoutPrecis(numerosDeCartes[i], paquet.piocher(1)[0]);
-
-
         }
     }
 
@@ -63,6 +60,7 @@ public class Jeu {
      */
 
     public void resetJeu() {
+        paquet.trierSelection();
         paquet.melanger();
         paquet.indice = 0;
         this.table = new Table(3, 3);
@@ -107,20 +105,28 @@ public class Jeu {
         int[] t = new int[3];
         for (int i = 0; i < 9000; i++) {
             do {
-
                 aTest[0] = table.uneCarte();
                 aTest[1] = table.uneCarte();
                 aTest[2] = table.uneCarte();
             } while (aTest[0].compareTo(aTest[1]) == 0 && aTest[2].compareTo(aTest[1]) == 0 && aTest[0].compareTo(aTest[2]) == 0);
 
             if (estUnE3C(aTest)) {
-                System.out.println(aTest[0]);
-                System.out.println(aTest[1]);
-                System.out.println(aTest[2]);
-                return ;
+
+                int compte =0;
+                for (int j=0;j<3;j++){
+                    Carte c1 = aTest[j];
+                    for (int k=0;k<this.table.getTaille();k++){
+                        if(c1.compareTo(this.table.getCarte(k))==0){
+                            t[j]=k;
+                            k=this.table.getTaille()-1;
+                        }
+                        compte++;
+                    }
+                    compte=0;
+
+                }
+                return t;
             }
-
-
         }
         return null;
     }
@@ -135,8 +141,6 @@ public class Jeu {
         int[] carteAleatoire = new int[3];
 
         do {
-
-
             carteAleatoire[0] = Ut.randomMinMax(0,table.getTaille());
             carteAleatoire[1] = Ut.randomMinMax(0,table.getTaille());
             carteAleatoire[2] = Ut.randomMinMax(0,table.getTaille());
@@ -149,7 +153,10 @@ public class Jeu {
      */
 
     public boolean partieEstTerminee() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        if (paquet.estVide()){
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -163,7 +170,25 @@ public class Jeu {
      */
 
     public void jouerTourHumain() {
-
+        System.out.println("                ____");
+        System.out.println("Votre score :   | "+this.score+" |");
+        System.out.println("                ____");
+        System.out.println(table);
+        int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
+        Carte[] cartesSelectionnees = new Carte[3];
+        for (int i=0;i<3;i++){
+            cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+        }
+        if (estUnE3C(cartesSelectionnees)){
+            this.score+=3;
+            System.out.println("Bravo ! Vous gagnez 3 points !");
+        }
+        else {
+            this.score-=1;
+            System.out.println("Oh non... vous perdez 1 point...");
+        }
+        System.out.println("Remplacement des cartes...");
+        piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
     }
 
     /**
@@ -172,7 +197,10 @@ public class Jeu {
      */
 
     public void jouerHumain() {
-
+        while (!partieEstTerminee()){
+            jouerTourHumain();
+        }
+        System.out.println("Partie finie avec un score de "+this.score+"   👍👍👍");
     }
 
     /**
@@ -186,6 +214,33 @@ public class Jeu {
      */
 
     public void joueurTourOrdinateur() {
+        System.out.println("                ____");
+        System.out.println("Score de l'Ordi :   | "+this.score+" |");
+        System.out.println("                ____");
+        System.out.println(table);
+        int[] numeroCartesSelectionnees = new int[3];
+        Carte[] cartesSelectionnees = new Carte[3];
+        if (chercherE3CSurTableOrdinateur()!=null) {
+            numeroCartesSelectionnees = chercherE3CSurTableOrdinateur();
+
+            for (int i = 0; i < 3; i++) {
+                cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+            }
+            if (estUnE3C(cartesSelectionnees)) {
+                this.score += 3;
+                System.out.println("Bravo ! L'Ordi gagnez 3 points !");
+            }
+        }
+        else {
+            for (int i = 0; i < 3; i++) {
+                cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+            }
+            numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
+            this.score-=1;
+            System.out.println("Oh non... l'Ordi perdez 1 point...");
+        }
+        System.out.println("Remplacement des cartes...");
+        piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
 
     }
 
@@ -197,7 +252,11 @@ public class Jeu {
      */
 
     public void jouerOrdinateur() {
-
+        while (!partieEstTerminee()){
+            joueurTourOrdinateur();
+            Ut.pause(500);
+        }
+        System.out.println("Partie finie avec un score de "+this.score+"   👍👍👍");
     }
 
     /**
@@ -213,6 +272,30 @@ public class Jeu {
      */
 
     public void jouer() {
-
+        int reponse1;
+        do {
+            System.out.println("Nouvelle partie, que voulez-vous faire ?");
+            System.out.println("(1) ***** Jouer");
+            System.out.println("(2) ***** Laisser l'Ordi jouer");
+            System.out.println("(3) ***** Quitter");
+            do {
+                reponse1 = Ut.saisirEntier();
+            } while (reponse1 != 1 && reponse1 != 2 && reponse1 != 3);
+            if (reponse1 == 1) {
+                System.out.println("Vous avez sélectionné l'option (1) : Jouer");
+                System.out.println("Préparez vous au lancement de la partie...");
+                Ut.pause(1000);
+                jouerHumain();
+                resetJeu();
+            } else if (reponse1 == 2) {
+                System.out.println("Vous avez sélectionné l'option (2) : Laisser l'Ordi jouer");
+                System.out.println("Préparez vous au lancement de la partie...");
+                Ut.pause(1000);
+                jouerOrdinateur();
+                resetJeu();
+            }
+        }while (reponse1!=3);
+        System.out.println("Vous avez sélectionné l'option (3) : Quitter");
+        System.out.println("Au revoir 👋👋");
     }
 }
