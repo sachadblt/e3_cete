@@ -29,6 +29,7 @@ public class Jeu {
     private int score;
     private Paquet paquet;
     private Table table;
+
     /**
      * Action :
      * - Initialise le jeu "E3Cète" en initialisant le score du joueur, le paquet et la table.
@@ -53,8 +54,7 @@ public class Jeu {
         for (int i = 0; i < numerosDeCartes.length; i++) {
             table.ajoutPrecis(numerosDeCartes[i], paquet.piocher(1)[0]);
 
-        for (int i=0;i<numerosDeCartes.length;i++){
-            table.ajoutPrecis(numerosDeCartes[i],paquet.piocher(1)[0]);
+
         }
     }
 
@@ -64,8 +64,8 @@ public class Jeu {
 
     public void resetJeu() {
         paquet.melanger();
-        paquet.indice=0;
-        this.table = new Table(3,3);
+        paquet.indice = 0;
+        this.table = new Table(3, 3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
         System.out.println(table);
 
@@ -77,19 +77,19 @@ public class Jeu {
 
     public static boolean estUnE3C(Carte[] cartes) {
         int compteE3C = 0;
-        if ((cartes[0].getCouleur()==cartes[1].getCouleur()&&cartes[1].getCouleur()==cartes[2].getCouleur())||(cartes[0].getCouleur()!=cartes[1].getCouleur()&&cartes[1].getCouleur()!=cartes[2].getCouleur()&&cartes[0].getCouleur()!=cartes[2].getCouleur())){
+        if ((cartes[0].getCouleur() == cartes[1].getCouleur() && cartes[1].getCouleur() == cartes[2].getCouleur()) || (cartes[0].getCouleur() != cartes[1].getCouleur() && cartes[1].getCouleur() != cartes[2].getCouleur() && cartes[0].getCouleur() != cartes[2].getCouleur())) {
             compteE3C++;
         }
-        if ((cartes[0].getTexture()==cartes[1].getTexture()&&cartes[1].getTexture()==cartes[2].getTexture())||(cartes[0].getTexture()!=cartes[1].getTexture()&&cartes[1].getTexture()!=cartes[2].getTexture()&&cartes[0].getTexture()!=cartes[2].getTexture())) {
+        if ((cartes[0].getTexture() == cartes[1].getTexture() && cartes[1].getTexture() == cartes[2].getTexture()) || (cartes[0].getTexture() != cartes[1].getTexture() && cartes[1].getTexture() != cartes[2].getTexture() && cartes[0].getTexture() != cartes[2].getTexture())) {
             compteE3C++;
         }
-        if ((cartes[0].getFigure()==cartes[1].getFigure()&&cartes[1].getFigure()==cartes[2].getFigure())||(cartes[0].getFigure()!=cartes[1].getFigure()&&cartes[1].getFigure()!=cartes[2].getFigure()&&cartes[0].getFigure()!=cartes[2].getFigure())) {
+        if ((cartes[0].getFigure() == cartes[1].getFigure() && cartes[1].getFigure() == cartes[2].getFigure()) || (cartes[0].getFigure() != cartes[1].getFigure() && cartes[1].getFigure() != cartes[2].getFigure() && cartes[0].getFigure() != cartes[2].getFigure())) {
             compteE3C++;
         }
-        if ((cartes[0].getNbFigures()==cartes[1].getNbFigures()&&cartes[1].getNbFigures()==cartes[2].getNbFigures())||(cartes[0].getNbFigures()!=cartes[1].getNbFigures()&&cartes[1].getNbFigures()!=cartes[2].getNbFigures()&&cartes[0].getNbFigures()!=cartes[2].getNbFigures())) {
+        if ((cartes[0].getNbFigures() == cartes[1].getNbFigures() && cartes[1].getNbFigures() == cartes[2].getNbFigures()) || (cartes[0].getNbFigures() != cartes[1].getNbFigures() && cartes[1].getNbFigures() != cartes[2].getNbFigures() && cartes[0].getNbFigures() != cartes[2].getNbFigures())) {
             compteE3C++;
         }
-        if (compteE3C==4){
+        if (compteE3C == 4) {
             return true;
         }
         return false;
@@ -103,18 +103,22 @@ public class Jeu {
      */
 
     public int[] chercherE3CSurTableOrdinateur() {
-        Carte[] aTest=new Carte[3];
+        Carte[] aTest = new Carte[3];
+        int[] t = new int[3];
         for (int i = 0; i < 9000; i++) {
             do {
 
 
                 aTest[0] = table.uneCarte();
+                aTest[1] = table.uneCarte();
                 aTest[2] = table.uneCarte();
-                aTest[3] = table.uneCarte();
-            }while (aTest[0].compareTo(aTest[1])!=0 && aTest[2].compareTo(aTest[1])!=0 &&aTest[0].compareTo(aTest[2])!=0);
+            } while (aTest[0].compareTo(aTest[1]) == 0 && aTest[2].compareTo(aTest[1]) == 0 && aTest[0].compareTo(aTest[2]) == 0);
 
-            if (estUnE3C(aTest)){
-                return  ;
+            if (estUnE3C(aTest)) {
+                System.out.println(aTest[0]);
+                System.out.println(aTest[1]);
+                System.out.println(aTest[2]);
+                return true;
             }
 
 
@@ -129,7 +133,16 @@ public class Jeu {
      */
 
     public int[] selectionAleatoireDeCartesOrdinateur() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        int[] carteAleatoire = new int[3];
+
+        do {
+
+
+            carteAleatoire[0] = Ut.randomMinMax(0,table.getTaille());
+            carteAleatoire[1] = Ut.randomMinMax(0,table.getTaille());
+            carteAleatoire[2] = Ut.randomMinMax(0,table.getTaille());
+        } while (carteAleatoire[0]== carteAleatoire[1]&& carteAleatoire[1]==carteAleatoire[2]  );
+    return carteAleatoire;
     }
 
     /**

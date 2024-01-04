@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Main {
 
     /**
@@ -12,7 +14,8 @@ public class Main {
         //Paquet.testTris();
 
         Jeu jeu = new Jeu();
-        jeu.resetJeu();
+        //jeu.resetJeu();
+        System.out.println((jeu.chercherE3CSurTableOrdinateur()));
 
 
         /*
