@@ -119,7 +119,9 @@ public class Carte {
     @Override
     public String toString() {
         String carte = this.nbFigures + "-" + this.figure.getAbreviation() + "-" + this.texture.getAbreviation();
-        return getCouleur().getAbreviation()+carte;
+        return getCouleur().getAbreviation()+carte+"\u001B[0m";
+
+
     }
 
 }

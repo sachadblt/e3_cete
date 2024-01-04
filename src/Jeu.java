@@ -60,9 +60,10 @@ public class Jeu {
      */
 
     public void resetJeu() {
-        paquet.trierSelection();
+        paquet.indice = Paquet.getNombreCartesAGenerer(Couleur.values(),3,Figure.values(),Texture.values());
         paquet.melanger();
-        paquet.indice = 0;
+        this.score=0;
+
         this.table = new Table(3, 3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
         System.out.println(table);
