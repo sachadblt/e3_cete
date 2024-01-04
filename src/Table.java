@@ -106,7 +106,7 @@ public class Table {
             lesCarte[i]=faireSelectionneUneCarte();
         }
         return lesCarte;
-        }
+    }
 
         /**
          * Action : Affiche les cartes de la table correspondantes aux numéros de cartes contenus dans selection
