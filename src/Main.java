@@ -13,14 +13,10 @@ public class Main {
 
         Jeu jeu = new Jeu();
         System.out.println(jeu);
-
-
-        /*
         Table t = new Table(3,3);
         System.out.println(t);
-        t.carteExiste(coo);
-        System.out.println(coo);
-        */
+        //t.carteExiste(coo);
+        //System.out.println(coo);
 
 
     }

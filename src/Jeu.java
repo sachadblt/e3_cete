@@ -39,6 +39,9 @@ public class Jeu {
         this.score = 0;
         this.paquet = new Paquet(Couleur.values(),3, Figure.values(),Texture.values() );
         this.table = new Table(3,3);
+        for (int i =0;i< table.getTaille();i++){
+
+        }
     }
 
     /**
