@@ -108,7 +108,6 @@ public class Jeu {
         for (int i = 0; i < 9000; i++) {
             do {
 
-
                 aTest[0] = table.uneCarte();
                 aTest[1] = table.uneCarte();
                 aTest[2] = table.uneCarte();
