@@ -29,6 +29,7 @@ public class Jeu {
     private int score;
     private Paquet paquet;
     private Table table;
+
     /**
      * Action :
      * - Initialise le jeu "E3Cète" en initialisant le score du joueur, le paquet et la table.
@@ -37,9 +38,9 @@ public class Jeu {
 
     public Jeu() {
         this.score = 0;
-        this.paquet = new Paquet(Couleur.values(),3, Figure.values(),Texture.values() );
+        this.paquet = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
         paquet.melanger();
-        this.table = new Table(3,3);
+        this.table = new Table(3, 3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
         System.out.println(table);
     }
@@ -50,8 +51,8 @@ public class Jeu {
      */
 
     public void piocherEtPlacerNouvellesCartes(int[] numerosDeCartes) {
-        for (int i=0;i<numerosDeCartes.length;i++){
-            table.ajoutPrecis(numerosDeCartes[i],paquet.piocher(1)[0]);
+        for (int i = 0; i < numerosDeCartes.length; i++) {
+            table.ajoutPrecis(numerosDeCartes[i], paquet.piocher(1)[0]);
 
         }
     }
@@ -80,7 +81,23 @@ public class Jeu {
      */
 
     public int[] chercherE3CSurTableOrdinateur() {
-        throw new RuntimeException("Méthode non implémentée ! Effacez cette ligne et écrivez le code nécessaire");
+        Carte[] aTest=new Carte[3];
+        for (int i = 0; i < 9000; i++) {
+            do {
+
+
+                aTest[0] = table.uneCarte();
+                aTest[2] = table.uneCarte();
+                aTest[3] = table.uneCarte();
+            }while (aTest[0].compareTo(aTest[1])!=0 && aTest[2].compareTo(aTest[1])!=0 &&aTest[0].compareTo(aTest[2])!=0);
+
+            if (estUnE3C(aTest)){
+                return  ;
+            }
+
+
+        }
+        return null;
     }
 
     /**

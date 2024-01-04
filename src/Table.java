@@ -133,4 +133,9 @@ public class Table {
     public void ajoutPrecis(int numCarte, Carte carte){
         table[numCarte-1]=carte;
     }
+    public Carte uneCarte(){
+         Carte uneCarte = table[Ut.randomMinMax(0, 8)];
+         return uneCarte;
+    }
+
 }
