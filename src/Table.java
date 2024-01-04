@@ -104,8 +104,20 @@ public class Table {
 
     public int[] selectionnerCartesJoueur(int nbCartes) {
         int[] lesCarte = new int[nbCartes];
+        int b=0;
         for (int i = 0; i < nbCartes; i++) {
-            lesCarte[i] = faireSelectionneUneCarte();
+            int carte;
+            do {
+                carte = faireSelectionneUneCarte();
+                for (int a=0;a<i;a++){
+                    if (lesCarte[a]==carte){
+                        b++;
+                        System.out.println("Veuillez renseigner une case différente");
+                    }
+                }
+            }while (b>0);
+            lesCarte[i] = carte;
+            b=0;
         }
         return lesCarte;
     }

@@ -170,9 +170,9 @@ public class Jeu {
      */
 
     public void jouerTourHumain() {
-        System.out.println("\u001B[38;2;148;0;211m"+"                *****");
+        System.out.println("\u001B[38;2;148;0;211m"+"                ******");
         System.out.println("Votre score :   * "+this.score+" *");
-        System.out.println("                *****"+"\u001B[0m");
+        System.out.println("                ******"+"\u001B[0m");
         System.out.println(table);
         int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
         Carte[] cartesSelectionnees = new Carte[3];
@@ -215,9 +215,9 @@ public class Jeu {
      */
 
     public void joueurTourOrdinateur() {
-        System.out.println("\u001B[38;2;148;0;211m"+"                    *****");
+        System.out.println("\u001B[38;2;148;0;211m"+"                    ******");
         System.out.println("Score de l'Ordi :   * "+this.score+" *");
-        System.out.println("                    *****"+"\u001B[0m");
+        System.out.println("                    ******"+"\u001B[0m");
         System.out.println(table);
         int[] numeroCartesSelectionnees = new int[3];
         Carte[] cartesSelectionnees = new Carte[3];
