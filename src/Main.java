@@ -7,7 +7,7 @@ public class Main {
      */
     public static void main(String[]args) {
 
-        Paquet.testTris();
+        Paquet.testTestTris();
 
         /*
         Carte c1= new Carte(Couleur.JAUNE,2,Figure.losange,Texture.rayure);
@@ -15,10 +15,10 @@ public class Main {
         //System.out.println(c2.compareTo(c1));
         String str = "2,3";
         Coordonnees coo= new Coordonnees(1,3);
-        //Paquet.testTris();
+        Paquet.testTris();
 
-        Jeu jeu = new Jeu();
-        jeu.jouer();
+        //Jeu jeu = new Jeu();
+        //jeu.jouer();
         Paquet paquet = new Paquet(Couleur.values(),3,Figure.values(),Texture.values());
 
 
