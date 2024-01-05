@@ -10,7 +10,7 @@ public class Main {
         //Paquet.testTestTris();
 
         Jeu jeu = new Jeu();
-        jeu.proba3CR();
+        jeu.probaE3C();
 
         /*
         Carte c1= new Carte(Couleur.JAUNE,2,Figure.losange,Texture.rayure);
