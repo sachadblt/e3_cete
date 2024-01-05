@@ -114,7 +114,7 @@ public class Paquet {
             this.cartes[indiceMin] = c1;
             compte++;
         }
-        System.out.println("actions : "+compte);
+        System.out.println("actions selection : "+compte);
 
         return this;
     }
@@ -151,9 +151,8 @@ public class Paquet {
                     compte++;
                 }
             }
-            System.out.println("actions : "+compte);
         }
-        System.out.println("actions FINALES BULLES: "+compte);
+        System.out.println("actions bulles : "+compte);
         return this;
     }
 
@@ -185,7 +184,7 @@ public class Paquet {
             this.cartes[j + 1] = c1;
             compte++;
         }
-        System.out.println("actions : "+compte);
+        System.out.println("actions insertion : "+compte);
         return this;
     }
 
@@ -223,15 +222,33 @@ public class Paquet {
     }
     public static void testTestTris() {
         Paquet paquet = new Paquet(Couleur.values(), 2000, Figure.values(), Texture.values());
-        paquet.melanger();
-        long bulles = Ut.getTempsExecution(paquet::trierBulles);
-        System.out.println(bulles);
-        paquet.melanger();
-        long slect = Ut.getTempsExecution(paquet::trierSelection);
-        System.out.println(slect);
-        paquet.melanger();
-        long inser = Ut.getTempsExecution(paquet::trierInsertion);
-        System.out.println(inser);
+        long moyselection=0;
+        long moybulle=0;
+        long moyintersection=0;
+        for (int i=0;i<50;i++){
+            paquet.melanger();
+            System.out.println("temps trie selection ");
+            long tempsExec = Ut.getTempsExecution(paquet::trierSelection);
+            moyselection+=tempsExec;
+            System.out.println(tempsExec);
+
+
+            paquet.melanger();
+            System.out.println("temps trie bulles ");
+            long tempsExecbu = Ut.getTempsExecution(paquet::trierBulles);
+            moybulle+=tempsExecbu;
+            System.out.println(tempsExecbu);
+
+
+            paquet.melanger();
+            System.out.println("temps trie intersection ");
+            long tempsExecin = Ut.getTempsExecution(paquet::trierInsertion);
+            moyintersection+=tempsExecin;
+            System.out.println(tempsExecin);}
+
+        System.out.println("Moyenne temps trie selection : " + moyselection / 50);
+        System.out.println("Moyenne temps trie bulles : " + moybulle / 50);
+        System.out.println("Moyenne temps trie insertion : " + moyintersection / 50);
     }
 
     /**
