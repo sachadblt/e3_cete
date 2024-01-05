@@ -67,6 +67,7 @@ public class Table {
      */
     public boolean carteExiste(Coordonnees coordonnees) {
         if (coordonnees.getLigne() <= 0 || coordonnees.getColonne() <= 0 || coordonnees.getLigne() > this.hauteur || coordonnees.getColonne() > this.largeur) {
+            System.out.println("la carte n'existe pas");
             return false;
         }
 

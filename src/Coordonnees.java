@@ -29,10 +29,10 @@ public class Coordonnees {
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
 
-        if (formatEstValide(input)){
-        this.i = Integer.parseInt(splited[0]);
-        this.j = Integer.parseInt(splited[1]);
-    }
+        if (formatEstValide(input)) {
+            this.i = Integer.parseInt(splited[0]);
+            this.j = Integer.parseInt(splited[1]);
+        }
 
 
     }
@@ -57,16 +57,20 @@ public class Coordonnees {
      * Aide : On peut utiliser Ut.estNombre pour vérifier qu'une chaîne de caractères est bien un nombre.
      */
     public static boolean formatEstValide(String input) {
-        boolean estNombre=true;
+        boolean estNombre = true;
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
-        for (int i=0;i<2;i++){
-            estNombre=Ut.estNombre(splited[i]);
-            if (!estNombre){
+        if (splited.length != 2) {
+            return false;
+        }
+        for (int i = 0; i < 2; i++) {
+            estNombre = Ut.estNombre(splited[i]);
+            if (!estNombre) {
                 return estNombre;
             }
 
         }
+
         return estNombre;
     }
 }
