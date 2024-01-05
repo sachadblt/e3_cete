@@ -303,9 +303,10 @@ public class Jeu {
     public void proba3CR() {
 
         double cr = 0;
-
         int nbR = 0;
-            for (int i = 0; i < 1000; i++) {
+        int v = 0;
+        for (int j = 0; j < 100; j++) {
+            for (int i = 0; i < 1000 + v; i++) {
                 Paquet p = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
 
                 p.melanger();
@@ -320,10 +321,17 @@ public class Jeu {
                     cr++;
 
                 }
-                nbR=0;
+                nbR = 0;
 
             }
-            System.out.println(cr / 1000);
+
+
+            System.out.println("proba sur " + (1000 + v) + " essaie");
+            System.out.println(cr / (1000 +v));
+            v += 100;
+            cr = 0;
+        }
+
     }
 
 
