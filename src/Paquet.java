@@ -107,8 +107,12 @@ public class Paquet {
                     this.cartes[indiceMin].getFigure(), this.cartes[indiceMin].getTexture());
             this.cartes[indiceMin] = c1;
         }
+
+
         return this;
     }
+
+
 
 
     /**
@@ -170,9 +174,9 @@ public class Paquet {
      */
 
     public static void testTris(){
-        Paquet paquet = new Paquet(Couleur.values(), 2, Figure.values(), Texture.values());
+        Paquet paquet = new Paquet(Couleur.values(), 2000, Figure.values(), Texture.values());
         paquet.melanger();
-
+/*
         System.out.println("Paquet avant le tri par selection :");
         System.out.println(paquet);
         paquet.trierSelection();
@@ -193,7 +197,10 @@ public class Paquet {
         System.out.println(paquet);
         paquet.trierInsertion();
         System.out.println("Paquet après le tri par insertion ----------------------------------");
-        System.out.println(paquet);
+        System.out.println(paquet);*/
+        long tempsExec = Ut.getTempsExecution(paquet::trierSelection);
+        System.out.println(tempsExec);
+
     }
 
     /**

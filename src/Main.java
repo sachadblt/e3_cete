@@ -6,6 +6,10 @@ public class Main {
      * Action : lance une partie de jeu "E3Cète"
      */
     public static void main(String[]args) {
+
+        Paquet.testTris();
+
+        /*
         Carte c1= new Carte(Couleur.JAUNE,2,Figure.losange,Texture.rayure);
         Carte c2=new Carte(Couleur.ROUGE,3,Figure.rectangle,Texture.pleine);
         //System.out.println(c2.compareTo(c1));
@@ -15,6 +19,7 @@ public class Main {
 
         Jeu jeu = new Jeu();
         jeu.jouer();
+        Paquet paquet = new Paquet(Couleur.values(),3,Figure.values(),Texture.values());
 
 
 
@@ -25,7 +30,6 @@ public class Main {
         t.carteExiste(coo);
         System.out.println(coo);
         */
-
     }
 
 
