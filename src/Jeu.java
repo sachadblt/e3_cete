@@ -328,11 +328,39 @@ public class Jeu {
 
             System.out.println("proba sur " + (1000 + v) + " essaie");
             System.out.println(cr / (1000 +v));
-            v += 100;
+            v += 1000;
             cr = 0;
         }
 
     }
+
+    public void probaE3C() {
+
+        double cr = 0;
+        int nbR = 0;
+        int v = 0;
+        for (int j = 0; j < 100; j++) {
+            for (int i = 0; i < 1000 + v; i++) {
+                Paquet p = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
+
+                p.melanger();
+                Table t = new Table(3, 3);
+                t.ajoutCarte(p.piocher(t.getTaille()));
+
+                if (chercherE3CSurTableOrdinateur()!=null) {
+                    cr++;
+
+                }
+                nbR = 0;
+
+            }
+
+
+            System.out.println("proba sur " + (1000 + v) + " essaiE dE avoirE unE E3CE");
+            System.out.println(cr / (1000 +v));
+            v += 1000;
+            cr = 0;
+        }}
 
 
 }
