@@ -61,11 +61,12 @@ public class Coordonnees {
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
         if (splited.length != 2) {
+            System.out.println("Format non valide, saisissez une nouvelle carte");
             return false;
         }
-        for (int i = 0; i < 2; i++) {
-            estNombre = Ut.estNombre(splited[i]);
-            if (!estNombre) {
+        for (int i=0;i<2;i++){
+            estNombre=Ut.estNombre(splited[i]);
+            if (!estNombre){
                 return estNombre;
             }
 
