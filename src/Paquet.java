@@ -198,8 +198,35 @@ public class Paquet {
         paquet.trierInsertion();
         System.out.println("Paquet après le tri par insertion ----------------------------------");
         System.out.println(paquet);*/
+
+        long moyselection=0;
+        long moybulle=0;
+        long moyintersection=0;
+
+        for (int i=0;i<50;i++){
+        paquet.melanger();
+        System.out.println("temps trie selection ");
         long tempsExec = Ut.getTempsExecution(paquet::trierSelection);
+        moyselection+=tempsExec;
         System.out.println(tempsExec);
+
+
+        paquet.melanger();
+        System.out.println("temps trie bulles ");
+        long tempsExecbu = Ut.getTempsExecution(paquet::trierBulles);
+        moybulle+=tempsExecbu;
+        System.out.println(tempsExecbu);
+
+
+        paquet.melanger();
+        System.out.println("temps trie intersection ");
+        long tempsExecin = Ut.getTempsExecution(paquet::trierInsertion);
+        moyintersection+=tempsExecin;
+        System.out.println(tempsExecin);}
+
+        System.out.println("Moyenne temps trie selection : " + moyselection / 50);
+        System.out.println("Moyenne temps trie bulles : " + moybulle / 50);
+        System.out.println("Moyenne temps trie insertion : " + moyintersection / 50);
 
     }
 
