@@ -318,8 +318,9 @@ public class Jeu {
                 }
                 if (nbR == 3) {
                     cr++;
-                    nbR=0;
+
                 }
+                nbR=0;
 
             }
             System.out.println(cr / 1000);
