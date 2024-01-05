@@ -63,10 +63,10 @@ public class Table {
     }
 
     /**
-     * Résullat : Vrai la carte située aux coordonnées précisées en paramètre est une carte possible pour la table.
+     * Résultat : Vrai si la carte située aux coordonnées précisées en paramètre est une carte possible pour la table.
      */
     public boolean carteExiste(Coordonnees coordonnees) {
-        if (this.hauteur < coordonnees.getLigne() && this.largeur < coordonnees.getColonne()) {
+        if (coordonnees.getLigne() <= 0 || coordonnees.getColonne() <= 0 || coordonnees.getLigne() > this.hauteur || coordonnees.getColonne() > this.largeur) {
             return false;
         }
 
