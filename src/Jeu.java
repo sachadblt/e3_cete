@@ -60,9 +60,9 @@ public class Jeu {
      */
 
     public void resetJeu() {
-        paquet.indice = Paquet.getNombreCartesAGenerer(Couleur.values(),3,Figure.values(),Texture.values());
+        paquet.indice = Paquet.getNombreCartesAGenerer(Couleur.values(), 3, Figure.values(), Texture.values());
         paquet.melanger();
-        this.score=0;
+        this.score = 0;
 
         this.table = new Table(3, 3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
@@ -114,12 +114,12 @@ public class Jeu {
             if (estUnE3C(aTest)) {
 
 
-                for (int j=0;j<3;j++){
+                for (int j = 0; j < 3; j++) {
                     Carte c1 = aTest[j];
-                    for (int k=1;k<=this.table.getTaille();k++){
-                        if(c1.compareTo(this.table.getCarte(k))==0){
-                            t[j]=k;
-                            k=this.table.getTaille();
+                    for (int k = 1; k <= this.table.getTaille(); k++) {
+                        if (c1.compareTo(this.table.getCarte(k)) == 0) {
+                            t[j] = k;
+                            k = this.table.getTaille();
                         }
 
                     }
@@ -141,11 +141,11 @@ public class Jeu {
         int[] carteAleatoire = new int[3];
 
         do {
-            carteAleatoire[0] = Ut.randomMinMax(1,table.getTaille());
-            carteAleatoire[1] = Ut.randomMinMax(1,table.getTaille());
-            carteAleatoire[2] = Ut.randomMinMax(1,table.getTaille());
-        } while (carteAleatoire[0]== carteAleatoire[1]&& carteAleatoire[1]==carteAleatoire[2]  );
-    return carteAleatoire;
+            carteAleatoire[0] = Ut.randomMinMax(1, table.getTaille());
+            carteAleatoire[1] = Ut.randomMinMax(1, table.getTaille());
+            carteAleatoire[2] = Ut.randomMinMax(1, table.getTaille());
+        } while (carteAleatoire[0] == carteAleatoire[1] && carteAleatoire[1] == carteAleatoire[2]);
+        return carteAleatoire;
     }
 
     /**
@@ -153,7 +153,7 @@ public class Jeu {
      */
 
     public boolean partieEstTerminee() {
-        if (paquet.estVide()){
+        if (paquet.estVide()) {
             return true;
         }
         return false;
@@ -170,23 +170,22 @@ public class Jeu {
      */
 
     public void jouerTourHumain() {
-        System.out.println("\u001B[38;2;148;0;211m"+"                ******");
-        System.out.println("Votre score :   * "+this.score+" *");
-        System.out.println("                ******"+"\u001B[0m");
+        System.out.println("\u001B[38;2;148;0;211m" + "                ******");
+        System.out.println("Votre score :   * " + this.score + " *");
+        System.out.println("                ******" + "\u001B[0m");
         System.out.println(table);
         int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
         Carte[] cartesSelectionnees = new Carte[3];
-        for (int i=0;i<3;i++){
+        for (int i = 0; i < 3; i++) {
             cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
         }
         table.afficherSelection(numeroCartesSelectionnees);
-        if (estUnE3C(cartesSelectionnees)){
-            this.score+=3;
-            System.out.println("\u001B[32m"+"Bravo ! Vous gagnez 3 points !"+"\u001B[0m");
-        }
-        else {
-            this.score-=1;
-            System.out.println("\u001B[31m"+"Oh non... vous perdez 1 point..."+"\u001B[0m");
+        if (estUnE3C(cartesSelectionnees)) {
+            this.score += 3;
+            System.out.println("\u001B[32m" + "Bravo ! Vous gagnez 3 points !" + "\u001B[0m");
+        } else {
+            this.score -= 1;
+            System.out.println("\u001B[31m" + "Oh non... vous perdez 1 point..." + "\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
@@ -198,10 +197,10 @@ public class Jeu {
      */
 
     public void jouerHumain() {
-        while (!partieEstTerminee()){
+        while (!partieEstTerminee()) {
             jouerTourHumain();
         }
-        System.out.println("Partie finie avec un score de "+this.score+"   👍👍👍");
+        System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }
 
     /**
@@ -215,32 +214,31 @@ public class Jeu {
      */
 
     public void joueurTourOrdinateur() {
-        System.out.println("\u001B[38;2;148;0;211m"+"                    ******");
-        System.out.println("Score de l'Ordi :   * "+this.score+" *");
-        System.out.println("                    ******"+"\u001B[0m");
+        System.out.println("\u001B[38;2;148;0;211m" + "                    ******");
+        System.out.println("Score de l'Ordi :   * " + this.score + " *");
+        System.out.println("                    ******" + "\u001B[0m");
         System.out.println(table);
         int[] numeroCartesSelectionnees = new int[3];
         Carte[] cartesSelectionnees = new Carte[3];
 
-        if (chercherE3CSurTableOrdinateur()!=null) {
+        if (chercherE3CSurTableOrdinateur() != null) {
             numeroCartesSelectionnees = chercherE3CSurTableOrdinateur();
 
-            for (int i=0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
             if (estUnE3C(cartesSelectionnees)) {
                 this.score += 3;
-                System.out.println("\u001B[32m"+"Bravo ! L'Ordi gagnez 3 points !"+"\u001B[0m");
+                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez 3 points !" + "\u001B[0m");
             }
-        }
-        else {
-            for (int i=0; i <3; i++) {
+        } else {
+            for (int i = 0; i < 3; i++) {
                 numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
 
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
-            this.score-=1;
-            System.out.println("\u001B[31m"+"Oh non... l'Ordi perd 1 point..."+"\u001B[0m");
+            this.score -= 1;
+            System.out.println("\u001B[31m" + "Oh non... l'Ordi perd 1 point..." + "\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
@@ -255,11 +253,11 @@ public class Jeu {
      */
 
     public void jouerOrdinateur() {
-        while (!partieEstTerminee()){
+        while (!partieEstTerminee()) {
             joueurTourOrdinateur();
             //Ut.pause(500);
         }
-        System.out.println("Partie finie avec un score de "+this.score+"   👍👍👍");
+        System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }
 
     /**
@@ -278,9 +276,9 @@ public class Jeu {
         int reponse1;
         do {
             System.out.println("Nouvelle partie, que voulez-vous faire ?");
-            System.out.println("\u001B[38;2;128;0;128m"+"(1)"+"\u001B[0m"+" ***** Jouer");
-            System.out.println("\u001B[38;2;128;0;128m"+"(2)"+"\u001B[0m"+" ***** Laisser l'Ordi jouer");
-            System.out.println("\u001B[38;2;128;0;128m"+"(3)"+"\u001B[0m"+" ***** Quitter");
+            System.out.println("\u001B[38;2;128;0;128m" + "(1)" + "\u001B[0m" + " ***** Jouer");
+            System.out.println("\u001B[38;2;128;0;128m" + "(2)" + "\u001B[0m" + " ***** Laisser l'Ordi jouer");
+            System.out.println("\u001B[38;2;128;0;128m" + "(3)" + "\u001B[0m" + " ***** Quitter");
             do {
                 reponse1 = Ut.saisirEntier();
             } while (reponse1 != 1 && reponse1 != 2 && reponse1 != 3);
@@ -297,8 +295,35 @@ public class Jeu {
                 jouerOrdinateur();
                 resetJeu();
             }
-        }while (reponse1!=3);
+        } while (reponse1 != 3);
         System.out.println("Vous avez sélectionné l'option (3) : Quitter");
         System.out.println("Au revoir 👋👋");
     }
+
+    public void proba3CR() {
+
+        double cr = 0;
+
+        int nbR = 0;
+            for (int i = 0; i < 1000; i++) {
+                Paquet p = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
+
+                p.melanger();
+                Table t = new Table(3, 3);
+                t.ajoutCarte(p.piocher(t.getTaille()));
+                for (int i1 = 1; i1 < 10; i1++) {
+                    if (Couleur.ROUGE == t.getCarte(i1).getCouleur()) {
+                        nbR++;
+                    }
+                }
+                if (nbR == 3) {
+                    cr++;
+                    nbR=0;
+                }
+
+            }
+            System.out.println(cr / 1000);
+    }
+
+
 }

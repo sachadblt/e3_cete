@@ -7,7 +7,10 @@ public class Main {
      */
     public static void main(String[]args) {
 
-        Paquet.testTestTris();
+        //Paquet.testTestTris();
+
+        Jeu jeu = new Jeu();
+        jeu.proba3CR();
 
         /*
         Carte c1= new Carte(Couleur.JAUNE,2,Figure.losange,Texture.rayure);

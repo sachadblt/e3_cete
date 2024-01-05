@@ -222,9 +222,9 @@ public class Paquet {
 
     }
     public static void testTestTris() {
-       /* long moyselection=0;
+        long moyselection=0;
         long moybulle=0;
-        long moyintersection=0;*/
+        long moyintersection=0;
         for (int i=1;i<2000;i+=100){
             Paquet paquet = new Paquet(Couleur.values(), i, Figure.values(), Texture.values());
             System.out.println(getNombreCartesAGenerer(Couleur.values(), i, Figure.values(), Texture.values()));
@@ -232,30 +232,30 @@ public class Paquet {
             paquet.melanger();
             System.out.println("temps trie selection ");
             long tempsExec = Ut.getTempsExecution(paquet::trierSelection);
-            //moyselection+=tempsExec;
+            moyselection+=tempsExec;
             System.out.println(tempsExec);
 
 
             paquet.melanger();
             System.out.println("temps trie bulles ");
             long tempsExecbu = Ut.getTempsExecution(paquet::trierBulles);
-            //moybulle+=tempsExecbu;
+            moybulle+=tempsExecbu;
             System.out.println(tempsExecbu);
 
 
             paquet.melanger();
             System.out.println("temps trie intersection ");
             long tempsExecin = Ut.getTempsExecution(paquet::trierInsertion);
-            //moyintersection+=tempsExecin;
+            moyintersection+=tempsExecin;
             System.out.println(tempsExecin);
             System.out.println();
             System.out.println();
 
         }
 
-       /* System.out.println("Moyenne temps trie selection : " + moyselection / 50);
+        System.out.println("Moyenne temps trie selection : " + moyselection / 50);
         System.out.println("Moyenne temps trie bulles : " + moybulle / 50);
-        System.out.println("Moyenne temps trie insertion : " + moyintersection / 50);*/
+        System.out.println("Moyenne temps trie insertion : " + moyintersection / 50);
     }
 
     /**
