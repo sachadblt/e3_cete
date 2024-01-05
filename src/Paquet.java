@@ -175,6 +175,7 @@ public class Paquet {
 
     public static void testTris(){
         Paquet paquet = new Paquet(Couleur.values(), 2000, Figure.values(), Texture.values());
+        System.out.println(getNombreCartesAGenerer(Couleur.values(), 2000, Figure.values(), Texture.values()));
         paquet.melanger();
 /*
         System.out.println("Paquet avant le tri par selection :");
