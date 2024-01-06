@@ -50,8 +50,18 @@ public class Table {
      */
 
     public String toString() {
-        String table = "\n";
+        int ligne=1;
+        System.out.println();
+        String table = "";
+        String numLigne="    ";
+        for (int j=1;j<=this.largeur;j++){
+            numLigne+=j+"      ";
+        }
+        System.out.println(numLigne);
         for (int i = 0; i < this.hauteur*this.largeur; i++) {
+            if ((i+1)%3==1){
+                table+=ligne+" ";
+            ligne++;}
             table = table + this.table[i]+"  ";
             if ((i+1)%this.largeur==0){
             table += "\n";
@@ -87,7 +97,7 @@ public class Table {
     public int faireSelectionneUneCarte() {
         Coordonnees coo;
         do {
-            System.out.println("selectioner une carte avec les coordonnes");
+            System.out.println("selectioner une carte avec les coordonnes (int,int)");
             coo = new Coordonnees(Ut.saisirChaine());
         } while (!carteExiste(coo));
 

@@ -227,6 +227,8 @@ public class Jeu {
             for (int i = 0; i < 3; i++) {
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
+            table.afficherSelection(numeroCartesSelectionnees);
+
             if (estUnE3C(cartesSelectionnees)) {
                 this.score += 3;
                 System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez 3 points !" + "\u001B[0m");
@@ -234,6 +236,7 @@ public class Jeu {
         } else {
             for (int i = 0; i < 3; i++) {
                 numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
+                table.afficherSelection(numeroCartesSelectionnees);
 
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
@@ -255,7 +258,7 @@ public class Jeu {
     public void jouerOrdinateur() {
         while (!partieEstTerminee()) {
             joueurTourOrdinateur();
-            //Ut.pause(500);
+            Ut.pause(1000);
         }
         System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }
@@ -278,25 +281,31 @@ public class Jeu {
             System.out.println("Nouvelle partie, que voulez-vous faire ?");
             System.out.println("\u001B[38;2;128;0;128m" + "(1)" + "\u001B[0m" + " ***** Jouer");
             System.out.println("\u001B[38;2;128;0;128m" + "(2)" + "\u001B[0m" + " ***** Laisser l'Ordi jouer");
-            System.out.println("\u001B[38;2;128;0;128m" + "(3)" + "\u001B[0m" + " ***** Quitter");
+            System.out.println("\u001B[38;2;128;0;128m" + "(3)" + "\u001B[0m" + " ***** Regle");
+            System.out.println("\u001B[38;2;128;0;128m" + "(4)" + "\u001B[0m" + " ***** Quitter");
             do {
                 reponse1 = Ut.saisirEntier();
-            } while (reponse1 != 1 && reponse1 != 2 && reponse1 != 3);
+            } while (reponse1 != 1 && reponse1 != 2 && reponse1 != 3 && reponse1 != 4);
             if (reponse1 == 1) {
                 System.out.println("Vous avez sélectionné l'option (1) : Jouer");
                 System.out.println("Préparez vous au lancement de la partie...");
-                //Ut.pause(1000);
+                Ut.pause(1000);
                 jouerHumain();
                 resetJeu();
             } else if (reponse1 == 2) {
                 System.out.println("Vous avez sélectionné l'option (2) : Laisser l'Ordi jouer");
                 System.out.println("Préparez vous au lancement de la partie...");
-                //Ut.pause(1000);
+                Ut.pause(1000);
                 jouerOrdinateur();
                 resetJeu();
+            } else if (reponse1==3) {
+                System.out.println();
+                System.out.println("L objectif est de realiser des ensembles de trois Cartes, notes E3C. Un ensemble de trois Cartes est un E3C si et seulement si : ");
+                System.out.println("Pour chaque caracteristique, l’ensemble des trois Cartes doivent etre toutes egales ou toutes differentes");
+                System.out.println();
             }
-        } while (reponse1 != 3);
-        System.out.println("Vous avez sélectionné l'option (3) : Quitter");
+        } while (reponse1 != 4);
+        System.out.println("Vous avez sélectionné l'option (4) : Quitter");
         System.out.println("Au revoir 👋👋");
     }
 
