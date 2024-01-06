@@ -1,0 +1,371 @@
+/**
+ * La classe Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.
+ * <p>
+ * Règles :
+ * <p>
+ * - On possède un paquet de cartes qui représentent entre une et trois figures (losange, carre ou ovale), une texture
+ * (vide, hachuré ou plein) et une couleur (rouge, jaune ou bleu). La cardinalité des énumérations est fixée à 3 pour cette partie 2 de la SAE uniquement.
+ * <p>
+ * - Une table 3x3 permet de stocker 9 cartes. Au début de la partie, on dispose 9 cartes sur la table, piochées sur le dessus du paquet.
+ * <p>
+ * - A chaque tour, le joueur doit essayer de trouver un E3C.
+ * <p>
+ * - Le joueur doit désigner trois cartes par leurs coordonnées.
+ * - Si ces cartes forment un E3C, il gagne trois points sur son score.
+ * - Si ce n'est pas un E3C, il perd 1 point sur son score.
+ * <p>
+ * - Les trois cartes sont remplacées par de nouvelles cartes piochées dans le paquet.
+ * <p>
+ * - La partie se termine quand il n'y a plus de cartes dans le paquet (même s'il reste des cartes sur la table).
+ * <p>
+ * On a donc besoin :
+ * <p>
+ * - D'un paquet pour stocker toutes les cartes et avoir une pioche.
+ * - D'une table.
+ * - De quoi stocker le score du joueur (humain ou ordinateur).
+ */
+public class Jeu {
+
+    private int score;
+    private Paquet paquet;
+    private Table table;
+
+    /**
+     * Action :
+     * - Initialise le jeu "E3Cète" en initialisant le score du joueur, le paquet et la table.
+     * - La table doit être remplie.
+     */
+
+    public Jeu() {
+        this.score = 0;
+        this.paquet = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
+        paquet.melanger();
+        this.table = new Table(3, 3);
+        this.table.ajoutCarte(paquet.piocher(table.getTaille()));
+    }
+
+    /**
+     * Action : Pioche autant de cartes qu'il y a de numéros de cartes dans le tableau numerosDeCartes et les place
+     * aux positions correspondantes sur la table.
+     */
+
+    public void piocherEtPlacerNouvellesCartes(int[] numerosDeCartes) {
+        for (int i = 0; i < numerosDeCartes.length; i++) {
+            table.ajoutPrecis(numerosDeCartes[i], paquet.piocher(1)[0]);
+        }
+    }
+
+    /**
+     * Action : Ré-initialise les données et variables du jeu afin de rejouer une nouvelle partie.
+     */
+
+    public void resetJeu() {
+        paquet.indice = Paquet.getNombreCartesAGenerer(Couleur.values(), 3, Figure.values(), Texture.values());
+        paquet.melanger();
+        this.score = 0;
+
+        this.table = new Table(3, 3);
+        this.table.ajoutCarte(paquet.piocher(table.getTaille()));
+        System.out.println(table);
+
+    }
+
+    /**
+     * Résullat : Vrai si les cartes passées en paramètre forment un E3C.
+     */
+
+    public static boolean estUnE3C(Carte[] cartes) {
+        int compteE3C = 0;
+        if ((cartes[0].getCouleur() == cartes[1].getCouleur() && cartes[1].getCouleur() == cartes[2].getCouleur()) || (cartes[0].getCouleur() != cartes[1].getCouleur() && cartes[1].getCouleur() != cartes[2].getCouleur() && cartes[0].getCouleur() != cartes[2].getCouleur())) {
+            compteE3C++;
+        }
+        if ((cartes[0].getTexture() == cartes[1].getTexture() && cartes[1].getTexture() == cartes[2].getTexture()) || (cartes[0].getTexture() != cartes[1].getTexture() && cartes[1].getTexture() != cartes[2].getTexture() && cartes[0].getTexture() != cartes[2].getTexture())) {
+            compteE3C++;
+        }
+        if ((cartes[0].getFigure() == cartes[1].getFigure() && cartes[1].getFigure() == cartes[2].getFigure()) || (cartes[0].getFigure() != cartes[1].getFigure() && cartes[1].getFigure() != cartes[2].getFigure() && cartes[0].getFigure() != cartes[2].getFigure())) {
+            compteE3C++;
+        }
+        if ((cartes[0].getNbFigures() == cartes[1].getNbFigures() && cartes[1].getNbFigures() == cartes[2].getNbFigures()) || (cartes[0].getNbFigures() != cartes[1].getNbFigures() && cartes[1].getNbFigures() != cartes[2].getNbFigures() && cartes[0].getNbFigures() != cartes[2].getNbFigures())) {
+            compteE3C++;
+        }
+        if (compteE3C == 4) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Action : Recherche un E3C parmi les cartes disposées sur la table.
+     * Résullat :
+     * - Si un E3C existe, un tableau contenant les numéros de cartes (de la table) qui forment un E3C.
+     * - Sinon, la valeur null.
+     */
+
+    public int[] chercherE3CSurTableOrdinateur() {
+        Carte[] aTest = new Carte[3];
+        int[] t = new int[3];
+        for (int i = 0; i < 9000; i++) {
+            do {
+                aTest[0] = table.uneCarte();
+                aTest[1] = table.uneCarte();
+                aTest[2] = table.uneCarte();
+            } while (aTest[0].compareTo(aTest[1]) == 0 && aTest[2].compareTo(aTest[1]) == 0 && aTest[0].compareTo(aTest[2]) == 0);
+
+            if (estUnE3C(aTest)) {
+
+
+                for (int j = 0; j < 3; j++) {
+                    Carte c1 = aTest[j];
+                    for (int k = 1; k <= this.table.getTaille(); k++) {
+                        if (c1.compareTo(this.table.getCarte(k)) == 0) {
+                            t[j] = k;
+                            k = this.table.getTaille();
+                        }
+
+                    }
+
+                }
+                return t;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Action : Sélectionne alétoirement trois cartes sur la table.
+     * La sélection ne doit pas contenir de doublons
+     * Résullat : un tableau contenant les numéros des cartes sélectionnées alétaoirement
+     */
+
+    public int[] selectionAleatoireDeCartesOrdinateur() {
+        int[] carteAleatoire = new int[3];
+
+        do {
+            carteAleatoire[0] = Ut.randomMinMax(1, table.getTaille());
+            carteAleatoire[1] = Ut.randomMinMax(1, table.getTaille());
+            carteAleatoire[2] = Ut.randomMinMax(1, table.getTaille());
+        } while (carteAleatoire[0] == carteAleatoire[1] && carteAleatoire[1] == carteAleatoire[2]);
+        return carteAleatoire;
+    }
+
+    /**
+     * Résullat : Vrai si la partie en cours est terminée.
+     */
+
+    public boolean partieEstTerminee() {
+        if (paquet.estVide()) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Action : Fait jouer un tour à un joueur humain.
+     * La Table et le score du joueur sont affichés.
+     * Le joueur sélectionne 3 cartes.
+     * - Si c'est un E3C, il gagne trois points.
+     * - Sinon, il perd un point.
+     * Les cartes sélectionnées sont remplacées.
+     * Divers messages d'informations doivent être affichés pour l'ergonomie.
+     */
+
+    public void jouerTourHumain() {
+        System.out.println("\u001B[38;2;148;0;211m" + "                ******");
+        System.out.println("Votre score :   * " + this.score + " *");
+        System.out.println("                ******" + "\u001B[0m");
+        System.out.println(table);
+        int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
+        Carte[] cartesSelectionnees = new Carte[3];
+        for (int i = 0; i < 3; i++) {
+            cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+        }
+        table.afficherSelection(numeroCartesSelectionnees);
+        if (estUnE3C(cartesSelectionnees)) {
+            this.score += 3;
+            System.out.println("\u001B[32m" + "Bravo ! Vous gagnez 3 points !" + "\u001B[0m");
+        } else {
+            this.score -= 1;
+            System.out.println("\u001B[31m" + "Oh non... vous perdez 1 point..." + "\u001B[0m");
+        }
+        System.out.println("Remplacement des cartes...");
+        piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
+    }
+
+    /**
+     * Action : Fait jouer une partie à un joueur humain.
+     * A la fin, le score final du joueur est affiché.
+     */
+
+    public void jouerHumain() {
+        while (!partieEstTerminee()) {
+            jouerTourHumain();
+        }
+        System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
+    }
+
+    /**
+     * Action : Fait jouer un tour à l'ordinateur.
+     * La Table et le score de l'ordinateur sont affichés.
+     * L'ordinateur sélectionne des cartes :
+     * - L'ordinateur essaye toujours de trouver un E3C sur la table. S'il en trouve un, il gagne donc trois points.
+     * - S'il n'en trouve pas, il se rabat sur 3 cartes sélectionnées aléatoirement et perd un point.
+     * Les cartes sélectionnées sont remplacées.
+     * Divers messages d'informations doivent être affichés pour l'ergonomie.
+     */
+
+    public void joueurTourOrdinateur() {
+        System.out.println("\u001B[38;2;148;0;211m" + "                    ******");
+        System.out.println("Score de l'Ordi :   * " + this.score + " *");
+        System.out.println("                    ******" + "\u001B[0m");
+        System.out.println(table);
+        int[] numeroCartesSelectionnees = new int[3];
+        Carte[] cartesSelectionnees = new Carte[3];
+
+        if (chercherE3CSurTableOrdinateur() != null) {
+            numeroCartesSelectionnees = chercherE3CSurTableOrdinateur();
+
+            for (int i = 0; i < 3; i++) {
+                cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+            }
+            table.afficherSelection(numeroCartesSelectionnees);
+
+            if (estUnE3C(cartesSelectionnees)) {
+                this.score += 3;
+                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez 3 points !" + "\u001B[0m");
+            }
+        } else {
+            for (int i = 0; i < 3; i++) {
+                numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
+                table.afficherSelection(numeroCartesSelectionnees);
+
+                cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+            }
+            this.score -= 1;
+            System.out.println("\u001B[31m" + "Oh non... l'Ordi perd 1 point..." + "\u001B[0m");
+        }
+        System.out.println("Remplacement des cartes...");
+        piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
+
+    }
+
+    /**
+     * Action : Fait jouer une partie à l'ordinateur.
+     * Une pause est faite entre chaque tour (500 ms ou plus) afin de pouvoir observer la progression de l'ordinateur.
+     * A la fin, le score final de l'ordinateur est affiché.
+     * Rappel : Ut.pause(temps) permet de faire une pause de "temps" millisecondes
+     */
+
+    public void jouerOrdinateur() {
+        while (!partieEstTerminee()) {
+            joueurTourOrdinateur();
+            Ut.pause(1000);
+        }
+        System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
+    }
+
+    /**
+     * Action : Permet de lancer des parties de "E3Cète" au travers d'un menu.
+     * Le menu permet au joueur de sélectionner une option parmi :
+     * - humain : lance une partie avec un joueur humain
+     * - ordinateur : lance une partie avec un ordinateur
+     * - terminer : arrête le programme.
+     * Après la fin de chaque partie, les données de jeu sont ré-initialisées et le menu est ré-affiché
+     * (afin de faire une nouvelle sélection).
+     * Les erreurs de saisie doivent être gérées (si l'utilisateur sélectionne une option inexistante).
+     * Divers messages d'informations doivent être affichés pour l'ergonomie.
+     */
+
+    public void jouer() {
+        int reponse1;
+        do {
+            System.out.println("Nouvelle partie, que voulez-vous faire ?");
+            System.out.println("\u001B[38;2;128;0;128m" + "(1)" + "\u001B[0m" + " ***** Jouer");
+            System.out.println("\u001B[38;2;128;0;128m" + "(2)" + "\u001B[0m" + " ***** Laisser l'Ordi jouer");
+            System.out.println("\u001B[38;2;128;0;128m" + "(3)" + "\u001B[0m" + " ***** Regle");
+            System.out.println("\u001B[38;2;128;0;128m" + "(4)" + "\u001B[0m" + " ***** Quitter");
+            do {
+                reponse1 = Ut.saisirEntier();
+            } while (reponse1 != 1 && reponse1 != 2 && reponse1 != 3 && reponse1 != 4);
+            if (reponse1 == 1) {
+                System.out.println("Vous avez sélectionné l'option (1) : Jouer");
+                System.out.println("Préparez vous au lancement de la partie...");
+                Ut.pause(1000);
+                jouerHumain();
+                resetJeu();
+            } else if (reponse1 == 2) {
+                System.out.println("Vous avez sélectionné l'option (2) : Laisser l'Ordi jouer");
+                System.out.println("Préparez vous au lancement de la partie...");
+                Ut.pause(1000);
+                jouerOrdinateur();
+                resetJeu();
+            } else if (reponse1==3) {
+                System.out.println();
+                System.out.println("L objectif est de realiser des ensembles de trois Cartes, notes E3C. Un ensemble de trois Cartes est un E3C si et seulement si : ");
+                System.out.println("Pour chaque caracteristique, l’ensemble des trois Cartes doivent etre toutes egales ou toutes differentes");
+                System.out.println();
+            }
+        } while (reponse1 != 4);
+        System.out.println("Vous avez sélectionné l'option (4) : Quitter");
+        System.out.println("Au revoir 👋👋");
+    }
+
+    public void proba3CR() {
+
+        double cr = 0;
+        int nbR = 0;
+        int v = 0;
+        for (int j = 0; j < 100; j++) {
+            for (int i = 0; i < 1000 + v; i++) {
+                Paquet p = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
+
+                p.melanger();
+                Table t = new Table(3, 3);
+                t.ajoutCarte(p.piocher(t.getTaille()));
+                for (int i1 = 1; i1 < 10; i1++) {
+                    if (Couleur.ROUGE == t.getCarte(i1).getCouleur()) {
+                        nbR++;
+                    }
+                }
+                if (nbR == 3) {
+                    cr++;
+
+                }
+                nbR = 0;
+
+            }
+
+
+            System.out.println("proba sur " + (1000 + v) + " essaie");
+            System.out.println(cr / (1000 +v));
+            v += 1000;
+            cr = 0;
+        }
+
+    }
+
+    public void probaE3C() {
+
+        double cr = 0;
+
+        int v = 0;
+        for (int j = 0; j < 100; j++) {
+            for (int i = 0; i < 1000 + v; i++) {
+                this.paquet = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
+
+                this.paquet.melanger();
+                this.table = new Table(3, 3);
+                this.table.ajoutCarte(this.paquet.piocher(this.table.getTaille()));
+
+
+                if (chercherE3CSurTableOrdinateur()!=null) {
+                    cr++;
+                }
+            }
+            System.out.println("proba sur " + (1000 + v) + " essaiE dE avoirE unE E3CE");
+            System.out.println(cr / (1000 +v));
+            v += 1000;
+            cr = 0;
+        }}
+
+
+}
