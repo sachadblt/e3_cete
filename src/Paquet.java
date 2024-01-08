@@ -48,10 +48,11 @@ public class Paquet {
      */
 
     public Paquet(Paquet paquet) {
-        for (int i=0;i<this.indice;i++){
-            paquet.cartes[i]=this.cartes[i];
+        this.cartes = new Carte[paquet.indice];
+
+        for (int i = 0; i < paquet.indice; i++) {
+            this.cartes[i] = paquet.cartes[i];
         }
-        paquet.indice=this.indice;
     }
 
 
