@@ -55,7 +55,7 @@ public class Table {
         String table = "";
         String numLigne="    ";
         for (int j=1;j<=this.largeur;j++){
-            numLigne+=j+"      ";
+            numLigne+=j +"      ";
         }
         System.out.println(numLigne);
         for (int i = 0; i < this.hauteur*this.largeur; i++) {
