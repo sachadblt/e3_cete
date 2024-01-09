@@ -7,7 +7,15 @@ public class Main {
      */
     public static void main(String[]args) {
 
-        Paquet.testTris();
+        //Paquet.testTris();
+        Paquet p1 = new Paquet(Couleur.values(),1,Figure.values(),Texture.values());
+        p1.melanger();
+        System.out.println("p1"+p1);
+        Paquet p2 = new Paquet(p1);
+        System.out.println("p2"+p2);
+        p2.melanger();
+        System.out.println("p1"+p1);
+        System.out.println("p2"+p2);
 
         //Jeu jeu = new Jeu();
         //jeu.jouer();

@@ -51,12 +51,7 @@ public class Paquet {
         this.cartes = new Carte[paquet.indice];
 
         for (int i = 0; i < paquet.indice; i++) {
-            this.cartes[i] = new Carte(
-                    paquet.cartes[i].getCouleur(),
-                    paquet.cartes[i].getNbFigures(),
-                    paquet.cartes[i].getFigure(),
-                    paquet.cartes[i].getTexture()
-            );
+            this.cartes[i] = paquet.cartes[i];
         }
 
         this.indice = paquet.indice;
