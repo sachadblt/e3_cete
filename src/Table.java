@@ -61,10 +61,10 @@ public class Table {
         for (int i = 0; i < this.hauteur*this.largeur; i++) {
             if ((i+1)%3==1){
                 table+=ligne+" ";
-            ligne++;}
+                ligne++;}
             table = table + this.table[i]+"  ";
             if ((i+1)%this.largeur==0){
-            table += "\n";
+                table += "\n";
             }
         }
 

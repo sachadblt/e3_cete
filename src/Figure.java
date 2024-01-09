@@ -3,9 +3,9 @@ public enum Figure {
     /**
      * Représente la figure (forme) d'une Carte : ovale , triangle ...
      */
-        losange('L'),
-        ovale('O'),
-        rectangle('R');
+    losange('L'),
+    ovale('O'),
+    rectangle('R');
 
     private char abreviation ;
     private Figure(char a) {
