@@ -70,7 +70,6 @@ public class Jeu {
 
         this.table = new Table(3, 3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
-        System.out.println(table);
 
     }
 
