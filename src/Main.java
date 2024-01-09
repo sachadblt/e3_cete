@@ -7,10 +7,10 @@ public class Main {
      */
     public static void main(String[]args) {
 
-        //Paquet.testTestTris();
+        Paquet.testTris();
 
-        Jeu jeu = new Jeu();
-        jeu.jouer();
+        //Jeu jeu = new Jeu();
+        //jeu.jouer();
         //jeu.probaE3C();
 
         /*

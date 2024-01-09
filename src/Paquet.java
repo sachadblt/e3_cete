@@ -51,8 +51,15 @@ public class Paquet {
         this.cartes = new Carte[paquet.indice];
 
         for (int i = 0; i < paquet.indice; i++) {
-            this.cartes[i] = paquet.cartes[i];
+            this.cartes[i] = new Carte(
+                    paquet.cartes[i].getCouleur(),
+                    paquet.cartes[i].getNbFigures(),
+                    paquet.cartes[i].getFigure(),
+                    paquet.cartes[i].getTexture()
+            );
         }
+
+        this.indice = paquet.indice;
     }
 
 
@@ -94,28 +101,28 @@ public class Paquet {
 
     public Paquet trierSelection() {
         int taillePaquet = this.indice;
-        int compte=1;
+        //int compte=1;
 
         for (int i = 0; i < taillePaquet - 1; i++) {
-            compte++;
+            //compte++;
             int indiceMin = i;
             for (int j = i + 1; j < taillePaquet; j++) {
-                compte++;
+                //compte++;
                 if (this.cartes[j].compareTo(this.cartes[indiceMin]) < 0) {
                     indiceMin = j;
-                    compte++;
+                    //compte++;
                 }
             }
             Carte c1 = new Carte(this.cartes[i].getCouleur(), this.cartes[i].getNbFigures(),
                     this.cartes[i].getFigure(), this.cartes[i].getTexture());
-            compte++;
+            //compte++;
             this.cartes[i] = new Carte(this.cartes[indiceMin].getCouleur(), this.cartes[indiceMin].getNbFigures(),
                     this.cartes[indiceMin].getFigure(), this.cartes[indiceMin].getTexture());
-            compte++;
+            //compte++;
             this.cartes[indiceMin] = c1;
-            compte++;
+            //compte++;
         }
-        System.out.println("actions selection : "+compte);
+        //System.out.println("actions selection : "+compte);
 
         return this;
     }
@@ -135,25 +142,25 @@ public class Paquet {
 
     public Paquet trierBulles() {
         int taillePaquet = this.indice;
-        int compte=1;
+        //int compte=1;
 
         for (int i = 0; i < taillePaquet - 1; i++) {
-            compte++;
+            //compte++;
             for (int j = 0; j < taillePaquet - i - 1; j++) {
-                compte++;
+                //compte++;
                 if (this.cartes[j].compareTo(this.cartes[j + 1]) > 0) {
                     Carte c1 = new Carte(this.cartes[j].getCouleur(), this.cartes[j].getNbFigures(),
                             this.cartes[j].getFigure(), this.cartes[j].getTexture());
-                    compte++;
+                    //compte++;
                     this.cartes[j] = new Carte(this.cartes[j + 1].getCouleur(), this.cartes[j + 1].getNbFigures(),
                             this.cartes[j + 1].getFigure(), this.cartes[j + 1].getTexture());
-                    compte++;
+                    //compte++;
                     this.cartes[j + 1] = c1;
-                    compte++;
+                    //compte++;
                 }
             }
         }
-        System.out.println("actions bulles : "+compte);
+        //System.out.println("actions bulles : "+compte);
         return this;
     }
 
@@ -168,24 +175,24 @@ public class Paquet {
 
     public Paquet trierInsertion() {
         int taillePaquet = this.indice;
-        int compte=1;
+        //int compte=1;
 
         for (int i = 1; i < taillePaquet; ++i) {
-            compte++;
+            //compte++;
             Carte c1 = this.cartes[i];
-            compte++;
+            //compte++;
             int j = i - 1;
-            compte++;
+            //compte++;
             while (j >= 0 && this.cartes[j].compareTo(c1) > 0) {
                 this.cartes[j + 1] = this.cartes[j];
-                compte++;
+                //compte++;
                 j = j - 1;
-                compte++;
+                //compte++;
             }
             this.cartes[j + 1] = c1;
-            compte++;
+            //compte++;
         }
-        System.out.println("actions insertion : "+compte);
+        //System.out.println("actions insertion : "+compte);
         return this;
     }
 
@@ -197,8 +204,8 @@ public class Paquet {
      */
 
     public static void testTris(){
-        Paquet paquet = new Paquet(Couleur.values(), 2000, Figure.values(), Texture.values());
-        System.out.println(getNombreCartesAGenerer(Couleur.values(), 2000, Figure.values(), Texture.values()));
+        Paquet paquet = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
+        System.out.println(getNombreCartesAGenerer(Couleur.values(), 3, Figure.values(), Texture.values()));
         paquet.melanger();
 
         System.out.println("Paquet avant le tri par selection :");
