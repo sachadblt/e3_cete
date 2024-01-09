@@ -8,7 +8,7 @@ public class Main {
     public static void main(String[]args) {
 
         //base.Paquet.testTris();
-        Paquet p1 = new Paquet(Couleur.values(),1, Figure.values(), Texture.values());
+        /*Paquet p1 = new Paquet(Couleur.values(),1, Figure.values(), Texture.values());
         p1.melanger();
         System.out.println("p1"+p1);
         Paquet p2 = new Paquet(p1);
@@ -16,11 +16,11 @@ public class Main {
         p2.melanger();
         System.out.println("p1"+p1);
         System.out.println("p2"+p2);
-
-        //base.Jeu jeu = new base.Jeu();
-        //jeu.jouer();
+*/
+        Jeu jeu = new Jeu();
+        jeu.jouer();
         //jeu.probaE3C();
-        Paquet.testTris();
+        //Paquet.testTris();
 
         /*
         base.Carte c1= new base.Carte(base.Couleur.JAUNE,2,base.Figure.losange,base.Texture.rayure);
