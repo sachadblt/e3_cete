@@ -1,9 +1,11 @@
+package ext1;
+
 public enum Couleur {
 
     /**
-     * Représente la couleur d'une Carte : jaune, rouge ...
+     * Représente la couleur d'une base.Carte : jaune, rouge ...
      * En plus de donner une liste énumérative des couleurs possibles,
-     * cette enumération doit permettre à la méthode toString d'une Carte de réaliser un affichage en couleur.
+     * cette enumération doit permettre à la méthode toString d'une base.Carte de réaliser un affichage en couleur.
      *//*
     rouge("\u001B[31m"),
     jaune("\u001B[33m"),

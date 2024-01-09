@@ -1,3 +1,5 @@
+package ext2;
+
 public enum Alphabet {
     A("A"),
     B("B"),

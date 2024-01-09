@@ -1,3 +1,5 @@
+package ext1;
+
 /**
  * Classe servant pour les tests.
  * A ne pas modifier !

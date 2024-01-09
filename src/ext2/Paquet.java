@@ -1,5 +1,7 @@
+package ext2;
+
 /**
- * La classe Paquet représente un paquet de cartes.
+ * La classe base.Paquet représente un paquet de cartes.
  * Les cartes sont stockées dans un tableau fixe et un indice (entier) permet de connaître le nombre de cartes
  * restantes (non piochées) dans le paquet. Quand on pioche, cet indice diminue.
  * Dans les traitements, on considère alors seulement les cartes se trouvant entre 0 et cet indice (exclus).
@@ -89,7 +91,7 @@ public class Paquet {
      * Le tri est effectué à partir des données du paquet courant (this) mais celui-ci ne doit pas être modifié !
      * Une nouvelle instance du paquet est traitée et renvoyée.
      * On rappelle que le paquet peut aussi contenir des cartes déjà piochées  qu'il faut ignorer (voir partie 2 de la SAE).
-     * Le tri doit fonctionner que le Paquet soit plein ou non.
+     * Le tri doit fonctionner que le base.Paquet soit plein ou non.
      * https://www.youtube.com/watch?v=Ns4TPTC8whw&t=2s vidéo explicative
      */
 
@@ -127,7 +129,7 @@ public class Paquet {
      * Le tri est effectué à partir des données du paquet courant (this) mais celui-ci ne doit pas être modifié !
      * Une nouvelle instance du paquet est traitée et renvoyée.
      * On rappelle que le paquet peut aussi contenir des cartes déjà piochées  qu'il faut ignorer (voir partie 2 de la SAE).
-     * Le tri doit fonctionner que le Paquet soit plein ou non.
+     * Le tri doit fonctionner que le base.Paquet soit plein ou non.
      * https://www.youtube.com/watch?v=lyZQPjUT5B4&embeds_referring_euri=https%3A%2F%2Fwww.developpez.com%2F&source_ve_path=Mjg2NjY&feature=emb_logo
      * vidéo explicative
      */
@@ -159,7 +161,7 @@ public class Paquet {
      * Le tri est effectué à partir des données du paquet courant (this) mais celui-ci ne doit pas être modifié !
      * Une nouvelle instance du paquet est traitée et renvoyée.
      * On rappelle que le paquet peut aussi contenir des cartes déjà piochées  qu'il faut ignorer (voir partie 2 de la SAE).
-     * Le tri doit fonctionner que le Paquet soit plein ou non.
+     * Le tri doit fonctionner que le base.Paquet soit plein ou non.
      * https://www.youtube.com/watch?v=ROalU379l3U&t=1s : vidéo explicative
      */
 
@@ -198,24 +200,24 @@ public class Paquet {
         System.out.println(getNombreCartesAGenerer(Couleur.values(), 3, Figure.values(), Texture.values()));
         paquet.melanger();
 
-        System.out.println("Paquet avant le tri par selection :");
+        System.out.println("base.Paquet avant le tri par selection :");
         System.out.println(paquet);
         paquet.trierSelection();
-        System.out.println("Paquet après le tri par selection -------------------------------");
+        System.out.println("base.Paquet après le tri par selection -------------------------------");
         System.out.println(paquet);
         paquet.melanger();
 
-        System.out.println("Paquet avant le tri à bulles :");
+        System.out.println("base.Paquet avant le tri à bulles :");
         System.out.println(paquet);
         paquet.trierBulles();
-        System.out.println("Paquet après le tri à bulles --------------------------------------");
+        System.out.println("base.Paquet après le tri à bulles --------------------------------------");
         System.out.println(paquet);
         paquet.melanger();
 
-        System.out.println("Paquet avant le tri par insertion :");
+        System.out.println("base.Paquet avant le tri par insertion :");
         System.out.println(paquet);
         paquet.trierInsertion();
-        System.out.println("Paquet après le tri par insertion ----------------------------------");
+        System.out.println("base.Paquet après le tri par insertion ----------------------------------");
         System.out.println(paquet);
 
     }
@@ -259,9 +261,9 @@ public class Paquet {
     /**
      * Pre-requis : 0 < nbCartes <= nombre de cartes restantes dans le paquet.
      * <p>
-     * Action : Pioche nbCartes Cartes au dessus du Paquet this (et met à jour son état).
+     * Action : Pioche nbCartes Cartes au dessus du base.Paquet this (et met à jour son état).
      * <p>
-     * Résultat : Un tableau contenant les nbCartes Cartes piochees dans le Paquet.
+     * Résultat : Un tableau contenant les nbCartes Cartes piochees dans le base.Paquet.
      * <p>
      * Exemple :
      * Contenu paquet : [A,B,C,D,E,F,G]

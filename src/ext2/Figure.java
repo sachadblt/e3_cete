@@ -1,7 +1,9 @@
+package ext2;
+
 public enum Figure {
 
     /**
-     * Représente la figure (forme) d'une Carte : ovale , triangle ...
+     * Représente la figure (forme) d'une base.Carte : ovale , triangle ...
      */
     losange('L'),
     ovale('O'),

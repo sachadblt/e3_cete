@@ -1,5 +1,7 @@
+package base;
+
 /**
- * La classe Carte représente une carte possèdant une figure répétée un certain nombre de fois avec une texture et une couleur.
+ * La classe base.Carte représente une carte possèdant une figure répétée un certain nombre de fois avec une texture et une couleur.
  * On a besoin de connaître :
  * - La figure représentée,
  * - Le nombre de fois où la figure est représentée,
@@ -15,7 +17,7 @@ public class Carte {
     /**
      * Pre-requis : nbFigures > 0
      * Action : Construit une carte contenant nbFigures "figures" qui possèdent une "texture" et une "couleur"
-     * Exemple : new Carte(Couleur.ROUGE, 2, Figure.OVALE, Texture.PLEIN) représente une carte contenant 2 figures ovales rouge et pleines
+     * Exemple : new base.Carte(base.Couleur.ROUGE, 2, base.Figure.OVALE, base.Texture.PLEIN) représente une carte contenant 2 figures ovales rouge et pleines
      */
 
     public Carte(Couleur couleur, int nbFigures, Figure figure, Texture texture) {
@@ -63,10 +65,10 @@ public class Carte {
      * afin de déterminer si this est plus petit, égal ou plus grand que "carte"
      * <p>
      * L'odre d'importance des attrbiuts est celui donné dans le constructeur (du plus prioritaire au moins prioritaire) :
-     * Couleur, nombre de figures, figure, texture.
+     * base.Couleur, nombre de figures, figure, texture.
      * Pour comparer les couleurs, les figures et les textures, on utilisera leur position (ordinal) dans
      * leurs énumérations respectives.
-     * Ainsi, pour toute paire {c1,c2} de Carte, c1 est inférieure à c2 si et seulement si
+     * Ainsi, pour toute paire {c1,c2} de base.Carte, c1 est inférieure à c2 si et seulement si
      * la valeur de c1 est inférieure à celle de c2 pour la caractéristique ayant la plus grande priorité
      * parmi celles pour lesquelles c1 et c2 ont des valeurs différentes.
      * <p>

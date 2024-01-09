@@ -1,10 +1,10 @@
-import java.util.Arrays;
+package ext1;
 
 public class Coordonnees {
 
 
     /**
-     * La classe Coordonnees représente les coordonnées (i,j) d'une Carte sur la Table
+     * La classe base.Coordonnees représente les coordonnées (i,j) d'une base.Carte sur la base.Table
      * ou i représenta la ligne et j la colonne
      * Cette classe est utilisée uniquement pour intéragir avec l'utilisateur
      */
@@ -54,7 +54,7 @@ public class Coordonnees {
     /**
      * Pre-requis : aucun
      * Action : Retourne vrai si la variable input est dans un format valide à savoir int,int
-     * Aide : On peut utiliser Ut.estNombre pour vérifier qu'une chaîne de caractères est bien un nombre.
+     * Aide : On peut utiliser base.Ut.estNombre pour vérifier qu'une chaîne de caractères est bien un nombre.
      */
     public static boolean formatEstValide(String input) {
         boolean estNombre = true;
@@ -78,8 +78,8 @@ public class Coordonnees {
 /*
 pour l ext 3.2
     private static boolean estDansAlphabet(String str) {
-        for (int i=0;i<Alphabet.values().length;i++) {
-            if (Alphabet.values()[i].getAbreviation().equals(str)) {
+        for (int i=0;i<ext2.Alphabet.values().length;i++) {
+            if (ext2.Alphabet.values()[i].getAbreviation().equals(str)) {
                 return true;
             }
         }
@@ -96,7 +96,7 @@ pour l ext 3.2
             return false;
         }
 
-        if (!Ut.estNombre(splited[1]) || !estDansAlphabet(splited[0])) {
+        if (!base.Ut.estNombre(splited[1]) || !estDansAlphabet(splited[0])) {
             return false;
         }
 
