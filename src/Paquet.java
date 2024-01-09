@@ -123,7 +123,6 @@ public class Paquet {
             //compte++;
         }
         //System.out.println("actions selection : "+compte);
-
         return this;
     }
 
