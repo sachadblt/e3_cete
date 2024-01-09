@@ -184,7 +184,7 @@ public class Jeu {
         table.afficherSelection(numeroCartesSelectionnees);
         if (estUnE3C(cartesSelectionnees)) {
             this.score += 3;
-            System.out.println("\u001B[32m" + "Bravo ! Vous gagnez 3 points !" + "\u001B[0m");
+            System.out.println("\u001B[32m" + "Bravo ! Vous gagne 3 points !" + "\u001B[0m");
         } else {
             this.score -= 1;
             System.out.println("\u001B[31m" + "Oh non... vous perdez 1 point..." + "\u001B[0m");
@@ -238,10 +238,9 @@ public class Jeu {
         } else {
             for (int i = 0; i < 3; i++) {
                 numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
-                table.afficherSelection(numeroCartesSelectionnees);
-
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
+            table.afficherSelection(numeroCartesSelectionnees);
             this.score -= 1;
             System.out.println("\u001B[31m" + "Oh non... l'Ordi perd 1 point..." + "\u001B[0m");
         }

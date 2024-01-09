@@ -155,8 +155,10 @@ public class Jeu {
      */
 
     public boolean partieEstTerminee() {
-        if (paquet.estVide()) {
+        if (paquet.estVide()&&chercherE3CSurTableOrdinateur()==null) {
             return true;
+        } else if (paquet.estVide() && chercherE3CSurTableOrdinateur() != null) {
+            return false;
         }
         return false;
     }
@@ -233,7 +235,7 @@ public class Jeu {
 
             if (estUnE3C(cartesSelectionnees)) {
                 this.score += 3;
-                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez 3 points !" + "\u001B[0m");
+                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagne 3 points !" + "\u001B[0m");
             }
         } else {
             for (int i = 0; i < 3; i++) {
