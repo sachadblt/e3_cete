@@ -113,11 +113,9 @@ public class Paquet {
                     //compte++;
                 }
             }
-            Carte c1 = new Carte(this.cartes[i].getCouleur(), this.cartes[i].getNbFigures(),
-                    this.cartes[i].getFigure(), this.cartes[i].getTexture());
+            Carte c1 = this.cartes[i];
             //compte++;
-            this.cartes[i] = new Carte(this.cartes[indiceMin].getCouleur(), this.cartes[indiceMin].getNbFigures(),
-                    this.cartes[indiceMin].getFigure(), this.cartes[indiceMin].getTexture());
+            this.cartes[i] = this.cartes[indiceMin];
             //compte++;
             this.cartes[indiceMin] = c1;
             //compte++;
@@ -148,11 +146,9 @@ public class Paquet {
             for (int j = 0; j < taillePaquet - i - 1; j++) {
                 //compte++;
                 if (this.cartes[j].compareTo(this.cartes[j + 1]) > 0) {
-                    Carte c1 = new Carte(this.cartes[j].getCouleur(), this.cartes[j].getNbFigures(),
-                            this.cartes[j].getFigure(), this.cartes[j].getTexture());
+                    Carte c1 = this.cartes[j];
                     //compte++;
-                    this.cartes[j] = new Carte(this.cartes[j + 1].getCouleur(), this.cartes[j + 1].getNbFigures(),
-                            this.cartes[j + 1].getFigure(), this.cartes[j + 1].getTexture());
+                    this.cartes[j] = this.cartes[j+1];
                     //compte++;
                     this.cartes[j + 1] = c1;
                     //compte++;
