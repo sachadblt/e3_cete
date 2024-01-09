@@ -1,5 +1,7 @@
 package base;
 
+import java.util.Arrays;
+
 /**
  * La classe base.Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.
  * <p>
@@ -146,7 +148,7 @@ public class Jeu {
             carteAleatoire[0] = Ut.randomMinMax(1, table.getTaille());
             carteAleatoire[1] = Ut.randomMinMax(1, table.getTaille());
             carteAleatoire[2] = Ut.randomMinMax(1, table.getTaille());
-        } while (carteAleatoire[0] == carteAleatoire[1] && carteAleatoire[1] == carteAleatoire[2]);
+        } while (carteAleatoire[0] == carteAleatoire[1] || carteAleatoire[1] == carteAleatoire[2]);
         return carteAleatoire;
     }
 
@@ -236,8 +238,8 @@ public class Jeu {
                 System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez 3 points !" + "\u001B[0m");
             }
         } else {
+            numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
             for (int i = 0; i < 3; i++) {
-                numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
             table.afficherSelection(numeroCartesSelectionnees);
