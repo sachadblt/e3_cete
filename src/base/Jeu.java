@@ -107,30 +107,37 @@ public class Jeu {
     public int[] chercherE3CSurTableOrdinateur() {
         Carte[] aTest = new Carte[3];
         int[] t = new int[3];
-        for (int i = 0; i < 9000; i++) {
-            do {
-                aTest[0] = table.uneCarte();
-                aTest[1] = table.uneCarte();
-                aTest[2] = table.uneCarte();
-            } while (aTest[0].compareTo(aTest[1]) == 0 && aTest[2].compareTo(aTest[1]) == 0 && aTest[0].compareTo(aTest[2]) == 0);
-
-            if (estUnE3C(aTest)) {
+        for (int i = 0; i < table.getTaille(); i++) {
+            for (int p = 0; p < table.getTaille(); p++) {
+                for (int v = 0; v < table.getTaille(); v++) {
+                    aTest[0] = table.getCarte(i + 1);
+                    aTest[1] = table.getCarte(p + 1);
+                    aTest[2] = table.getCarte(v + 1);
 
 
-                for (int j = 0; j < 3; j++) {
-                    Carte c1 = aTest[j];
-                    for (int k = 1; k <= this.table.getTaille(); k++) {
-                        if (c1.compareTo(this.table.getCarte(k)) == 0) {
-                            t[j] = k;
-                            k = this.table.getTaille();
+                    if (i != p && p != v && i != v) {
+                        if (estUnE3C(aTest)) {
+
+
+                            for (int j = 0; j < 3; j++) {
+                                Carte c1 = aTest[j];
+                                for (int k = 1; k <= this.table.getTaille(); k++) {
+                                    if (c1.compareTo(this.table.getCarte(k)) == 0) {
+                                        t[j] = k;
+                                        k = this.table.getTaille();
+                                    }
+
+                                }
+
+                            }
+                            return t;
                         }
-
                     }
-
                 }
-                return t;
             }
         }
+
+
         return null;
     }
 
@@ -300,7 +307,7 @@ public class Jeu {
                 Ut.pause(1000);
                 jouerOrdinateur();
                 resetJeu();
-            } else if (reponse1==3) {
+            } else if (reponse1 == 3) {
                 System.out.println();
                 System.out.println("L objectif est de realiser des ensembles de trois Cartes, notes E3C. Un ensemble de trois Cartes est un E3C si et seulement si : ");
                 System.out.println("Pour chaque caracteristique, l’ensemble des trois Cartes doivent etre toutes egales ou toutes differentes");
@@ -338,7 +345,7 @@ public class Jeu {
 
 
             System.out.println("proba sur " + (1000 + v) + " essaie");
-            System.out.println(cr / (1000 +v));
+            System.out.println(cr / (1000 + v));
             v += 1000;
             cr = 0;
         }
@@ -359,15 +366,16 @@ public class Jeu {
                 this.table.ajoutCarte(this.paquet.piocher(this.table.getTaille()));
 
 
-                if (chercherE3CSurTableOrdinateur()!=null) {
+                if (chercherE3CSurTableOrdinateur() != null) {
                     cr++;
                 }
             }
             System.out.println("proba sur " + (1000 + v) + " essaiE dE avoirE unE E3CE");
-            System.out.println(cr / (1000 +v));
+            System.out.println(cr / (1000 + v));
             v += 1000;
             cr = 0;
-        }}
+        }
+    }
 
 
 }

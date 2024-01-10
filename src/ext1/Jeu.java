@@ -107,30 +107,40 @@ public class Jeu {
     public int[] chercherE3CSurTableOrdinateur() {
         Carte[] aTest = new Carte[3];
         int[] t = new int[3];
-        for (int i = 0; i < 9000; i++) {
-            do {
-                aTest[0] = table.uneCarte();
-                aTest[1] = table.uneCarte();
-                aTest[2] = table.uneCarte();
-            } while (aTest[0].compareTo(aTest[1]) == 0 && aTest[2].compareTo(aTest[1]) == 0 && aTest[0].compareTo(aTest[2]) == 0);
-
-            if (estUnE3C(aTest)) {
+        for (int i = 0; i < table.getTaille(); i++) {
+            for (int p=0;p<table.getTaille();p++){
+                for (int v=0;v<table.getTaille();v++){
+                    aTest[0]=table.getCarte(i+1);
+                    aTest[1]=table.getCarte(p+1);
+                    aTest[2]=table.getCarte(v+1);
 
 
-                for (int j = 0; j < 3; j++) {
-                    Carte c1 = aTest[j];
-                    for (int k = 1; k <= this.table.getTaille(); k++) {
-                        if (c1.compareTo(this.table.getCarte(k)) == 0) {
-                            t[j] = k;
-                            k = this.table.getTaille();
+
+
+                    if (i!=p && p!=v && i!=v) {
+                        if (estUnE3C(aTest)) {
+
+
+                            for (int j = 0; j < 3; j++) {
+                                Carte c1 = aTest[j];
+                                for (int k = 1; k <= this.table.getTaille(); k++) {
+                                    if (c1.compareTo(this.table.getCarte(k)) == 0) {
+                                        t[j] = k;
+                                        k = this.table.getTaille();
+                                    }
+
+                                }
+
+                            }
+                            return t;
                         }
-
                     }
-
                 }
-                return t;
             }
         }
+
+
+
         return null;
     }
 
