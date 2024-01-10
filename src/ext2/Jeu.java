@@ -1,7 +1,5 @@
 package ext2;
 
-import java.util.Arrays;
-
 /**
  * La classe base.Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.
  * <p>
@@ -73,12 +71,108 @@ public class Jeu {
 
     }
 
+    public static int figureE3C(Carte[] cartes) {
+
+        int nbidentitique = 0;
+        for (int i = 0; i < cartes.length - 1; i++) {
+            if (cartes[i].getcouleur() == cartes[i + 1].getcouleur()) {
+                nbidentitique++;
+            }
+
+        }
+        if (nbidentitique == cartes.length - 1) {
+            return 1;
+        }
+        for (int j = 0; j < cartes.length; j++) {
+            for (int v = 0; v < cartes.length; v++) {
+                if (j != v && cartes[j].getcouleur() == cartes[v].getcouleur()) {
+                    return 0;
+                }
+            }
+        }
+
+
+        return 1;
+    }
+
+    public static int couleurE3C(Carte[] cartes) {
+
+        int nbidentitique = 0;
+        for (int i = 0; i < cartes.length - 1; i++) {
+            if (cartes[i].getCouleur() == cartes[i + 1].getCouleur()) {
+                nbidentitique++;
+            }
+
+        }
+        if (nbidentitique == cartes.length - 1) {
+            return 1;
+        }
+        for (int j = 0; j < cartes.length; j++) {
+            for (int v = 0; v < cartes.length; v++) {
+                if (j != v && cartes[j].getCouleur() == cartes[v].getCouleur()) {
+                    return 0;
+                }
+            }
+        }
+
+
+        return 1;
+    }
+
+    public static int textureE3C(Carte[] cartes) {
+
+        int nbidentitique = 0;
+        for (int i = 0; i < cartes.length - 1; i++) {
+            if (cartes[i].getTexture() == cartes[i + 1].getTexture()) {
+                nbidentitique++;
+            }
+
+        }
+        if (nbidentitique == cartes.length - 1) {
+            return 1;
+        }
+        for (int j = 0; j < cartes.length; j++) {
+            for (int v = 0; v < cartes.length; v++) {
+                if (j != v && cartes[j].getTexture() == cartes[v].getTexture()) {
+                    return 0;
+                }
+            }
+        }
+
+
+        return 1;
+    }
+    public static int nbFigureE3C(Carte[] cartes) {
+
+        int nbidentitique = 0;
+        for (int i = 0; i < cartes.length - 1; i++) {
+            if (cartes[i].getNbFigures() == cartes[i + 1].getNbFigures()) {
+                nbidentitique++;
+            }
+
+        }
+        if (nbidentitique == cartes.length - 1) {
+            return 1;
+        }
+        for (int j = 0; j < cartes.length; j++) {
+            for (int v = 0; v < cartes.length; v++) {
+                if (j != v && cartes[j].getNbFigures() == cartes[v].getNbFigures()) {
+                    return 0;
+                }
+            }
+        }
+
+
+        return 1;
+    }
+
     /**
      * Résullat : Vrai si les cartes passées en paramètre forment un E3C.
      */
 
     public static boolean estUnE3C(Carte[] cartes) {
         int compteE3C = 0;
+        /*
         if ((cartes[0].getCouleur() == cartes[1].getCouleur() && cartes[1].getCouleur() == cartes[2].getCouleur()) || (cartes[0].getCouleur() != cartes[1].getCouleur() && cartes[1].getCouleur() != cartes[2].getCouleur() && cartes[0].getCouleur() != cartes[2].getCouleur())) {
             compteE3C++;
         }
@@ -90,10 +184,12 @@ public class Jeu {
         }
         if ((cartes[0].getNbFigures() == cartes[1].getNbFigures() && cartes[1].getNbFigures() == cartes[2].getNbFigures()) || (cartes[0].getNbFigures() != cartes[1].getNbFigures() && cartes[1].getNbFigures() != cartes[2].getNbFigures() && cartes[0].getNbFigures() != cartes[2].getNbFigures())) {
             compteE3C++;
-        }
+        }*/
+        compteE3C=nbFigureE3C(cartes)+couleurE3C(cartes)+textureE3C(cartes)+figureE3C(cartes);
         if (compteE3C == 4) {
             return true;
         }
+
         return false;
     }
 
@@ -108,16 +204,14 @@ public class Jeu {
         Carte[] aTest = new Carte[3];
         int[] t = new int[3];
         for (int i = 0; i < table.getTaille(); i++) {
-            for (int p=0;p<table.getTaille();p++){
-                for (int v=0;v<table.getTaille();v++){
-                    aTest[0]=table.getCarte(i+1);
-                    aTest[1]=table.getCarte(p+1);
-                    aTest[2]=table.getCarte(v+1);
+            for (int p = 0; p < table.getTaille(); p++) {
+                for (int v = 0; v < table.getTaille(); v++) {
+                    aTest[0] = table.getCarte(i + 1);
+                    aTest[1] = table.getCarte(p + 1);
+                    aTest[2] = table.getCarte(v + 1);
 
 
-
-
-                    if (i!=p && p!=v && i!=v) {
+                    if (i != p && p != v && i != v) {
                         if (estUnE3C(aTest)) {
 
 
@@ -138,7 +232,6 @@ public class Jeu {
                 }
             }
         }
-
 
 
         return null;
@@ -310,7 +403,7 @@ public class Jeu {
                 Ut.pause(1000);
                 jouerOrdinateur();
                 resetJeu();
-            } else if (reponse1==3) {
+            } else if (reponse1 == 3) {
                 System.out.println();
                 System.out.println("L objectif est de realiser des ensembles de trois Cartes, notes E3C. Un ensemble de trois Cartes est un E3C si et seulement si : ");
                 System.out.println("Pour chaque caracteristique, l’ensemble des trois Cartes doivent etre toutes egales ou toutes differentes");
@@ -348,7 +441,7 @@ public class Jeu {
 
 
             System.out.println("proba sur " + (1000 + v) + " essaie");
-            System.out.println(cr / (1000 +v));
+            System.out.println(cr / (1000 + v));
             v += 1000;
             cr = 0;
         }
@@ -369,15 +462,16 @@ public class Jeu {
                 this.table.ajoutCarte(this.paquet.piocher(this.table.getTaille()));
 
 
-                if (chercherE3CSurTableOrdinateur()!=null) {
+                if (chercherE3CSurTableOrdinateur() != null) {
                     cr++;
                 }
             }
             System.out.println("proba sur " + (1000 + v) + " essaiE dE avoirE unE E3CE");
-            System.out.println(cr / (1000 +v));
+            System.out.println(cr / (1000 + v));
             v += 1000;
             cr = 0;
-        }}
+        }
+    }
 
 
 }
