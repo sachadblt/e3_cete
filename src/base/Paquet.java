@@ -225,9 +225,9 @@ public class Paquet {
         long moyselection=0;
         long moybulle=0;
         long moyintersection=0;
-        for (int i=1;i<2000;i+=100){
-            Paquet paquet = new Paquet(Couleur.values(), i, Figure.values(), Texture.values());
-            System.out.println(getNombreCartesAGenerer(Couleur.values(), i, Figure.values(), Texture.values()));
+        //for (int i=1;i<2000;i+=100){
+            Paquet paquet = new Paquet(Couleur.values(), 100000, Figure.values(), Texture.values());
+            System.out.println(getNombreCartesAGenerer(Couleur.values(), 100000, Figure.values(), Texture.values()));
 
             paquet.melanger();
             System.out.println("temps trie selection ");
@@ -251,7 +251,7 @@ public class Paquet {
             System.out.println();
             System.out.println();
 
-        }
+        //}
 
         System.out.println("Moyenne temps trie selection : " + moyselection / 50);
         System.out.println("Moyenne temps trie bulles : " + moybulle / 50);

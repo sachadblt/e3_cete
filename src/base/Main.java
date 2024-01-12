@@ -7,7 +7,7 @@ public class Main {
      */
     public static void main(String[]args) {
 
-        //base.Paquet.testTris();
+        base.Paquet.testTestTris();
         /*Paquet p1 = new Paquet(Couleur.values(),1,Figure.values(),Texture.values());
         p1.melanger();
         System.out.println("p1"+p1);

@@ -73,7 +73,7 @@ public class Jeu {
 
     }
 
-    public static int figureE3C(Carte[] cartes) {
+    public static boolean figureE3C(Carte[] cartes) {
 
         int nbidentitique = 0;
         for (int i = 0; i < cartes.length - 1; i++) {
@@ -83,21 +83,21 @@ public class Jeu {
 
         }
         if (nbidentitique == cartes.length - 1) {
-            return 1;
+            return true;
         }
         for (int j = 0; j < cartes.length; j++) {
             for (int v = 0; v < cartes.length; v++) {
                 if (j != v && cartes[j].getFigure() == cartes[v].getFigure()) {
-                    return 0;
+                    return false;
                 }
             }
         }
 
 
-        return 1;
+        return true;
     }
 
-    public static int couleurE3C(Carte[] cartes) {
+    public static boolean couleurE3C(Carte[] cartes) {
 
         int nbidentitique = 0;
         for (int i = 0; i < cartes.length - 1; i++) {
@@ -107,21 +107,21 @@ public class Jeu {
 
         }
         if (nbidentitique == cartes.length - 1) {
-            return 1;
+            return true;
         }
         for (int j = 0; j < cartes.length; j++) {
             for (int v = 0; v < cartes.length; v++) {
                 if (j != v && cartes[j].getCouleur() == cartes[v].getCouleur()) {
-                    return 0;
+                    return false;
                 }
             }
         }
 
 
-        return 1;
+        return true;
     }
 
-    public static int textureE3C(Carte[] cartes) {
+    public static boolean textureE3C(Carte[] cartes) {
 
         int nbidentitique = 0;
         for (int i = 0; i < cartes.length - 1; i++) {
@@ -131,20 +131,20 @@ public class Jeu {
 
         }
         if (nbidentitique == cartes.length - 1) {
-            return 1;
+            return true;
         }
         for (int j = 0; j < cartes.length; j++) {
             for (int v = 0; v < cartes.length; v++) {
                 if (j != v && cartes[j].getTexture() == cartes[v].getTexture()) {
-                    return 0;
+                    return false;
                 }
             }
         }
 
 
-        return 1;
+        return true;
     }
-    public static int nbFigureE3C(Carte[] cartes) {
+    public static boolean nbFigureE3C(Carte[] cartes) {
 
         int nbidentitique = 0;
         for (int i = 0; i < cartes.length - 1; i++) {
@@ -154,18 +154,18 @@ public class Jeu {
 
         }
         if (nbidentitique == cartes.length - 1) {
-            return 1;
+            return true;
         }
         for (int j = 0; j < cartes.length; j++) {
             for (int v = 0; v < cartes.length; v++) {
                 if (j != v && cartes[j].getNbFigures() == cartes[v].getNbFigures()) {
-                    return 0;
+                    return false;
                 }
             }
         }
 
 
-        return 1;
+        return true;
     }
 
     /**
@@ -187,8 +187,7 @@ public class Jeu {
         if ((cartes[0].getNbFigures() == cartes[1].getNbFigures() && cartes[1].getNbFigures() == cartes[2].getNbFigures()) || (cartes[0].getNbFigures() != cartes[1].getNbFigures() && cartes[1].getNbFigures() != cartes[2].getNbFigures() && cartes[0].getNbFigures() != cartes[2].getNbFigures())) {
             compteE3C++;
         }*/
-        compteE3C=nbFigureE3C(cartes)+couleurE3C(cartes)+textureE3C(cartes)+figureE3C(cartes);
-        if (compteE3C == 4) {
+        if (nbFigureE3C(cartes) && couleurE3C(cartes) && textureE3C(cartes) && figureE3C(cartes)) {
             return true;
         }
 
