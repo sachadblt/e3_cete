@@ -61,7 +61,7 @@ public class Table {
         }
         System.out.println(numLigne);
         for (int i = 0; i < this.hauteur*this.largeur; i++) {
-            if ((i+1)%3==1){
+            if ((i+1)%this.largeur==1){
                 table+=Alphabet.values()[ligne].getAbreviation()+" ";
                 ligne++;}
             table = table + this.table[i]+"  ";

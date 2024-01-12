@@ -32,6 +32,9 @@ public class Jeu {
     private Paquet paquet;
     private Table table;
 
+    private int xc;
+
+
     /**
      * Action :
      * - Initialise le jeu "E3Cète" en initialisant le score du joueur, le paquet et la table.
@@ -39,10 +42,15 @@ public class Jeu {
      */
 
     public Jeu() {
+        System.out.println("des ensembles de combien de carte voulez vous faire?");
+        do {
+
+            this.xc = Ut.saisirEntier();
+        } while (this.xc < 1);
         this.score = 0;
-        this.paquet = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
+        this.paquet = new Paquet(Couleur.values(), this.xc, Figure.values(), Texture.values());
         paquet.melanger();
-        this.table = new Table(3, 3);
+        this.table = new Table(this.xc, this.xc);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
     }
 
@@ -62,11 +70,17 @@ public class Jeu {
      */
 
     public void resetJeu() {
-        paquet.indice = Paquet.getNombreCartesAGenerer(Couleur.values(), 3, Figure.values(), Texture.values());
+        System.out.println("des ensembles de combien de carte voulez vous faire?");
+
+        do {
+            this.xc = Ut.saisirEntier();
+        } while (this.xc < 1);
+
+        paquet.indice = Paquet.getNombreCartesAGenerer(Couleur.values(), this.xc, Figure.values(), Texture.values());
         paquet.melanger();
         this.score = 0;
 
-        this.table = new Table(3, 3);
+        this.table = new Table(this.xc, this.xc);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
 
     }
@@ -171,7 +185,7 @@ public class Jeu {
      * Résullat : Vrai si les cartes passées en paramètre forment un E3C.
      */
 
-    public static boolean estUnE3C(Carte[] cartes) {
+    public static boolean estUnExC(Carte[] cartes) {
         int compteE3C = 0;
         /*
         if ((cartes[0].getCouleur() == cartes[1].getCouleur() && cartes[1].getCouleur() == cartes[2].getCouleur()) || (cartes[0].getCouleur() != cartes[1].getCouleur() && cartes[1].getCouleur() != cartes[2].getCouleur() && cartes[0].getCouleur() != cartes[2].getCouleur())) {
@@ -194,7 +208,6 @@ public class Jeu {
     }
 
 
-
     /**
      * Action : Recherche un E3C parmi les cartes disposées sur la table.
      * Résullat :
@@ -203,21 +216,22 @@ public class Jeu {
      */
 
     public int[] chercherE3CSurTableOrdinateur() {
-        Carte[] aTest = new Carte[3];
-        int[] t = new int[3];
+        Carte[] aTest = new Carte[this.xc];
+        int[] t = new int[this.xc];
         for (int i = 0; i < table.getTaille(); i++) {
             for (int p = 0; p < table.getTaille(); p++) {
                 for (int v = 0; v < table.getTaille(); v++) {
-                    aTest[0] = table.getCarte(i + 1);
-                    aTest[1] = table.getCarte(p + 1);
-                    aTest[2] = table.getCarte(v + 1);
-
+                    for (int x=0;x<this.xc;x++) {//pb ici
+                        aTest[0] = table.getCarte(i + 1);
+                        aTest[1] = table.getCarte(p + 1);
+                        aTest[2] = table.getCarte(v + 1);
+                    }
 
                     if (i != p && p != v && i != v) {
-                        if (estUnE3C(aTest)) {
+                        if (estUnExC(aTest)) {
 
 
-                            for (int j = 0; j < 3; j++) {
+                            for (int j = 0; j < this.xc; j++) {
                                 Carte c1 = aTest[j];
                                 for (int k = 1; k <= this.table.getTaille(); k++) {
                                     if (c1.compareTo(this.table.getCarte(k)) == 0) {
@@ -239,6 +253,17 @@ public class Jeu {
         return null;
     }
 
+    public static boolean carteDiff(int[] carteAleatoire){
+        for (int i = 0; i < carteAleatoire.length; i++) {
+            for (int p = 0; p < carteAleatoire.length; p++) {
+                if (i!=p && carteAleatoire[i] ==carteAleatoire[p]){
+                    return false;
+                }
+
+            }
+        }
+        return true;
+    }
     /**
      * Action : Sélectionne alétoirement trois cartes sur la table.
      * La sélection ne doit pas contenir de doublons
@@ -246,13 +271,13 @@ public class Jeu {
      */
 
     public int[] selectionAleatoireDeCartesOrdinateur() {
-        int[] carteAleatoire = new int[3];
+        int[] carteAleatoire = new int[this.xc];
 
         do {
-            carteAleatoire[0] = Ut.randomMinMax(1, table.getTaille());
-            carteAleatoire[1] = Ut.randomMinMax(1, table.getTaille());
-            carteAleatoire[2] = Ut.randomMinMax(1, table.getTaille());
-        } while (carteAleatoire[0] == carteAleatoire[1] || carteAleatoire[1] == carteAleatoire[2]);
+            for (int i=0;i<carteAleatoire.length;i++){
+            carteAleatoire[i] = Ut.randomMinMax(1, table.getTaille());}
+
+        } while (!carteDiff(carteAleatoire));
         return carteAleatoire;
     }
 
@@ -283,18 +308,18 @@ public class Jeu {
         System.out.println("                ******" + "\u001B[0m");
         System.out.println("Cartes restantes : " + paquet.indice);
         System.out.println(table);
-        int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
-        Carte[] cartesSelectionnees = new Carte[3];
-        for (int i = 0; i < 3; i++) {
+        int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(this.xc);
+        Carte[] cartesSelectionnees = new Carte[this.xc];
+        for (int i = 0; i < this.xc; i++) {
             cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
         }
         table.afficherSelection(numeroCartesSelectionnees);
-        if (estUnE3C(cartesSelectionnees)) {
-            this.score += 3;
-            System.out.println("\u001B[32m" + "Bravo ! Vous gagne 3 points !" + "\u001B[0m");
+        if (estUnExC(cartesSelectionnees)) {
+            this.score += this.xc;
+            System.out.println("\u001B[32m" + "Bravo ! Vous gagne "+this.xc+" points !" + "\u001B[0m");
         } else {
-            this.score -= 1;
-            System.out.println("\u001B[31m" + "Oh non... vous perdez 1 point..." + "\u001B[0m");
+            this.score -= this.xc/3;
+            System.out.println("\u001B[31m" + "Oh non... vous perdez "+this.xc/3+" point..." + "\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
@@ -328,29 +353,29 @@ public class Jeu {
         System.out.println("                    ******" + "\u001B[0m");
         System.out.println("Cartes restantes : " + paquet.indice);
         System.out.println(table);
-        int[] numeroCartesSelectionnees = new int[3];
-        Carte[] cartesSelectionnees = new Carte[3];
+        int[] numeroCartesSelectionnees = new int[this.xc];
+        Carte[] cartesSelectionnees = new Carte[this.xc];
 
         if (chercherE3CSurTableOrdinateur() != null) {
             numeroCartesSelectionnees = chercherE3CSurTableOrdinateur();
 
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < this.xc; i++) {
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
             table.afficherSelection(numeroCartesSelectionnees);
 
-            if (estUnE3C(cartesSelectionnees)) {
-                this.score += 3;
-                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez 3 points !" + "\u001B[0m");
+            if (estUnExC(cartesSelectionnees)) {
+                this.score += this.xc;
+                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez "+this.xc+" points !" + "\u001B[0m");
             }
         } else {
             numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < this.xc; i++) {
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
             table.afficherSelection(numeroCartesSelectionnees);
-            this.score -= 1;
-            System.out.println("\u001B[31m" + "Oh non... l'Ordi perd 1 point..." + "\u001B[0m");
+            this.score -= this.xc/3;
+            System.out.println("\u001B[31m" + "Oh non... l'Ordi perd "+this.xc/3+" point..." + "\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
@@ -409,8 +434,8 @@ public class Jeu {
                 resetJeu();
             } else if (reponse1 == 3) {
                 System.out.println();
-                System.out.println("L objectif est de realiser des ensembles de trois Cartes, notes E3C. Un ensemble de trois Cartes est un E3C si et seulement si : ");
-                System.out.println("Pour chaque caracteristique, l’ensemble des trois Cartes doivent etre toutes egales ou toutes differentes");
+                System.out.println("L objectif est de realiser des ensembles de x Cartes, notes E3C. Un ensemble de trois Cartes est un E3C si et seulement si : ");
+                System.out.println("Pour chaque caracteristique, l’ensemble des x Cartes doivent etre toutes egales ou toutes differentes");
                 System.out.println();
             }
         } while (reponse1 != 4);
