@@ -46,7 +46,7 @@ public class Jeu {
         do {
 
             this.xc = Ut.saisirEntier();
-        } while (this.xc < 1);
+        } while (this.xc < 1 || this.xc>=20);
         this.score = 0;
         this.paquet = new Paquet(Couleur.values(), this.xc, Figure.values(), Texture.values());
         paquet.melanger();
