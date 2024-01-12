@@ -7,7 +7,15 @@ public enum Figure {
      */
     losange('L'),
     ovale('O'),
-    rectangle('R');
+    rectangle('R'),
+    CARRE('C'),
+    TRIANGLE('T'),
+    ETOILE('E'),
+    HEXAGONE('H'),
+    PENTAGONE('P'),
+    FLECHE('F'),
+    SPHERE('S'),
+    ARC('A');
 
     private char abreviation ;
     private Figure(char a) {

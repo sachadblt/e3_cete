@@ -48,7 +48,7 @@ public class Jeu {
         do {
 
             this.xc = Ut.saisirEntier();
-        } while (this.xc < 1 || this.xc>=20);
+        } while (this.xc < 1 || this.xc >= 20);
         this.score = 0;
         this.paquet = new Paquet(Couleur.values(), this.xc, Figure.values(), Texture.values());
         paquet.melanger();
@@ -72,6 +72,7 @@ public class Jeu {
             table.ajoutNull(numerosDeCartes[i]);
         }
     }
+
     /**
      * Action : Ré-initialise les données et variables du jeu afin de rejouer une nouvelle partie.
      */
@@ -193,8 +194,8 @@ public class Jeu {
      */
 
     public static boolean estUnExC(Carte[] cartes) {
-        int compteE3C = 0;
-        /*
+        /*int compteE3C = 0;
+
         if ((cartes[0].getCouleur() == cartes[1].getCouleur() && cartes[1].getCouleur() == cartes[2].getCouleur()) || (cartes[0].getCouleur() != cartes[1].getCouleur() && cartes[1].getCouleur() != cartes[2].getCouleur() && cartes[0].getCouleur() != cartes[2].getCouleur())) {
             compteE3C++;
         }
@@ -207,11 +208,8 @@ public class Jeu {
         if ((cartes[0].getNbFigures() == cartes[1].getNbFigures() && cartes[1].getNbFigures() == cartes[2].getNbFigures()) || (cartes[0].getNbFigures() != cartes[1].getNbFigures() && cartes[1].getNbFigures() != cartes[2].getNbFigures() && cartes[0].getNbFigures() != cartes[2].getNbFigures())) {
             compteE3C++;
         }*/
-        if (nbFigureE3C(cartes) && couleurE3C(cartes) && textureE3C(cartes) && figureE3C(cartes)) {
-            return true;
-        }
 
-        return false;
+        return nbFigureE3C(cartes) && couleurE3C(cartes) && textureE3C(cartes) && figureE3C(cartes);
     }
 
 
@@ -228,31 +226,35 @@ public class Jeu {
         for (int i = 0; i < table.getTaille(); i++) {
             for (int p = 0; p < table.getTaille(); p++) {
                 for (int v = 0; v < table.getTaille(); v++) {
-                    for (int x=0;x<this.xc;x++) {//pb ici
+                    for (int x = 0; x < table.getTaille(); x++) {
                         aTest[0] = table.getCarte(i + 1);
                         aTest[1] = table.getCarte(p + 1);
                         aTest[2] = table.getCarte(v + 1);
-                    }
-                    if (tabContientNull(aTest)) {
-                        return null;
-                    }
-
-                    if (i != p && p != v && i != v) {
-                        if (estUnExC(aTest)) {
+                        aTest[3] = table.getCarte(x + 1);
 
 
-                            for (int j = 0; j < this.xc; j++) {
-                                Carte c1 = aTest[j];
-                                for (int k = 1; k <= this.table.getTaille(); k++) {
-                                    if (c1.compareTo(this.table.getCarte(k)) == 0) {
-                                        t[j] = k;
-                                        k = this.table.getTaille();
+                        if (tabContientNull(aTest)) {
+                            return null;
+                        }
+
+
+                        if (i != p && p != v && i != v) {
+                            if (estUnExC(aTest)) {
+
+
+                                for (int j = 0; j < this.xc; j++) {
+                                    Carte c1 = aTest[j];
+                                    for (int k = 1; k <= this.table.getTaille(); k++) {
+                                        if (c1.compareTo(this.table.getCarte(k)) == 0) {
+                                            t[j] = k;
+                                            k = this.table.getTaille();
+                                        }
+
                                     }
 
                                 }
-
+                                return t;
                             }
-                            return t;
                         }
                     }
                 }
@@ -263,19 +265,19 @@ public class Jeu {
         return null;
     }
 
-    public boolean tabContientNull(Carte []tab){
-        for (int i=0;i< tab.length;i++){
-            if (tab[i]==null){
+    public boolean tabContientNull(Carte[] tab) {
+        for (int i = 0; i < tab.length; i++) {
+            if (tab[i] == null) {
                 return true;
             }
         }
         return false;
     }
 
-    public static boolean carteDiff(int[] carteAleatoire){
+    public static boolean carteDiff(int[] carteAleatoire) {
         for (int i = 0; i < carteAleatoire.length; i++) {
             for (int p = 0; p < carteAleatoire.length; p++) {
-                if (i!=p && carteAleatoire[i] ==carteAleatoire[p]){
+                if (i != p && carteAleatoire[i] == carteAleatoire[p]) {
                     return false;
                 }
 
@@ -294,8 +296,9 @@ public class Jeu {
         int[] carteAleatoire = new int[this.xc];
 
         do {
-            for (int i=0;i<carteAleatoire.length;i++){
-            carteAleatoire[i] = Ut.randomMinMax(1, table.getTaille());}
+            for (int i = 0; i < carteAleatoire.length; i++) {
+                carteAleatoire[i] = Ut.randomMinMax(1, table.getTaille());
+            }
 
         } while (!carteDiff(carteAleatoire));
         return carteAleatoire;
@@ -306,7 +309,7 @@ public class Jeu {
      */
 
     public boolean partieEstTerminee() {
-        if (paquet.estVide()&&chercherE3CSurTableOrdinateur()==null) {
+        if (paquet.estVide() && chercherE3CSurTableOrdinateur() == null) {
             return true;
         }
         return false;
@@ -335,14 +338,14 @@ public class Jeu {
         table.afficherSelection(numeroCartesSelectionnees);
         if (estUnExC(cartesSelectionnees)) {
             this.score += this.xc;
-            System.out.println("\u001B[32m" + "Bravo ! Vous gagne "+this.xc+" points !" + "\u001B[0m");
+            System.out.println("\u001B[32m" + "Bravo ! Vous gagne " + this.xc + " points !" + "\u001B[0m");
         } else {
-            this.score -= this.xc/3;
-            System.out.println("\u001B[31m" + "Oh non... vous perdez "+this.xc/3+" point..." + "\u001B[0m");
+            this.score -= this.xc / 3;
+            System.out.println("\u001B[31m" + "Oh non... vous perdez " + this.xc / 3 + " point..." + "\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
-        System.out.println("Cartes restantes : "+paquet.indice);
+        System.out.println("Cartes restantes : " + paquet.indice);
     }
 
     /**
@@ -386,7 +389,7 @@ public class Jeu {
 
             if (estUnExC(cartesSelectionnees)) {
                 this.score += this.xc;
-                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez "+this.xc+" points !" + "\u001B[0m");
+                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez " + this.xc + " points !" + "\u001B[0m");
             }
         } else {
             numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
@@ -394,12 +397,12 @@ public class Jeu {
                 cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
             }
             table.afficherSelection(numeroCartesSelectionnees);
-            this.score -= this.xc/3;
-            System.out.println("\u001B[31m" + "Oh non... l'Ordi perd "+this.xc/3+" point..." + "\u001B[0m");
+            this.score -= this.xc / 3;
+            System.out.println("\u001B[31m" + "Oh non... l'Ordi perd " + this.xc / 3 + " point..." + "\u001B[0m");
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
-        System.out.println("Cartes restantes : "+paquet.indice);
+        System.out.println("Cartes restantes : " + paquet.indice);
 
     }
 
