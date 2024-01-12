@@ -40,7 +40,7 @@ public class Carte {
      * Résultat : La figure représentée sur la carte.
      */
 
-    public Figure getcouleur() {
+    public Figure getFigure() {
         return this.figure;
     }
 

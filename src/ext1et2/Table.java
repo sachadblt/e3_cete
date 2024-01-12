@@ -146,7 +146,7 @@ public class Table {
     public void afficherSelection(int[] selection) {
         String carteSelect = " selection : ";
         for (int i = 0; i < selection.length; i++) {
-            carteSelect = carteSelect +" "+table[selection[i]-1].getCouleur().getAbreviation() +  table[selection[i]-1].getNbFigures() +"-"+table[selection[i]-1].getcouleur().getAbreviation()+"-" +table[selection[i]-1].getTexture().getAbreviation() + " "+"\u001B[0m";
+            carteSelect = carteSelect +" "+table[selection[i]-1].getCouleur().getAbreviation() +  table[selection[i]-1].getNbFigures() +"-"+table[selection[i]-1].getFigure().getAbreviation()+"-" +table[selection[i]-1].getTexture().getAbreviation() + " "+"\u001B[0m";
         }
         System.out.println(carteSelect);
 
