@@ -61,10 +61,15 @@ public class Table {
         }
         System.out.println(numLigne);
         for (int i = 0; i < this.hauteur*this.largeur; i++) {
-            if ((i+1)%this.largeur==1){
+            if ((i+1)%this.hauteur==1){
                 table+=Alphabet.values()[ligne].getAbreviation()+" ";
                 ligne++;}
-            table = table + this.table[i]+"  ";
+            if (this.table[i]==null){
+                table = table +"VIDE  ";
+            }
+            else if (this.table[i]!=null) {
+                table = table + this.table[i] + "  ";
+            }
             if ((i+1)%this.largeur==0){
                 table += "\n";
             }
@@ -159,6 +164,10 @@ public class Table {
     }
     public void ajoutPrecis(int numCarte, Carte carte){
         table[numCarte-1]=carte;
+    }
+
+    public void ajoutNull(int numCarte){
+        table[numCarte-1]=null;
     }
     public Carte uneCarte() {
         Carte uneCarte = table[Ut.randomMinMax(0, 8)];

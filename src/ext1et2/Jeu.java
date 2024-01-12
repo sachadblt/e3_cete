@@ -1,5 +1,7 @@
 package ext1et2;
 
+import java.util.Arrays;
+
 /**
  * La classe base.Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.
  * <p>
@@ -65,6 +67,11 @@ public class Jeu {
         }
     }
 
+    public void piocherEtPlacerNull(int[] numerosDeCartes) {
+        for (int i = 0; i < numerosDeCartes.length; i++) {
+            table.ajoutNull(numerosDeCartes[i]);
+        }
+    }
     /**
      * Action : Ré-initialise les données et variables du jeu afin de rejouer une nouvelle partie.
      */
@@ -226,6 +233,9 @@ public class Jeu {
                         aTest[1] = table.getCarte(p + 1);
                         aTest[2] = table.getCarte(v + 1);
                     }
+                    if (tabContientNull(aTest)) {
+                        return null;
+                    }
 
                     if (i != p && p != v && i != v) {
                         if (estUnExC(aTest)) {
@@ -253,6 +263,15 @@ public class Jeu {
         return null;
     }
 
+    public boolean tabContientNull(Carte []tab){
+        for (int i=0;i< tab.length;i++){
+            if (tab[i]==null){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean carteDiff(int[] carteAleatoire){
         for (int i = 0; i < carteAleatoire.length; i++) {
             for (int p = 0; p < carteAleatoire.length; p++) {
@@ -264,6 +283,7 @@ public class Jeu {
         }
         return true;
     }
+
     /**
      * Action : Sélectionne alétoirement trois cartes sur la table.
      * La sélection ne doit pas contenir de doublons
@@ -286,7 +306,7 @@ public class Jeu {
      */
 
     public boolean partieEstTerminee() {
-        if (paquet.estVide()) {
+        if (paquet.estVide()&&chercherE3CSurTableOrdinateur()==null) {
             return true;
         }
         return false;
@@ -306,7 +326,6 @@ public class Jeu {
         System.out.println("\u001B[38;2;148;0;211m" + "                ******");
         System.out.println("Votre score :   * " + this.score + " *");
         System.out.println("                ******" + "\u001B[0m");
-        System.out.println("Cartes restantes : " + paquet.indice);
         System.out.println(table);
         int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(this.xc);
         Carte[] cartesSelectionnees = new Carte[this.xc];
@@ -323,6 +342,7 @@ public class Jeu {
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
+        System.out.println("Cartes restantes : "+paquet.indice);
     }
 
     /**
@@ -351,12 +371,12 @@ public class Jeu {
         System.out.println("\u001B[38;2;148;0;211m" + "                    ******");
         System.out.println("Score de l'Ordi :   * " + this.score + " *");
         System.out.println("                    ******" + "\u001B[0m");
-        System.out.println("Cartes restantes : " + paquet.indice);
         System.out.println(table);
         int[] numeroCartesSelectionnees = new int[this.xc];
         Carte[] cartesSelectionnees = new Carte[this.xc];
 
         if (chercherE3CSurTableOrdinateur() != null) {
+            System.out.println("E3C");
             numeroCartesSelectionnees = chercherE3CSurTableOrdinateur();
 
             for (int i = 0; i < this.xc; i++) {
@@ -379,6 +399,7 @@ public class Jeu {
         }
         System.out.println("Remplacement des cartes...");
         piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
+        System.out.println("Cartes restantes : "+paquet.indice);
 
     }
 
@@ -392,7 +413,7 @@ public class Jeu {
     public void jouerOrdinateur() {
         while (!partieEstTerminee()) {
             joueurTourOrdinateur();
-            Ut.pause(1000);
+            Ut.pause(500);
         }
         System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }
