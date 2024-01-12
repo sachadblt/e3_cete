@@ -1,4 +1,4 @@
-package ext2;
+package ext1et2;
 
 /**
  * La classe base.Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.

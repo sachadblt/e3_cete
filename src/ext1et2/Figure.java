@@ -1,4 +1,4 @@
-package ext2;
+package ext1et2;
 
 public enum Figure {
 

@@ -1,4 +1,4 @@
-package ext1;
+package ext1et2;
 
 public class Main {
 
@@ -16,9 +16,8 @@ public class Main {
         p2.melanger();
         System.out.println("p1"+p1);
         System.out.println("p2"+p2);
-
-         */
-        base.Jeu jeu = new base.Jeu();
+*/
+        Jeu jeu = new Jeu();
         jeu.jouer();
         //jeu.probaE3C();
         //Paquet.testTris();

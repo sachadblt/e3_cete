@@ -77,7 +77,7 @@ public class Jeu {
 
         int nbidentitique = 0;
         for (int i = 0; i < cartes.length - 1; i++) {
-            if (cartes[i].getCouleur() == cartes[i + 1].getCouleur()) {
+            if (cartes[i].getFigure() == cartes[i + 1].getFigure()) {
                 nbidentitique++;
             }
 
@@ -87,7 +87,7 @@ public class Jeu {
         }
         for (int j = 0; j < cartes.length; j++) {
             for (int v = 0; v < cartes.length; v++) {
-                if (j != v && cartes[j].getCouleur() == cartes[v].getCouleur()) {
+                if (j != v && cartes[j].getFigure() == cartes[v].getFigure()) {
                     return 0;
                 }
             }

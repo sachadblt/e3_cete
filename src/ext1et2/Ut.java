@@ -1,4 +1,4 @@
-package ext2;// dmaj : 24 septembre 2023
+package ext1et2;// dmaj : 24 septembre 2023
 
 import java.util.Random;
 import java.util.Scanner;

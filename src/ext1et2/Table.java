@@ -1,4 +1,4 @@
-package ext1;
+package ext1et2;
 
 /**
  * La classe base.Table représente une table de jeu contenant des cartes.
@@ -52,7 +52,7 @@ public class Table {
      */
 
     public String toString() {
-        int ligne=1;
+        int ligne=0;
         System.out.println();
         String table = "";
         String numLigne="    ";
@@ -62,7 +62,7 @@ public class Table {
         System.out.println(numLigne);
         for (int i = 0; i < this.hauteur*this.largeur; i++) {
             if ((i+1)%3==1){
-                table+=ligne+" ";
+                table+=Alphabet.values()[ligne].getAbreviation()+" ";
                 ligne++;}
             table = table + this.table[i]+"  ";
             if ((i+1)%this.largeur==0){
@@ -99,7 +99,7 @@ public class Table {
     public int faireSelectionneUneCarte() {
         Coordonnees coo;
         do {
-            System.out.println("selectioner une carte avec les coordonnes (int,int)");
+            System.out.println("selectioner une carte avec les coordonnes (char,int)");
             coo = new Coordonnees(Ut.saisirChaine());
         } while (!carteExiste(coo));
 
@@ -146,7 +146,7 @@ public class Table {
     public void afficherSelection(int[] selection) {
         String carteSelect = " selection : ";
         for (int i = 0; i < selection.length; i++) {
-            carteSelect = carteSelect +" "+table[selection[i]-1].getCouleur().getAbreviation() +  table[selection[i]-1].getNbFigures() +"-"+table[selection[i]-1].getFigure().getAbreviation()+"-" +table[selection[i]-1].getTexture().getAbreviation() + " "+"\u001B[0m";
+            carteSelect = carteSelect +" "+table[selection[i]-1].getCouleur().getAbreviation() +  table[selection[i]-1].getNbFigures() +"-"+table[selection[i]-1].getcouleur().getAbreviation()+"-" +table[selection[i]-1].getTexture().getAbreviation() + " "+"\u001B[0m";
         }
         System.out.println(carteSelect);
 

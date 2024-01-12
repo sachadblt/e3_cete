@@ -1,4 +1,4 @@
-package ext1;
+package ext1et2;
 
 public class Coordonnees {
 
@@ -8,7 +8,7 @@ public class Coordonnees {
      * ou i représenta la ligne et j la colonne
      * Cette classe est utilisée uniquement pour intéragir avec l'utilisateur
      */
-    private int i;
+    private String i;
     private int j;
 
 
@@ -16,7 +16,7 @@ public class Coordonnees {
      * Pre-requis : x,y>=0
      * Action : Construit des Coordonnées ayant x comme numéro de ligne et y comme numéro de colonne
      */
-    public Coordonnees(int x, int y) {
+    public Coordonnees(String x, int y) {
         this.i = x;
         this.j = y;
     }
@@ -30,7 +30,7 @@ public class Coordonnees {
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
 
         if (formatEstValide(input)) {
-            this.i = Integer.parseInt(splited[0]);
+            this.i = splited[0];
             this.j = Integer.parseInt(splited[1]);
         }
 
@@ -41,7 +41,15 @@ public class Coordonnees {
      * Action : Retourne le numéro de la ligne
      */
     public int getLigne() {
-        return this.i;
+        if (this.i==null){
+            return -1;
+        }
+        for (int i=0;i<Alphabet.values().length;i++){
+            if (this.i.equals(Alphabet.values()[i].getAbreviation())){
+                return i+1;
+            };
+        }
+        return -1;
     }
 
     /**
@@ -56,7 +64,7 @@ public class Coordonnees {
      * Action : Retourne vrai si la variable input est dans un format valide à savoir int,int
      * Aide : On peut utiliser base.Ut.estNombre pour vérifier qu'une chaîne de caractères est bien un nombre.
      */
-    public static boolean formatEstValide(String input) {
+/*    public static boolean formatEstValide(String input) {
         boolean estNombre = true;
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
@@ -74,12 +82,11 @@ public class Coordonnees {
 
         return estNombre;
     }
+*/
 
-/*
-pour l ext 3.2
     private static boolean estDansAlphabet(String str) {
-        for (int i=0;i<ext2.Alphabet.values().length;i++) {
-            if (ext2.Alphabet.values()[i].getAbreviation().equals(str)) {
+        for (int i = 0; i< ext1et2.Alphabet.values().length; i++) {
+            if (ext1et2.Alphabet.values()[i].getAbreviation().equals(str)) {
                 return true;
             }
         }
@@ -87,7 +94,7 @@ pour l ext 3.2
     }
 
 
-    public static boolean formatEstValidelettreInt(String input) {
+    public static boolean formatEstValide(String input) {
         boolean estNombre = true;
         String[] splited = input.split(",");
         //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
@@ -104,5 +111,5 @@ pour l ext 3.2
         return estNombre;
     }
 
-*/
+
 }

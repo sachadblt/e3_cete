@@ -1,4 +1,4 @@
-package ext1;
+package ext1et2;
 
 /**
  * Classe servant pour les tests.
