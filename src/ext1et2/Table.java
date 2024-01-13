@@ -180,7 +180,7 @@ public class Table {
     }
 
     public Carte getCarte(int a){
-        return table[a-1];
+        return table[a];
     }
 
     public Carte uneCarteAleatoire() {

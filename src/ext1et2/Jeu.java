@@ -48,18 +48,18 @@ public class Jeu {
      */
 
     public Jeu() {
-        System.out.println("des ensembles de combien de carte voulez vous faire?");
-        do {
-            this.xc = Ut.saisirEntier();
-        } while (this.xc < 1 || this.xc >= 20);
-        System.out.println("Hauteur de la table (minimun 3) :");
         do{
+            System.out.println("Hauteur de la table (minimun 3) :");
             hauteur=Ut.saisirEntier();
-        }while (hauteur<2);
-        System.out.println("Largeur de la table (minimun 3) :");
+        }while (hauteur<3);
         do{
+            System.out.println("Largeur de la table (minimun 3) :");
             largeur=Ut.saisirEntier();
-        }while (largeur<2);
+        }while (largeur<3);
+        do {
+            System.out.println("des ensembles de combien de carte voulez vous faire?");
+            this.xc = Ut.saisirEntier();
+        } while (this.xc < 1 || this.xc >= 20||this.xc>(this.largeur*this.hauteur));
         this.score = 0;
         this.paquet = new Paquet(Couleur.values(), this.xc, Figure.values(), Texture.values());
         paquet.melanger();
