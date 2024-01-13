@@ -480,10 +480,11 @@ public class Jeu {
         if (paquet.indice == 0 && chercherE3CSurTableOrdinateur() == null) {
             this.videFin = !this.videFin;
         }
+        if (paquet.indice == 0 ) {
 
         while (this.vide || !this.videFin) {
             Ut.pause(1000);
-            joueurTourOrdinateur();
+            joueurTourOrdinateur();}
         }
 
         System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
