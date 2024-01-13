@@ -249,7 +249,7 @@ public class Jeu {
                         }
 
 
-                        if (i != p && p != v && i != v) {
+                        if (i != p && p != v && i != v && x!=p && x!=i && x!=v) {
                             if (estUnExC(aTest)) {
 
 
