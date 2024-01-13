@@ -1,4 +1,5 @@
 package ext1et2;
+import java.util.ArrayList;
 
 import java.util.Arrays;
 
@@ -33,8 +34,11 @@ public class Jeu {
     private int score;
     private Paquet paquet;
     private Table table;
-
     private int xc;
+    private int hauteur;
+    private int largeur;
+    private boolean vide=false;
+    private boolean videFin=false;
 
 
     /**
@@ -46,13 +50,20 @@ public class Jeu {
     public Jeu() {
         System.out.println("des ensembles de combien de carte voulez vous faire?");
         do {
-
             this.xc = Ut.saisirEntier();
         } while (this.xc < 1 || this.xc >= 20);
+        System.out.println("Hauteur de la table (minimun 3) :");
+        do{
+            hauteur=Ut.saisirEntier();
+        }while (hauteur<2);
+        System.out.println("Largeur de la table (minimun 3) :");
+        do{
+            largeur=Ut.saisirEntier();
+        }while (largeur<2);
         this.score = 0;
         this.paquet = new Paquet(Couleur.values(), this.xc, Figure.values(), Texture.values());
         paquet.melanger();
-        this.table = new Table(this.xc, this.xc);
+        this.table = new Table(hauteur,largeur);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
     }
 
@@ -88,7 +99,7 @@ public class Jeu {
         paquet.melanger();
         this.score = 0;
 
-        this.table = new Table(this.xc, this.xc);
+        this.table = new Table(hauteur,largeur);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
 
     }
@@ -274,6 +285,28 @@ public class Jeu {
         return false;
     }
 
+    public Carte[] tableSansNul(Carte[] tab){
+        int compte=0;
+        if(tabContientNull(tab)){
+            for (int i = 0; i < tab.length; i++) {
+                if (tab[i] == null) {
+                    compte++;
+                }
+            }
+            Carte[] nouvTab = new Carte[tab.length-compte];
+            int compteNouv=0;
+            for (int i = 0; i < tab.length; i++) {
+                if (tab[i]!=null){
+                    nouvTab[compteNouv]=tab[i];
+                    compteNouv++;
+                }
+            }
+            return nouvTab;
+        }
+        return tab;
+    }
+
+
     public static boolean carteDiff(int[] carteAleatoire) {
         for (int i = 0; i < carteAleatoire.length; i++) {
             for (int p = 0; p < carteAleatoire.length; p++) {
@@ -293,19 +326,24 @@ public class Jeu {
      */
 
     public int[] selectionAleatoireDeCartesOrdinateur() {
-        int[] carteAleatoire = new int[this.xc];
+        int nbCartes = this.xc;
+        int[] cartesSelectionnees = new int[nbCartes];
 
-        do {
-            for (int i = 0; i < carteAleatoire.length; i++) {
-                carteAleatoire[i] = Ut.randomMinMax(1, table.getTaille());
+        for (int i = 0; i < nbCartes; i++) {
+            int indexCarte = table.indexCarteAleatoire();
+            while (indexCarte == -1) {
+                indexCarte = table.indexCarteAleatoire();
             }
 
-        } while (!carteDiff(carteAleatoire));
-        return carteAleatoire;
+            cartesSelectionnees[i] = indexCarte + 1; // Ajoute 1 pour obtenir le numéro de carte
+            table.ajoutPrecis(indexCarte, null);
+        }
+
+        return cartesSelectionnees;
     }
 
     /**
-     * Résullat : Vrai si la partie en cours est terminée.
+     * Résulat : Vrai si la partie en cours est terminée.
      */
 
     public boolean partieEstTerminee() {
@@ -371,6 +409,7 @@ public class Jeu {
      */
 
     public void joueurTourOrdinateur() {
+        this.vide=false;
         System.out.println("\u001B[38;2;148;0;211m" + "                    ******");
         System.out.println("Score de l'Ordi :   * " + this.score + " *");
         System.out.println("                    ******" + "\u001B[0m");
@@ -379,7 +418,6 @@ public class Jeu {
         Carte[] cartesSelectionnees = new Carte[this.xc];
 
         if (chercherE3CSurTableOrdinateur() != null) {
-            System.out.println("E3C");
             numeroCartesSelectionnees = chercherE3CSurTableOrdinateur();
 
             for (int i = 0; i < this.xc; i++) {
@@ -390,7 +428,16 @@ public class Jeu {
             if (estUnExC(cartesSelectionnees)) {
                 this.score += this.xc;
                 System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez " + this.xc + " points !" + "\u001B[0m");
+                System.out.println("Cartes restantes : " + paquet.indice);
             }
+            if (paquet.indice==0){
+                System.out.println("Remplacement des cartes...");
+                piocherEtPlacerNull(numeroCartesSelectionnees);
+                this.vide=!this.vide;
+            }
+
+        } else if (paquet.indice==0&&chercherE3CSurTableOrdinateur()==null) {
+            this.videFin=false;
         } else {
             numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
             for (int i = 0; i < this.xc; i++) {
@@ -399,10 +446,15 @@ public class Jeu {
             table.afficherSelection(numeroCartesSelectionnees);
             this.score -= this.xc / 3;
             System.out.println("\u001B[31m" + "Oh non... l'Ordi perd " + this.xc / 3 + " point..." + "\u001B[0m");
+            System.out.println("Cartes restantes : " + paquet.indice);
         }
-        System.out.println("Remplacement des cartes...");
-        piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
-        System.out.println("Cartes restantes : " + paquet.indice);
+        if(paquet.indice!=0){
+            System.out.println("Remplacement des cartes...");
+            piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
+        }
+        if (paquet.indice==0&&chercherE3CSurTableOrdinateur()!=null){
+            this.vide=!this.vide;
+        }
 
     }
 
@@ -416,8 +468,12 @@ public class Jeu {
     public void jouerOrdinateur() {
         while (!partieEstTerminee()) {
             joueurTourOrdinateur();
-            Ut.pause(500);
+            //Ut.pause(500);
         }
+        do{
+            joueurTourOrdinateur();
+        }
+        while(!this.vide&&this.videFin);
         System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }
 
