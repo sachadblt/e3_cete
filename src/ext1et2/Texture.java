@@ -7,7 +7,8 @@ public enum Texture {
      */
     pleine('P'),
     vide('V'),
-    rayure('R');
+    rayure('R'),
+    carreaux('C');
 
     private char abreviation;
 

@@ -340,7 +340,7 @@ public class Jeu {
 
             if (estUnE3C(cartesSelectionnees)) {
                 this.score += 3;
-                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagnez 3 points !" + "\u001B[0m");
+                System.out.println("\u001B[32m" + "Bravo ! L'Ordi gagne 3 points !" + "\u001B[0m");
             }
         } else {
             numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();

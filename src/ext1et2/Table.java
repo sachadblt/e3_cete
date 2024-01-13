@@ -65,7 +65,7 @@ public class Table {
                 table+=Alphabet.values()[ligne].getAbreviation()+" ";
                 ligne++;}
             if (this.table[i]==null){
-                table = table +"VIDE  ";
+                table = table +" VIDE  ";
             }
             else if (this.table[i]!=null) {
                 table = table + this.table[i] + "  ";
