@@ -436,8 +436,6 @@ public class Jeu {
                 this.vide=!this.vide;
             }
 
-        } else if (paquet.indice==0&&chercherE3CSurTableOrdinateur()==null) {
-            this.videFin=false;
         } else {
             numeroCartesSelectionnees = selectionAleatoireDeCartesOrdinateur();
             for (int i = 0; i < this.xc; i++) {
@@ -452,8 +450,8 @@ public class Jeu {
             System.out.println("Remplacement des cartes...");
             piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
         }
-        if (paquet.indice==0&&chercherE3CSurTableOrdinateur()!=null){
-            this.vide=!this.vide;
+        if (paquet.indice==0&&chercherE3CSurTableOrdinateur()==null){
+            this.videFin=!this.videFin;
         }
 
     }
@@ -470,10 +468,15 @@ public class Jeu {
             joueurTourOrdinateur();
             //Ut.pause(500);
         }
-        do{
+        if (paquet.indice==0&&chercherE3CSurTableOrdinateur()==null){
+            this.videFin=!this.videFin;
+        }
+
+        while(this.vide||!this.videFin){
+            Ut.pause(1000);
             joueurTourOrdinateur();
         }
-        while(!this.vide&&this.videFin);
+
         System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }
 
