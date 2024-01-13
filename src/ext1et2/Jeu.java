@@ -235,9 +235,9 @@ public class Jeu {
         Carte[] aTest = new Carte[this.xc];
         int[] t = new int[this.xc];
         for (int i = 0; i < table.getTaille(); i++) {
-            for (int p = 0; p < table.getTaille(); p++) {
-                for (int v = 0; v < table.getTaille(); v++) {
-                    for (int x = 0; x < table.getTaille(); x++) {
+            for (int p = i+1; p < table.getTaille(); p++) {
+                for (int v = p+1; v < table.getTaille(); v++) {
+                    for (int x = v+1; x < table.getTaille(); x++) {
                         aTest[0] = table.getCarte(i + 1);
                         aTest[1] = table.getCarte(p + 1);
                         aTest[2] = table.getCarte(v + 1);
