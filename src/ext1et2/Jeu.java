@@ -265,22 +265,19 @@ public class Jeu {
                         aTest[2] = table.getCarte(v + 1);
                         aTest[3] = table.getCarte(x + 1);
 
-
                         if (!tabContientNull(aTest)) {
-
-
                             if (i != p && p != v && i != v && x != p && x != i && x != v) {
                                 if (estUnExC(aTest)) {
-
 
                                     for (int j = 0; j < this.xc; j++) {
                                         Carte c1 = aTest[j];
                                         for (int k = 1; k <= this.table.getTaille(); k++) {
-                                            if (this.table.getCarte(k)!=null){
-                                            if (c1.compareTo(this.table.getCarte(k)) == 0) {
-                                                t[j] = k;
-                                                k = this.table.getTaille();
-                                            }}
+                                            if (this.table.getCarte(k) != null) {
+                                                if (c1.compareTo(this.table.getCarte(k)) == 0) {
+                                                    t[j] = k;
+                                                    k = this.table.getTaille();
+                                                }
+                                            }
 
                                         }
 
@@ -293,8 +290,6 @@ public class Jeu {
                 }
             }
         }
-
-
         return null;
     }
 
