@@ -475,7 +475,7 @@ public class Jeu {
                         } else if (reponse3==2) {
                             this.tempsChoisi=600;
                         } else if (reponse3==3) {
-                            this.tempsChoisi=10;
+                            this.tempsChoisi=300;
                         }
 
                     } else if (reponse2 == 2) {
