@@ -3,7 +3,7 @@ package ext_5;
 import java.util.Timer;
 import java.util.TimerTask;
 
-public class MonMinuteur {
+public class Timer {
 
     public static void main(String[] args) {
         // Créez une instance de Timer
