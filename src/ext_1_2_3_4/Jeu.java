@@ -338,14 +338,14 @@ public class Jeu {
                                                                                                                                     for (int n = m + 1; n < table.getTaille(); n++) {
                                                                                                                                         if (this.xc >= 18) {
 
-                                                                                                                                            for (int o = n + 1; p < table.getTaille(); o++) {
+                                                                                                                                            for (int o = n + 1; o < table.getTaille(); o++) {
                                                                                                                                                 if (this.xc >= 19) {
 
                                                                                                                                                     for (int q = o + 1; q < table.getTaille(); q++) {
 
                                                                                                                                                         if (this.xc >= 20) {
 
-                                                                                                                                                            for (int r = q + 1; x < table.getTaille(); r++) {
+                                                                                                                                                            for (int r = q + 1; r < table.getTaille(); r++) {
 
                                                                                                                                                                 aTest[0] = table.getCarte(i + 1);
                                                                                                                                                                 aTest[1] = table.getCarte(p + 1);
