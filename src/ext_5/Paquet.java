@@ -33,7 +33,7 @@ public class Paquet {
     public Paquet(Couleur[] couleurs, int nbFiguresMax, Figure[] figures, Texture[] textures) {
         cartes=new Carte[getNombreCartesAGenerer(couleurs,nbFiguresMax,figures,textures)];
         for (int coul=0;coul<couleurs.length;coul++){
-            for (int nbFig=0;nbFig<nbFiguresMax;nbFig++){
+            for (int nbFig=1;nbFig<=nbFiguresMax;nbFig++){
                 for (int fig=0;fig<figures.length;fig++){
                     for (int text=0;text<textures.length;text++){
                         this.cartes[this.indice] = new Carte(couleurs[coul],nbFig,figures[fig],textures[text]);
