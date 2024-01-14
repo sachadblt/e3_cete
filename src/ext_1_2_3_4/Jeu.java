@@ -244,41 +244,469 @@ public class Jeu {
      * - Sinon, la valeur null.
      */
 
+    public int[] testEtConverti(Carte[] aTest) {
+        int[] t = new int[this.xc];
+        if (!tabContientNull(aTest)) {
+            if (lesCartesSontDiff(aTest)) {
+                if (estUnExC(aTest)) {
+
+                    for (int z = 0; z < this.xc; z++) {
+                        Carte c1 = aTest[z];
+                        for (int y = 1; y <= this.table.getTaille(); y++) {
+                            if (this.table.getCarte(y) != null) {
+                                if (c1.compareTo(this.table.getCarte(y)) == 0) {
+                                    t[z] = y;
+                                    y = this.table.getTaille();
+                                }
+                            }
+                        }
+                    }
+                    return t;
+                }
+
+            }
+        }
+        return null;
+    }
+
+
+    /**
+     * Action : Recherche un E3C parmi les cartes disposées sur la table.
+     * Résullat :
+     * - Si un E3C existe, un tableau contenant les numéros de cartes (de la table) qui forment un E3C.
+     * - Sinon, la valeur null.
+     */
+
     public int[] chercherE3CSurTableOrdinateur() {
         Carte[] aTest = new Carte[this.xc];
         int[] t = new int[this.xc];
         for (int i = 0; i < table.getTaille(); i++) {
             for (int p = i + 1; p < table.getTaille(); p++) {
-                for (int v = p + 1; v < table.getTaille(); v++) {
-                    for (int x = v + 1; x < table.getTaille(); x++) {
-                        aTest[0] = table.getCarte(i + 1);
-                        aTest[1] = table.getCarte(p + 1);
-                        aTest[2] = table.getCarte(v + 1);
-                        aTest[3] = table.getCarte(x + 1);
+                if (this.xc >= 3) {
+                    for (int v = p + 1; v < table.getTaille(); v++) {
+                        if (this.xc >= 4) {
 
-                        if (!tabContientNull(aTest)) {
-                            if (i != p && p != v && i != v && x != p && x != i && x != v) {
-                                if (estUnExC(aTest)) {
 
-                                    for (int j = 0; j < this.xc; j++) {
-                                        Carte c1 = aTest[j];
-                                        for (int k = 1; k <= this.table.getTaille(); k++) {
-                                            if (this.table.getCarte(k) != null) {
-                                                if (c1.compareTo(this.table.getCarte(k)) == 0) {
-                                                    t[j] = k;
-                                                    k = this.table.getTaille();
+                            for (int x = v + 1; x < table.getTaille(); x++) {
+                                if (this.xc >= 5) {
+
+
+                                    for (int a = x + 1; a < table.getTaille(); a++) {
+
+                                        if (this.xc >= 6) {
+
+
+                                            for (int b = a + 1; b < table.getTaille(); b++) {
+                                                if (this.xc >= 7) {
+
+
+                                                    for (int c = b + 1; c < table.getTaille(); c++) {
+                                                        if (this.xc >= 8) {
+
+
+                                                            for (int d = c + 1; d < table.getTaille(); d++) {
+                                                                if (this.xc >= 9) {
+
+                                                                    for (int e = d + 1; e < table.getTaille(); e++) {
+                                                                        if (this.xc >= 10) {
+
+
+                                                                            for (int f = e + 1; f < table.getTaille(); f++) {
+                                                                                if (this.xc >= 11) {
+
+
+                                                                                    for (int g = f + 1; g < table.getTaille(); g++) {
+                                                                                        if (this.xc >= 12) {
+
+
+                                                                                            for (int h = g + 1; h < table.getTaille(); h++) {
+                                                                                                if (this.xc >= 13) {
+
+
+                                                                                                    for (int j = h + 1; j < table.getTaille(); j++) {
+                                                                                                        if (this.xc >= 14) {
+
+                                                                                                            for (int k = j + 1; k < table.getTaille(); k++) {
+                                                                                                                if (this.xc >= 15) {
+
+                                                                                                                    for (int l = k + 1; l < table.getTaille(); l++) {
+                                                                                                                        if (this.xc >= 16) {
+
+                                                                                                                            for (int m = l + 1; m < table.getTaille(); m++) {
+                                                                                                                                if (this.xc >= 17) {
+
+                                                                                                                                    for (int n = m + 1; n < table.getTaille(); n++) {
+                                                                                                                                        if (this.xc >= 18) {
+
+                                                                                                                                            for (int o = n + 1; p < table.getTaille(); o++) {
+                                                                                                                                                if (this.xc >= 19) {
+
+                                                                                                                                                    for (int q = o + 1; q < table.getTaille(); q++) {
+
+                                                                                                                                                        if (this.xc >= 20) {
+
+                                                                                                                                                            for (int r = q + 1; x < table.getTaille(); r++) {
+
+                                                                                                                                                                aTest[0] = table.getCarte(i + 1);
+                                                                                                                                                                aTest[1] = table.getCarte(p + 1);
+                                                                                                                                                                aTest[2] = table.getCarte(v + 1);
+                                                                                                                                                                aTest[3] = table.getCarte(x + 1);
+                                                                                                                                                                aTest[4] = table.getCarte(a + 1);
+                                                                                                                                                                aTest[5] = table.getCarte(b + 1);
+                                                                                                                                                                aTest[6] = table.getCarte(c + 1);
+                                                                                                                                                                aTest[7] = table.getCarte(d + 1);
+                                                                                                                                                                aTest[8] = table.getCarte(e + 1);
+                                                                                                                                                                aTest[9] = table.getCarte(f + 1);
+                                                                                                                                                                aTest[10] = table.getCarte(g + 1);
+                                                                                                                                                                aTest[11] = table.getCarte(h + 1);
+                                                                                                                                                                aTest[12] = table.getCarte(j + 1);
+                                                                                                                                                                aTest[13] = table.getCarte(k + 1);
+                                                                                                                                                                aTest[14] = table.getCarte(l + 1);
+                                                                                                                                                                aTest[15] = table.getCarte(m + 1);
+                                                                                                                                                                aTest[16] = table.getCarte(n + 1);
+                                                                                                                                                                aTest[17] = table.getCarte(o + 1);
+                                                                                                                                                                aTest[18] = table.getCarte(q + 1);
+                                                                                                                                                                aTest[19] = table.getCarte(r + 1);
+
+                                                                                                                                                                if (testEtConverti(aTest) != null) {
+                                                                                                                                                                    return testEtConverti(aTest);
+                                                                                                                                                                }
+                                                                                                                                                            }
+                                                                                                                                                        }
+
+                                                                                                                                                        aTest[0] = table.getCarte(i + 1);
+                                                                                                                                                        aTest[1] = table.getCarte(p + 1);
+                                                                                                                                                        aTest[2] = table.getCarte(v + 1);
+                                                                                                                                                        aTest[3] = table.getCarte(x + 1);
+                                                                                                                                                        aTest[4] = table.getCarte(a + 1);
+                                                                                                                                                        aTest[5] = table.getCarte(b + 1);
+                                                                                                                                                        aTest[6] = table.getCarte(c + 1);
+                                                                                                                                                        aTest[7] = table.getCarte(d + 1);
+                                                                                                                                                        aTest[8] = table.getCarte(e + 1);
+                                                                                                                                                        aTest[9] = table.getCarte(f + 1);
+                                                                                                                                                        aTest[10] = table.getCarte(g + 1);
+                                                                                                                                                        aTest[11] = table.getCarte(h + 1);
+                                                                                                                                                        aTest[12] = table.getCarte(j + 1);
+                                                                                                                                                        aTest[13] = table.getCarte(k + 1);
+                                                                                                                                                        aTest[14] = table.getCarte(l + 1);
+                                                                                                                                                        aTest[15] = table.getCarte(m + 1);
+                                                                                                                                                        aTest[16] = table.getCarte(n + 1);
+                                                                                                                                                        aTest[17] = table.getCarte(o + 1);
+                                                                                                                                                        aTest[18] = table.getCarte(q + 1);
+
+                                                                                                                                                        if (testEtConverti(aTest) != null) {
+                                                                                                                                                            return testEtConverti(aTest);
+                                                                                                                                                        }
+
+                                                                                                                                                    }
+                                                                                                                                                }
+
+
+                                                                                                                                                aTest[0] = table.getCarte(i + 1);
+                                                                                                                                                aTest[1] = table.getCarte(p + 1);
+                                                                                                                                                aTest[2] = table.getCarte(v + 1);
+                                                                                                                                                aTest[3] = table.getCarte(x + 1);
+                                                                                                                                                aTest[4] = table.getCarte(a + 1);
+                                                                                                                                                aTest[5] = table.getCarte(b + 1);
+                                                                                                                                                aTest[6] = table.getCarte(c + 1);
+                                                                                                                                                aTest[7] = table.getCarte(d + 1);
+                                                                                                                                                aTest[8] = table.getCarte(e + 1);
+                                                                                                                                                aTest[9] = table.getCarte(f + 1);
+                                                                                                                                                aTest[10] = table.getCarte(g + 1);
+                                                                                                                                                aTest[11] = table.getCarte(h + 1);
+                                                                                                                                                aTest[12] = table.getCarte(j + 1);
+                                                                                                                                                aTest[13] = table.getCarte(k + 1);
+                                                                                                                                                aTest[14] = table.getCarte(l + 1);
+                                                                                                                                                aTest[15] = table.getCarte(m + 1);
+                                                                                                                                                aTest[16] = table.getCarte(n + 1);
+                                                                                                                                                aTest[17] = table.getCarte(o + 1);
+
+
+                                                                                                                                                if (testEtConverti(aTest) != null) {
+                                                                                                                                                    return testEtConverti(aTest);
+                                                                                                                                                }
+
+
+                                                                                                                                            }
+                                                                                                                                        }
+                                                                                                                                        aTest[0] = table.getCarte(i + 1);
+                                                                                                                                        aTest[1] = table.getCarte(p + 1);
+                                                                                                                                        aTest[2] = table.getCarte(v + 1);
+                                                                                                                                        aTest[3] = table.getCarte(x + 1);
+                                                                                                                                        aTest[4] = table.getCarte(a + 1);
+                                                                                                                                        aTest[5] = table.getCarte(b + 1);
+                                                                                                                                        aTest[6] = table.getCarte(c + 1);
+                                                                                                                                        aTest[7] = table.getCarte(d + 1);
+                                                                                                                                        aTest[8] = table.getCarte(e + 1);
+                                                                                                                                        aTest[9] = table.getCarte(f + 1);
+                                                                                                                                        aTest[10] = table.getCarte(g + 1);
+                                                                                                                                        aTest[11] = table.getCarte(h + 1);
+                                                                                                                                        aTest[12] = table.getCarte(j + 1);
+                                                                                                                                        aTest[13] = table.getCarte(k + 1);
+                                                                                                                                        aTest[14] = table.getCarte(l + 1);
+                                                                                                                                        aTest[15] = table.getCarte(m + 1);
+                                                                                                                                        aTest[16] = table.getCarte(n + 1);
+
+
+                                                                                                                                        if (testEtConverti(aTest) != null) {
+                                                                                                                                            return testEtConverti(aTest);
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                }
+                                                                                                                                aTest[0] = table.getCarte(i + 1);
+                                                                                                                                aTest[1] = table.getCarte(p + 1);
+                                                                                                                                aTest[2] = table.getCarte(v + 1);
+                                                                                                                                aTest[3] = table.getCarte(x + 1);
+                                                                                                                                aTest[4] = table.getCarte(a + 1);
+                                                                                                                                aTest[5] = table.getCarte(b + 1);
+                                                                                                                                aTest[6] = table.getCarte(c + 1);
+                                                                                                                                aTest[7] = table.getCarte(d + 1);
+                                                                                                                                aTest[8] = table.getCarte(e + 1);
+                                                                                                                                aTest[9] = table.getCarte(f + 1);
+                                                                                                                                aTest[10] = table.getCarte(g + 1);
+                                                                                                                                aTest[11] = table.getCarte(h + 1);
+                                                                                                                                aTest[12] = table.getCarte(j + 1);
+                                                                                                                                aTest[13] = table.getCarte(k + 1);
+                                                                                                                                aTest[14] = table.getCarte(l + 1);
+                                                                                                                                aTest[15] = table.getCarte(m + 1);
+
+
+                                                                                                                                if (testEtConverti(aTest) != null) {
+                                                                                                                                    return testEtConverti(aTest);
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        }
+
+                                                                                                                        aTest[0] = table.getCarte(i + 1);
+                                                                                                                        aTest[1] = table.getCarte(p + 1);
+                                                                                                                        aTest[2] = table.getCarte(v + 1);
+                                                                                                                        aTest[3] = table.getCarte(x + 1);
+                                                                                                                        aTest[4] = table.getCarte(a + 1);
+                                                                                                                        aTest[5] = table.getCarte(b + 1);
+                                                                                                                        aTest[6] = table.getCarte(c + 1);
+                                                                                                                        aTest[7] = table.getCarte(d + 1);
+                                                                                                                        aTest[8] = table.getCarte(e + 1);
+                                                                                                                        aTest[9] = table.getCarte(f + 1);
+                                                                                                                        aTest[10] = table.getCarte(g + 1);
+                                                                                                                        aTest[11] = table.getCarte(h + 1);
+                                                                                                                        aTest[12] = table.getCarte(j + 1);
+                                                                                                                        aTest[13] = table.getCarte(k + 1);
+                                                                                                                        aTest[14] = table.getCarte(l + 1);
+
+
+                                                                                                                        if (testEtConverti(aTest) != null) {
+                                                                                                                            return testEtConverti(aTest);
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                }
+
+                                                                                                                aTest[0] = table.getCarte(i + 1);
+                                                                                                                aTest[1] = table.getCarte(p + 1);
+                                                                                                                aTest[2] = table.getCarte(v + 1);
+                                                                                                                aTest[3] = table.getCarte(x + 1);
+                                                                                                                aTest[4] = table.getCarte(a + 1);
+                                                                                                                aTest[5] = table.getCarte(b + 1);
+                                                                                                                aTest[6] = table.getCarte(c + 1);
+                                                                                                                aTest[7] = table.getCarte(d + 1);
+                                                                                                                aTest[8] = table.getCarte(e + 1);
+                                                                                                                aTest[9] = table.getCarte(f + 1);
+                                                                                                                aTest[10] = table.getCarte(g + 1);
+                                                                                                                aTest[11] = table.getCarte(h + 1);
+                                                                                                                aTest[12] = table.getCarte(j + 1);
+                                                                                                                aTest[13] = table.getCarte(k + 1);
+
+                                                                                                                if (testEtConverti(aTest) != null) {
+                                                                                                                    return testEtConverti(aTest);
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+
+                                                                                                        aTest[0] = table.getCarte(i + 1);
+                                                                                                        aTest[1] = table.getCarte(p + 1);
+                                                                                                        aTest[2] = table.getCarte(v + 1);
+                                                                                                        aTest[3] = table.getCarte(x + 1);
+                                                                                                        aTest[4] = table.getCarte(a + 1);
+                                                                                                        aTest[5] = table.getCarte(b + 1);
+                                                                                                        aTest[6] = table.getCarte(c + 1);
+                                                                                                        aTest[7] = table.getCarte(d + 1);
+                                                                                                        aTest[8] = table.getCarte(e + 1);
+                                                                                                        aTest[9] = table.getCarte(f + 1);
+                                                                                                        aTest[10] = table.getCarte(g + 1);
+                                                                                                        aTest[11] = table.getCarte(h + 1);
+                                                                                                        aTest[12] = table.getCarte(j + 1);
+
+
+                                                                                                        if (testEtConverti(aTest) != null) {
+                                                                                                            return testEtConverti(aTest);
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+
+                                                                                                aTest[0] = table.getCarte(i + 1);
+                                                                                                aTest[1] = table.getCarte(p + 1);
+                                                                                                aTest[2] = table.getCarte(v + 1);
+                                                                                                aTest[3] = table.getCarte(x + 1);
+                                                                                                aTest[4] = table.getCarte(a + 1);
+                                                                                                aTest[5] = table.getCarte(b + 1);
+                                                                                                aTest[6] = table.getCarte(c + 1);
+                                                                                                aTest[7] = table.getCarte(d + 1);
+                                                                                                aTest[8] = table.getCarte(e + 1);
+                                                                                                aTest[9] = table.getCarte(f + 1);
+                                                                                                aTest[10] = table.getCarte(g + 1);
+                                                                                                aTest[11] = table.getCarte(h + 1);
+
+
+                                                                                                if (testEtConverti(aTest) != null) {
+                                                                                                    return testEtConverti(aTest);
+                                                                                                }
+                                                                                            }
+                                                                                        }
+
+                                                                                        aTest[0] = table.getCarte(i + 1);
+                                                                                        aTest[1] = table.getCarte(p + 1);
+                                                                                        aTest[2] = table.getCarte(v + 1);
+                                                                                        aTest[3] = table.getCarte(x + 1);
+                                                                                        aTest[4] = table.getCarte(a + 1);
+                                                                                        aTest[5] = table.getCarte(b + 1);
+                                                                                        aTest[6] = table.getCarte(c + 1);
+                                                                                        aTest[7] = table.getCarte(d + 1);
+                                                                                        aTest[8] = table.getCarte(e + 1);
+                                                                                        aTest[9] = table.getCarte(f + 1);
+                                                                                        aTest[10] = table.getCarte(g + 1);
+
+
+                                                                                        if (testEtConverti(aTest) != null) {
+                                                                                            return testEtConverti(aTest);
+                                                                                        }
+                                                                                    }
+                                                                                }
+
+                                                                                aTest[0] = table.getCarte(i + 1);
+                                                                                aTest[1] = table.getCarte(p + 1);
+                                                                                aTest[2] = table.getCarte(v + 1);
+                                                                                aTest[3] = table.getCarte(x + 1);
+                                                                                aTest[4] = table.getCarte(a + 1);
+                                                                                aTest[5] = table.getCarte(b + 1);
+                                                                                aTest[6] = table.getCarte(c + 1);
+                                                                                aTest[7] = table.getCarte(d + 1);
+                                                                                aTest[8] = table.getCarte(e + 1);
+                                                                                aTest[9] = table.getCarte(f + 1);
+
+
+                                                                                if (testEtConverti(aTest) != null) {
+                                                                                    return testEtConverti(aTest);
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        aTest[0] = table.getCarte(i + 1);
+                                                                        aTest[1] = table.getCarte(p + 1);
+                                                                        aTest[2] = table.getCarte(v + 1);
+                                                                        aTest[3] = table.getCarte(x + 1);
+                                                                        aTest[4] = table.getCarte(a + 1);
+                                                                        aTest[5] = table.getCarte(b + 1);
+                                                                        aTest[6] = table.getCarte(c + 1);
+                                                                        aTest[7] = table.getCarte(d + 1);
+                                                                        aTest[8] = table.getCarte(e + 1);
+
+                                                                        if (testEtConverti(aTest) != null) {
+                                                                            return testEtConverti(aTest);
+                                                                        }
+
+
+                                                                    }
+                                                                }
+                                                                aTest[0] = table.getCarte(i + 1);
+                                                                aTest[1] = table.getCarte(p + 1);
+                                                                aTest[2] = table.getCarte(v + 1);
+                                                                aTest[3] = table.getCarte(x + 1);
+                                                                aTest[4] = table.getCarte(a + 1);
+                                                                aTest[5] = table.getCarte(b + 1);
+                                                                aTest[6] = table.getCarte(c + 1);
+                                                                aTest[7] = table.getCarte(d + 1);
+
+
+                                                                if (testEtConverti(aTest) != null) {
+                                                                    return testEtConverti(aTest);
+                                                                }
+                                                            }
+
+                                                        }
+
+                                                        aTest[0] = table.getCarte(i + 1);
+                                                        aTest[1] = table.getCarte(p + 1);
+                                                        aTest[2] = table.getCarte(v + 1);
+                                                        aTest[3] = table.getCarte(x + 1);
+                                                        aTest[4] = table.getCarte(a + 1);
+                                                        aTest[5] = table.getCarte(b + 1);
+                                                        aTest[6] = table.getCarte(c + 1);
+
+
+                                                        if (testEtConverti(aTest) != null) {
+                                                            return testEtConverti(aTest);
+                                                        }
+                                                    }
+
+                                                }
+
+                                                aTest[0] = table.getCarte(i + 1);
+                                                aTest[1] = table.getCarte(p + 1);
+                                                aTest[2] = table.getCarte(v + 1);
+                                                aTest[3] = table.getCarte(x + 1);
+                                                aTest[4] = table.getCarte(a + 1);
+                                                aTest[5] = table.getCarte(b + 1);
+
+
+                                                if (testEtConverti(aTest) != null) {
+                                                    return testEtConverti(aTest);
                                                 }
                                             }
                                         }
+
+                                        aTest[0] = table.getCarte(i + 1);
+                                        aTest[1] = table.getCarte(p + 1);
+                                        aTest[2] = table.getCarte(v + 1);
+                                        aTest[3] = table.getCarte(x + 1);
+                                        aTest[4] = table.getCarte(a + 1);
+
+
+                                        if (testEtConverti(aTest) != null) {
+                                            return testEtConverti(aTest);
+                                        }
                                     }
-                                    return t;
+                                }
+
+                                aTest[0] = table.getCarte(i + 1);
+                                aTest[1] = table.getCarte(p + 1);
+                                aTest[2] = table.getCarte(v + 1);
+                                aTest[3] = table.getCarte(x + 1);
+
+
+                                if (testEtConverti(aTest) != null) {
+                                    return testEtConverti(aTest);
                                 }
                             }
                         }
+                        aTest[0] = table.getCarte(i + 1);
+                        aTest[1] = table.getCarte(p + 1);
+                        aTest[2] = table.getCarte(v + 1);
+
+
+                        if (testEtConverti(aTest) != null) {
+                            return testEtConverti(aTest);
+                        }
                     }
+                }
+                aTest[0] = table.getCarte(i + 1);
+                aTest[1] = table.getCarte(p + 1);
+
+
+                if (testEtConverti(aTest) != null) {
+                    return testEtConverti(aTest);
                 }
             }
         }
+
+
         return null;
     }
 
@@ -289,6 +717,16 @@ public class Jeu {
             }
         }
         return false;
+    }
+    public static boolean lesCartesSontDiff(Carte[] cartes) {
+        for (int i = 0; i < cartes.length; i++) {
+            for (int p = 0; p < cartes.length; p++) {
+                if (i != p && cartes[i].compareTo(cartes[p]) == 0) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     public static boolean carteDiff(int[] carteAleatoire) {
