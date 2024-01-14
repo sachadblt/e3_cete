@@ -160,8 +160,7 @@ public class Table {
         table[numCarte-1]=carte;
     }
     public Carte uneCarte() {
-        Carte uneCarte = table[Ut.randomMinMax(0, 8)];
-        return uneCarte;
+        return table[Ut.randomMinMax(0, 8)];
     }
 
     public Carte getCarte(int a){
