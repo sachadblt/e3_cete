@@ -408,8 +408,8 @@ public class Jeu {
         double cr = 0;
         int nbR = 0;
         int v = 0;
-        for (int j = 0; j < 100; j++) {
-            for (int i = 0; i < 1000 + v; i++) {
+        for (int j = 0; j < 38; j++) {
+            for (int i = 0; i < v; i++) {
                 Paquet p = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
 
                 p.melanger();
@@ -428,10 +428,20 @@ public class Jeu {
 
             }
 
+            System.out.println("proba sur " + v + " essaie");
+            System.out.println(cr / v);
 
-            System.out.println("proba sur " + (1000 + v) + " essaie");
-            System.out.println(cr / (1000 + v));
-            v += 1000;
+            if(v<10){
+                v+=1;
+            }
+            else if(v<100){
+                v+=10;
+            } else if (v<1000) {
+                v += 100;
+            }
+            else{
+                v+=1000;
+            }
             cr = 0;
         }
 
@@ -443,7 +453,7 @@ public class Jeu {
 
         int v = 0;
         for (int j = 0; j < 100; j++) {
-            for (int i = 0; i < 1000 + v; i++) {
+            for (int i = 0; i < v; i++) {
                 this.paquet = new Paquet(Couleur.values(), 3, Figure.values(), Texture.values());
 
                 this.paquet.melanger();
@@ -455,9 +465,19 @@ public class Jeu {
                     cr++;
                 }
             }
-            System.out.println("proba sur " + (1000 + v) + " essaiE dE avoirE unE E3CE");
-            System.out.println(cr / (1000 + v));
-            v += 1000;
+            System.out.println("proba sur " + v + " essaiE dE avoirE unE E3CE");
+            System.out.println(cr / v);
+            if(v<10){
+                v+=1;
+            }
+            else if(v<100){
+                v+=10;
+            } else if (v<1000) {
+                v += 100;
+            }
+            else{
+                v+=1000;
+            }
             cr = 0;
         }
     }

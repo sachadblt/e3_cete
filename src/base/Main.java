@@ -10,6 +10,8 @@ public class Main {
         base.Jeu jeu = new base.Jeu();
         jeu.jouer();
 
+
+        //jeu.proba3CR();
         //jeu.probaE3C();
         //Paquet.testTris();
     }
