@@ -5,17 +5,29 @@ public enum Figure {
     /**
      * Représente la figure (forme) d'une base.Carte : ovale , triangle ...
      */
-    losange('L'),
-    ovale('O'),
-    rectangle('R'),
+    ARC('A'),
+    BANDE('B'),
     CARRE('C'),
-    TRIANGLE('T'),
+    DIAMANT('D'),
     ETOILE('E'),
-    HEXAGONE('H'),
-    PENTAGONE('P'),
     FLECHE('F'),
+    GRILLE('G'),
+    HEXAGONE('H'),
+    IRIS('I'),
+    losange('L'),
+    METEORE('M'),
+    NUAGE('N'),
+    ovale('O'),
+    PENTAGONE('P'),
+    QUILLE('Q'),
+    rectangle('R'),
     SPHERE('S'),
-    ARC('A');
+    TRIANGLE('T'),
+    VORTEX('V'),
+    ZIGZAG('Z');
+
+
+
 
     private char abreviation ;
     private Figure(char a) {

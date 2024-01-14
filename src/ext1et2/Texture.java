@@ -5,10 +5,27 @@ public enum Texture {
     /**
      * Représente la texture d'une base.Carte : pleine , à pois...
      */
+    abstrait('A'),
+    boucle('B'),
+    carreaux('C'),
+    degrade('D'),
+    entrelace('E'),
+    feutre('F'),
+    granuleux('G'),
+    hachure('H'),
+    irise('I'),
+    lisse('L'),
+    marbre('M'),
+    nuageux('N'),
+    ondule('O'),
     pleine('P'),
-    vide('V'),
+    quadrille('Q'),
     rayure('R'),
-    carreaux('C');
+    sable('S'),
+    vide('V'),
+    tresse('T'),
+    uni('U');
+
 
     private char abreviation;
 
