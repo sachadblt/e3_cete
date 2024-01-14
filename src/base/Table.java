@@ -82,7 +82,6 @@ public class Table {
             System.out.println("la carte n'existe pas");
             return false;
         }
-
         return true;
     }
 

@@ -173,20 +173,6 @@ public class Jeu {
      */
 
     public static boolean estUnE3C(Carte[] cartes) {
-        int compteE3C = 0;
-        /*
-        if ((cartes[0].getCouleur() == cartes[1].getCouleur() && cartes[1].getCouleur() == cartes[2].getCouleur()) || (cartes[0].getCouleur() != cartes[1].getCouleur() && cartes[1].getCouleur() != cartes[2].getCouleur() && cartes[0].getCouleur() != cartes[2].getCouleur())) {
-            compteE3C++;
-        }
-        if ((cartes[0].getTexture() == cartes[1].getTexture() && cartes[1].getTexture() == cartes[2].getTexture()) || (cartes[0].getTexture() != cartes[1].getTexture() && cartes[1].getTexture() != cartes[2].getTexture() && cartes[0].getTexture() != cartes[2].getTexture())) {
-            compteE3C++;
-        }
-        if ((cartes[0].getFigure() == cartes[1].getFigure() && cartes[1].getFigure() == cartes[2].getFigure()) || (cartes[0].getFigure() != cartes[1].getFigure() && cartes[1].getFigure() != cartes[2].getFigure() && cartes[0].getFigure() != cartes[2].getFigure())) {
-            compteE3C++;
-        }
-        if ((cartes[0].getNbFigures() == cartes[1].getNbFigures() && cartes[1].getNbFigures() == cartes[2].getNbFigures()) || (cartes[0].getNbFigures() != cartes[1].getNbFigures() && cartes[1].getNbFigures() != cartes[2].getNbFigures() && cartes[0].getNbFigures() != cartes[2].getNbFigures())) {
-            compteE3C++;
-        }*/
         if (nbFigureE3C(cartes) && couleurE3C(cartes) && textureE3C(cartes) && figureE3C(cartes)) {
             return true;
         }
@@ -366,7 +352,7 @@ public class Jeu {
     public void jouerOrdinateur() {
         while (!partieEstTerminee()) {
             joueurTourOrdinateur();
-            Ut.pause(1000);
+            Ut.pause(500);
         }
         System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }

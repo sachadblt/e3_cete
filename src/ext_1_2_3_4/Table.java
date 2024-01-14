@@ -182,24 +182,6 @@ public class Table {
     public Carte getCarte(int a){
         return table[a-1];
     }
-
-    public Carte uneCarteAleatoire() {
-        int indiceCarte;
-        do {
-            indiceCarte = Ut.randomMinMax(0, table.length - 1);
-        } while (table[indiceCarte] == null);
-
-        return table[indiceCarte];
-    }
-
-    public int indexCarte(Carte carte) {
-        for (int i = 0; i < table.length; i++) {
-            if (table[i] != null && table[i] == carte) {
-                return i;
-            }
-        }
-        return -1;  // Retourne -1 si la carte n'est pas trouvée
-    }
     public int indexCarteAleatoire() {
         int index;
         do {

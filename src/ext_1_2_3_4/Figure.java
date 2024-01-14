@@ -27,8 +27,6 @@ public enum Figure {
     ZIGZAG('Z');
 
 
-
-
     private char abreviation ;
     private Figure(char a) {
         this.abreviation = a ;

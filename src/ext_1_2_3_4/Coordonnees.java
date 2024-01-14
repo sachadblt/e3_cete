@@ -59,31 +59,6 @@ public class Coordonnees {
         return this.j;
     }
 
-    /**
-     * Pre-requis : aucun
-     * Action : Retourne vrai si la variable input est dans un format valide à savoir int,int
-     * Aide : On peut utiliser base.Ut.estNombre pour vérifier qu'une chaîne de caractères est bien un nombre.
-     */
-/*    public static boolean formatEstValide(String input) {
-        boolean estNombre = true;
-        String[] splited = input.split(",");
-        //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
-        if (splited.length != 2) {
-            System.out.println("Format non valide, saisissez une nouvelle carte");
-            return false;
-        }
-        for (int i = 0; i < 2; i++) {
-            estNombre = Ut.estNombre(splited[i]);
-            if (!estNombre) {
-                return estNombre;
-            }
-
-        }
-
-        return estNombre;
-    }
-*/
-
     private static boolean estDansAlphabet(String str) {
         for (int i = 0; i< ext_1_2_3_4.Alphabet.values().length; i++) {
             if (ext_1_2_3_4.Alphabet.values()[i].getAbreviation().equals(str)) {
