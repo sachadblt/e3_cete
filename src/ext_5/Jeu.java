@@ -290,7 +290,7 @@ public class Jeu {
         System.out.println("Cartes restantes : "+paquet.indice);
         this.tempsRestant=this.tempsChoisi-((int)temps-this.tempsStock);
         this.tempsA=this.tempsRestant;
-        System.out.println("Temps restant : "+this.tempsRestant+" sec");
+        System.out.println("Temps restant : "+(this.tempsRestant/60)+" min "+(this.tempsRestant%60)+" sec");
         System.out.println(table);
         System.out.println("Que voulez vous faire ?\n(1) Chercher un E3C\n(2) Changer une carte");
         int reponse1;
