@@ -44,15 +44,15 @@ public class Jeu {
 
     public Jeu() {
         do {
-            System.out.println("des ensembles de combien de carte voulez vous faire?");
+            System.out.println("des ensembles de combien de carte voulez vous faire?(max 20) ");
             this.xc = Ut.saisirEntier();
-        } while (this.xc < 1 || this.xc >= 20);
+        } while (this.xc < 1 || this.xc > 20);
         do {
-            System.out.println("Hauteur de la table (minimun 3) :");
+            System.out.println("Hauteur de la table (minimun 3, max 20) :");
             this.hauteur = Ut.saisirEntier();
-            System.out.println("Largeur de la table (minimun 3) :");
+            System.out.println("Largeur de la table (minimun 3, max 20) :");
             this.largeur = Ut.saisirEntier();
-        } while (hauteur < 3||largeur<3||(largeur*hauteur)<this.xc);
+        } while (hauteur < 3||largeur<3||(largeur*hauteur)<this.xc || hauteur > 20||largeur>20);
 
         this.score = 0;
         Couleur[] c = new Couleur[this.xc];
