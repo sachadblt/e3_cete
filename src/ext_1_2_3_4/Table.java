@@ -106,7 +106,7 @@ public class Table {
         do {
             System.out.println("Sélectionnez une carte avec les coordonnées (ligne, colonne): ");
             coo = new Coordonnees(Ut.saisirChaine());
-        } while (!carteExiste(coo) || getCarte((coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1)) == null);
+        } while (!carteExiste(coo) || carteNull(coo));
 
         return (coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1) + 1;
     }
@@ -171,7 +171,6 @@ public class Table {
     public void ajoutPrecis(int numCarte, Carte carte){
         table[numCarte-1]=carte;
     }
-
     public void ajoutNull(int numCarte){
         table[numCarte-1]=null;
     }
@@ -189,6 +188,12 @@ public class Table {
         } while (table[index] == null);
 
         return index;
+    }
+    public boolean carteNull(Coordonnees coo){
+        if(this.table[(coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1)]==null){
+            return true;
+        }
+        return false;
     }
 
 
