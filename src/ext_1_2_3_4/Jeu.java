@@ -1,8 +1,4 @@
-package ext1et2;
-
-import java.util.ArrayList;
-
-import java.util.Arrays;
+package ext_1_2_3_4;
 
 /**
  * La classe base.Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.

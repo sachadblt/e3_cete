@@ -1,4 +1,4 @@
-package ext1et2;
+package ext_5;
 
 /**
  * La classe base.Table représente une table de jeu contenant des cartes.
@@ -52,7 +52,7 @@ public class Table {
      */
 
     public String toString() {
-        int ligne=0;
+        int ligne=1;
         System.out.println();
         String table = "";
         String numLigne="    ";
@@ -61,15 +61,10 @@ public class Table {
         }
         System.out.println(numLigne);
         for (int i = 0; i < this.hauteur*this.largeur; i++) {
-            if ((i+1)%this.largeur==1){
-                table+=Alphabet.values()[ligne].getAbreviation()+" ";
+            if ((i+1)%3==1){
+                table+=ligne+" ";
                 ligne++;}
-            if (this.table[i]==null){
-                table = table +" VIDE  ";
-            }
-            else if (this.table[i]!=null) {
-                table = table + this.table[i] + "  ";
-            }
+            table = table + this.table[i]+"  ";
             if ((i+1)%this.largeur==0){
                 table += "\n";
             }
@@ -104,9 +99,9 @@ public class Table {
     public int faireSelectionneUneCarte() {
         Coordonnees coo;
         do {
-            System.out.println("Sélectionnez une carte avec les coordonnées (ligne, colonne): ");
+            System.out.println("selectioner une carte avec les coordonnes (int,int)");
             coo = new Coordonnees(Ut.saisirChaine());
-        } while (!carteExiste(coo) || getCarte((coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1)) == null);
+        } while (!carteExiste(coo));
 
         return (coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1) + 1;
     }
@@ -149,18 +144,12 @@ public class Table {
      */
 
     public void afficherSelection(int[] selection) {
-        String carteSelect = "Selection : ";
+        String carteSelect = " selection : ";
         for (int i = 0; i < selection.length; i++) {
-            Carte carteCourante = table[selection[i] - 1];
-            if (carteCourante != null) {
-                carteSelect = carteSelect + carteCourante.getCouleur().getAbreviation() +
-                        carteCourante.getNbFigures() + "-" + carteCourante.getFigure().getAbreviation() +
-                        "-" + carteCourante.getTexture().getAbreviation() + " ";
-            } else {
-                carteSelect += "VIDE ";
-            }
+            carteSelect = carteSelect +" "+table[selection[i]-1].getCouleur().getAbreviation() +  table[selection[i]-1].getNbFigures() +"-"+table[selection[i]-1].getFigure().getAbreviation()+"-" +table[selection[i]-1].getTexture().getAbreviation() + " "+"\u001B[0m";
         }
         System.out.println(carteSelect);
+
     }
 
     public void ajoutCarte(Carte[] ajout){
@@ -171,43 +160,13 @@ public class Table {
     public void ajoutPrecis(int numCarte, Carte carte){
         table[numCarte-1]=carte;
     }
-
-    public void ajoutNull(int numCarte){
-        table[numCarte-1]=null;
-    }
     public Carte uneCarte() {
-       return table[Ut.randomMinMax(0, 8)];
+        Carte uneCarte = table[Ut.randomMinMax(0, 8)];
+        return uneCarte;
     }
 
     public Carte getCarte(int a){
         return table[a-1];
     }
-
-    public Carte uneCarteAleatoire() {
-        int indiceCarte;
-        do {
-            indiceCarte = Ut.randomMinMax(0, table.length - 1);
-        } while (table[indiceCarte] == null);
-
-        return table[indiceCarte];
-    }
-
-    public int indexCarte(Carte carte) {
-        for (int i = 0; i < table.length; i++) {
-            if (table[i] != null && table[i] == carte) {
-                return i;
-            }
-        }
-        return -1;  // Retourne -1 si la carte n'est pas trouvée
-    }
-    public int indexCarteAleatoire() {
-        int index;
-        do {
-            index = Ut.randomMinMax(0, table.length - 1);
-        } while (table[index] == null);
-
-        return index;
-    }
-
 
 }

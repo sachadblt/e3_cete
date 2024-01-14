@@ -1,4 +1,4 @@
-package ext1et2;
+package ext_5;
 
 public class Main {
 
@@ -7,8 +7,8 @@ public class Main {
      */
     public static void main(String[]args) {
 
-        //base.Paquet.testTris();
-        /*Paquet p1 = new Paquet(Couleur.values(),1, Figure.values(), Texture.values());
+        //base.Paquet.testTestTris();
+        /*Paquet p1 = new Paquet(Couleur.values(),1,Figure.values(),Texture.values());
         p1.melanger();
         System.out.println("p1"+p1);
         Paquet p2 = new Paquet(p1);
@@ -16,9 +16,10 @@ public class Main {
         p2.melanger();
         System.out.println("p1"+p1);
         System.out.println("p2"+p2);
-*/
+ */
         Jeu jeu = new Jeu();
         jeu.jouer();
+
         //jeu.probaE3C();
         //Paquet.testTris();
 

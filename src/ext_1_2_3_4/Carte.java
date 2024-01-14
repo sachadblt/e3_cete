@@ -1,4 +1,4 @@
-package ext1et2;
+package ext_1_2_3_4;
 
 /**
  * La classe base.Carte représente une carte possèdant une figure répétée un certain nombre de fois avec une texture et une couleur.

@@ -1,4 +1,4 @@
-package ext1et2;
+package ext_1_2_3_4;
 
 public class Coordonnees {
 
@@ -85,8 +85,8 @@ public class Coordonnees {
 */
 
     private static boolean estDansAlphabet(String str) {
-        for (int i = 0; i< ext1et2.Alphabet.values().length; i++) {
-            if (ext1et2.Alphabet.values()[i].getAbreviation().equals(str)) {
+        for (int i = 0; i< ext_1_2_3_4.Alphabet.values().length; i++) {
+            if (ext_1_2_3_4.Alphabet.values()[i].getAbreviation().equals(str)) {
                 return true;
             }
         }

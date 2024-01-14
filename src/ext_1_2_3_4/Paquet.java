@@ -1,4 +1,4 @@
-package ext1et2;
+package ext_1_2_3_4;
 
 /**
  * La classe base.Paquet représente un paquet de cartes.

@@ -1,10 +1,13 @@
-package ext1et2;
+package ext_5;
+
+import java.util.Arrays;
+import java.util.concurrent.*;
 
 /**
  * etudiant.Tests unitaires à lancer pour vérifier que certains points de votre application fonctionnent comme attendu.
  */
 public class TestsEtu {
-    /*
+
     public static void main(String[]args) {
         runTest(TestsEtu::testComparaisonCartes, "testComparaisonCartes");
         runTest(TestsEtu::testPeutPiocher, "testPeutPiocher");
@@ -220,6 +223,4 @@ public class TestsEtu {
         c3 = new Carte(getCouleur(1), 3, getFigure(1), getTexture(1));
         verifE3C(c1,c2,c3, false);
     }
-
-     */
 }
