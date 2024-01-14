@@ -423,7 +423,7 @@ public class Jeu {
     public void jouerOrdinateur() {
         while (!partieEstTerminee()) {
             joueurTourOrdinateur();
-            Ut.pause(1000);
+            Ut.pause(500);
         }
         System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
     }
