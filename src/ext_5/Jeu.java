@@ -328,6 +328,7 @@ public class Jeu {
             temps = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
             this.tempsRestant=this.tempsChoisi-((int)temps-this.tempsStock);
             if (this.tempsRestant <= 0) {
+                this.scoreRecup = this.score;
                 this.plusDeTemps = true;
             }
             System.out.println("Remplacement de votre carte...");
@@ -474,7 +475,7 @@ public class Jeu {
                         } else if (reponse3==2) {
                             this.tempsChoisi=600;
                         } else if (reponse3==3) {
-                            this.tempsChoisi=300;
+                            this.tempsChoisi=10;
                         }
 
                     } else if (reponse2 == 2) {
