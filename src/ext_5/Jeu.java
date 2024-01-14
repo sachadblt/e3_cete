@@ -40,6 +40,8 @@ public class Jeu {
     private boolean plusDeTemps=false;
     private boolean rate=false;
     private int version;
+    private int tempsA;
+    private int tempsB;
 
 
     /**
@@ -287,6 +289,7 @@ public class Jeu {
         System.out.println("                ******" + "\u001B[0m");
         System.out.println("Cartes restantes : "+paquet.indice);
         this.tempsRestant=this.tempsChoisi-((int)temps-this.tempsStock);
+        this.tempsA=this.tempsRestant;
         System.out.println("Temps restant : "+this.tempsRestant+" sec");
         System.out.println(table);
         System.out.println("Que voulez vous faire ?\n(1) Chercher un E3C\n(2) Changer une carte");
@@ -347,7 +350,8 @@ public class Jeu {
         while (!partieEstTerminee() && !this.plusDeTemps && !rate) {
             jouerTourHumain();
             if(this.version==2){
-                this.tempsChoisi+=(this.tempsChoisi-this.tempsRestant);
+                this.tempsB=this.tempsRestant;
+                this.tempsChoisi+=(this.tempsA-this.tempsB);
             }
         }
         if(rate){
