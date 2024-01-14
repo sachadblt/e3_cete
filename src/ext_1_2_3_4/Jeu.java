@@ -44,7 +44,7 @@ public class Jeu {
 
     public Jeu() {
         do {
-            System.out.println("des ensembles de combien de carte voulez vous faire?(max 20) ");
+            System.out.println("Des ensembles de combien de carte voulez vous faire?(max 20) ");
             this.xc = Ut.saisirEntier();
         } while (this.xc < 1 || this.xc > 20);
         do {
