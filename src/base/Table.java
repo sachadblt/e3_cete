@@ -98,7 +98,7 @@ public class Table {
     public int faireSelectionneUneCarte() {
         Coordonnees coo;
         do {
-            System.out.println("selectioner une carte avec les coordonnes (int,int)");
+            System.out.println("Sélectionnez une carte avec les coordonnées (ligne, colonne) :");
             coo = new Coordonnees(Ut.saisirChaine());
         } while (!carteExiste(coo));
 

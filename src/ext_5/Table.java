@@ -99,7 +99,7 @@ public class Table {
     public int faireSelectionneUneCarte() {
         Coordonnees coo;
         do {
-            System.out.println("selectioner une carte avec les coordonnes (int,int)");
+            System.out.println("Sélectionnez une carte avec les coordonnées (ligne, colonne) :");
             coo = new Coordonnees(Ut.saisirChaine());
         } while (!carteExiste(coo));
 
@@ -137,6 +137,25 @@ public class Table {
         return lesCarte;
     }
 
+    public int SelectionnerUneSeuleCarte() {
+        int carte;
+        boolean carteValide;
+
+        do {
+            System.out.println("Sélectionnez une carte avec les coordonnées (ligne, colonne) :");
+            Coordonnees coo = new Coordonnees(Ut.saisirChaine());
+            carteValide = carteExiste(coo);
+            carte = (coo.getLigne() - 1) * this.largeur + (coo.getColonne() - 1) + 1;
+
+            if (!carteValide) {
+                System.out.println("Veuillez sélectionner une carte valide.");
+            }
+
+        } while (!carteValide);
+
+        return carte;
+    }
+
     /**
      * Action : Affiche les cartes de la table correspondantes aux numéros de cartes contenus dans selection
      * Exemple de format d'affichage : "Sélection : 2-O-H 3-O-H 2-C-H"
@@ -149,7 +168,6 @@ public class Table {
             carteSelect = carteSelect +" "+table[selection[i]-1].getCouleur().getAbreviation() +  table[selection[i]-1].getNbFigures() +"-"+table[selection[i]-1].getFigure().getAbreviation()+"-" +table[selection[i]-1].getTexture().getAbreviation() + " "+"\u001B[0m";
         }
         System.out.println(carteSelect);
-
     }
 
     public void ajoutCarte(Carte[] ajout){

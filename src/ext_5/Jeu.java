@@ -1,5 +1,7 @@
 package ext_5;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * La classe base.Jeu permet de faire des parties du jeu "E3Cète" soit avec un humain, soit avec un ordinateur.
  * <p>
@@ -29,8 +31,16 @@ package ext_5;
 public class Jeu {
 
     private int score;
+    private int scoreRecup;
     private Paquet paquet;
     private Table table;
+    private int tempsStock;
+    private int tempsChoisi;
+    private int tempsRestant=1;
+    private boolean plusDeTemps=false;
+    private boolean rate=false;
+    private int version;
+
 
     /**
      * Action :
@@ -57,6 +67,14 @@ public class Jeu {
         }
     }
 
+    public void piocherEtPlacerNouvelleCarte(int numeroDeCarte) {
+        if (numeroDeCarte >= 1 && numeroDeCarte <= table.getTaille()) {
+            table.ajoutPrecis(numeroDeCarte, paquet.piocher(1)[0]);
+        } else {
+            System.out.println("Le numéro de carte n'est pas valide.");
+        }
+    }
+
     /**
      * Action : Ré-initialise les données et variables du jeu afin de rejouer une nouvelle partie.
      */
@@ -65,6 +83,8 @@ public class Jeu {
         paquet.indice = Paquet.getNombreCartesAGenerer(Couleur.values(), 3, Figure.values(), Texture.values());
         paquet.melanger();
         this.score = 0;
+        this.plusDeTemps=false;
+        this.rate=false;
 
         this.table = new Table(3, 3);
         this.table.ajoutCarte(paquet.piocher(table.getTaille()));
@@ -171,20 +191,6 @@ public class Jeu {
      */
 
     public static boolean estUnE3C(Carte[] cartes) {
-        int compteE3C = 0;
-        /*
-        if ((cartes[0].getCouleur() == cartes[1].getCouleur() && cartes[1].getCouleur() == cartes[2].getCouleur()) || (cartes[0].getCouleur() != cartes[1].getCouleur() && cartes[1].getCouleur() != cartes[2].getCouleur() && cartes[0].getCouleur() != cartes[2].getCouleur())) {
-            compteE3C++;
-        }
-        if ((cartes[0].getTexture() == cartes[1].getTexture() && cartes[1].getTexture() == cartes[2].getTexture()) || (cartes[0].getTexture() != cartes[1].getTexture() && cartes[1].getTexture() != cartes[2].getTexture() && cartes[0].getTexture() != cartes[2].getTexture())) {
-            compteE3C++;
-        }
-        if ((cartes[0].getFigure() == cartes[1].getFigure() && cartes[1].getFigure() == cartes[2].getFigure()) || (cartes[0].getFigure() != cartes[1].getFigure() && cartes[1].getFigure() != cartes[2].getFigure() && cartes[0].getFigure() != cartes[2].getFigure())) {
-            compteE3C++;
-        }
-        if ((cartes[0].getNbFigures() == cartes[1].getNbFigures() && cartes[1].getNbFigures() == cartes[2].getNbFigures()) || (cartes[0].getNbFigures() != cartes[1].getNbFigures() && cartes[1].getNbFigures() != cartes[2].getNbFigures() && cartes[0].getNbFigures() != cartes[2].getNbFigures())) {
-            compteE3C++;
-        }*/
         if (nbFigureE3C(cartes) && couleurE3C(cartes) && textureE3C(cartes) && figureE3C(cartes)) {
             return true;
         }
@@ -275,26 +281,58 @@ public class Jeu {
      */
 
     public void jouerTourHumain() {
+        long temps = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
         System.out.println("\u001B[38;2;148;0;211m" + "                ******");
         System.out.println("Votre score :   * " + this.score + " *");
         System.out.println("                ******" + "\u001B[0m");
         System.out.println("Cartes restantes : "+paquet.indice);
+        this.tempsRestant=this.tempsChoisi-((int)temps-this.tempsStock);
+        System.out.println("Temps restant : "+this.tempsRestant+" sec");
         System.out.println(table);
-        int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
-        Carte[] cartesSelectionnees = new Carte[3];
-        for (int i = 0; i < 3; i++) {
-            cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+        System.out.println("Que voulez vous faire ?\n(1) Chercher un E3C\n(2) Changer une carte");
+        int reponse1;
+        do{
+            reponse1=Ut.saisirEntier();
+        }while(reponse1!=1&&reponse1!=2);
+        if (reponse1==1) {
+            int[] numeroCartesSelectionnees = table.selectionnerCartesJoueur(3);
+            temps = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
+            this.tempsRestant=this.tempsChoisi-((int)temps-this.tempsStock);
+            if (this.tempsRestant <= 0) {
+                this.scoreRecup = this.score;
+                this.plusDeTemps = true;
+            }
+            Carte[] cartesSelectionnees = new Carte[3];
+            for (int i = 0; i < 3; i++) {
+                cartesSelectionnees[i] = this.table.getCarte(numeroCartesSelectionnees[i]);
+            }
+            table.afficherSelection(numeroCartesSelectionnees);
+            if (estUnE3C(cartesSelectionnees)) {
+                this.score += 3;
+                System.out.println("\u001B[32m" + "Bravo ! Vous gagnez 3 points !" + "\u001B[0m");
+                System.out.println("Remplacement des cartes...");
+                piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
+            } else {
+                if (this.version==1){
+                    this.score -= 3;
+                    System.out.println("\u001B[31m" + "Oh non... vous perdez 3 points..." + "\u001B[0m");
+                }
+                else{
+                    this.scoreRecup = this.score;
+                    this.rate=true;
+                }
+            }
         }
-        table.afficherSelection(numeroCartesSelectionnees);
-        if (estUnE3C(cartesSelectionnees)) {
-            this.score += 3;
-            System.out.println("\u001B[32m" + "Bravo ! Vous gagne 3 points !" + "\u001B[0m");
-        } else {
-            this.score -= 1;
-            System.out.println("\u001B[31m" + "Oh non... vous perdez 1 point..." + "\u001B[0m");
+        else{
+            int numCarte = table.SelectionnerUneSeuleCarte();
+            temps = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
+            this.tempsRestant=this.tempsChoisi-((int)temps-this.tempsStock);
+            if (this.tempsRestant <= 0) {
+                this.plusDeTemps = true;
+            }
+            System.out.println("Remplacement de votre carte...");
+            piocherEtPlacerNouvelleCarte(numCarte);
         }
-        System.out.println("Remplacement des cartes...");
-        piocherEtPlacerNouvellesCartes(numeroCartesSelectionnees);
     }
 
     /**
@@ -303,10 +341,26 @@ public class Jeu {
      */
 
     public void jouerHumain() {
-        while (!partieEstTerminee()) {
+        long temps = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
+        this.tempsStock = (int) temps;
+        while (!partieEstTerminee() && !this.plusDeTemps && !rate) {
             jouerTourHumain();
+            if(this.version==2){
+                this.tempsChoisi+=(this.tempsChoisi-this.tempsRestant);
+            }
         }
-        System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
+        if(rate){
+            System.out.println("Selection incorrecte, ce n'est pas un E3C !!!");
+            System.out.println("Partie finie avec un score de " + this.scoreRecup + "   👍👍👍");
+        }
+        else if(plusDeTemps){
+            System.out.println("Le temps de reflexion a été dépassé de "+(this.tempsRestant*-1)+" sec !!!");
+            System.out.println("Plus de temps !!! Partie finie avec un score de " + this.scoreRecup + "   👍👍👍");
+        }
+        else {
+            System.out.println("Il restait "+this.tempsRestant+" sec avant que la partie s'arrête");
+            System.out.println("Partie finie avec un score de " + this.score + "   👍👍👍");
+        }
     }
 
     /**
@@ -382,6 +436,7 @@ public class Jeu {
      */
 
     public void jouer() {
+        long temps = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
         int reponse1;
         do {
             System.out.println("Nouvelle partie, que voulez-vous faire ?");
@@ -394,8 +449,95 @@ public class Jeu {
             } while (reponse1 != 1 && reponse1 != 2 && reponse1 != 3 && reponse1 != 4);
             if (reponse1 == 1) {
                 System.out.println("Vous avez sélectionné l'option (1) : Jouer");
+                int reponse2;
+                do {
+                    System.out.println("Choisissez la version que vous voulez :");
+                    System.out.println("\033[38;5;9m" + "(1)" + "\u001B[0m" + " ***** Version 1");
+                    System.out.println("\033[38;5;9m" + "(2)" + "\u001B[0m" + " ***** Règles pour la version 1");
+                    System.out.println("\033[38;5;9m" + "(3)" + "\u001B[0m" + " ***** Version 2");
+                    System.out.println("\033[38;5;9m" + "(4)" + "\u001B[0m" + " ***** Règles pour la version 2");
+                    do {
+                        reponse2 = Ut.saisirEntier();
+                    } while (reponse2 != 1 && reponse2 != 2 && reponse2 != 3 && reponse2 != 4);
+                    if (reponse2 == 1) {
+                        this.version=1;
+                        int reponse3;
+                        System.out.println("Choisissez votre niveau de difficulté :");
+                        System.out.println("\033[38;5;208m" + "(1)" + "\u001B[0m" + " ***** Facile : 15 minutes");
+                        System.out.println("\033[38;5;208m" + "(2)" + "\u001B[0m" + " ***** Moyen : 10 minutes");
+                        System.out.println("\033[38;5;208m" + "(3)" + "\u001B[0m" + " ***** Difficile : 5 minutes");
+                        do{
+                            reponse3=Ut.saisirEntier();
+                        }while(reponse3 != 1 && reponse3 != 2 && reponse3 != 3);
+                        if(reponse3==1){
+                            this.tempsChoisi=900;
+                        } else if (reponse3==2) {
+                            this.tempsChoisi=600;
+                        } else if (reponse3==3) {
+                            this.tempsChoisi=300;
+                        }
+
+                    } else if (reponse2 == 2) {
+                        System.out.println("Bienvenue dans le mode de jeu n°1 ! Préparez-vous à relever le défi en suivant ces règles passionnantes :\n" +
+                                "\n" +
+                                "    Choisissez votre niveau de difficulté en associant une durée de partie :\n" +
+                                "        Facile : 15 minutes\n" +
+                                "        Moyen : 10 minutes\n" +
+                                "        Difficile : 5 minutes\n" +
+                                "\n" +
+                                "    Votre mission : trouver autant d'E3C que possible dans le temps imparti.\n" +
+                                "\n" +
+                                "    Les règles spéciales et interactions avec le joueur sont les suivantes :\n" +
+                                "        • À chaque tour, vous pouvez choisir entre sélectionner un E3C ou remplacer une carte de votre choix.\n" +
+                                "        • Aucune pénalité n'est infligée si vous remplacez une carte, mais elle est retirée du paquet.\n" +
+                                "        • Vous gagnez toujours 3 points en trouvant un E3C, et les trois cartes correspondantes sont retirées et remplacées.\n" +
+                                "        • En cas d'erreur en indiquant un E3C, vous perdez 3 points, mais les cartes restent en place, et le tour se termine.\n" +
+                                "        • Si le temps imparti est dépassé à la fin d'un tour, la dernière action n'est pas prise en compte, mais votre score reste inchangé, et la partie se termine.\n" +
+                                "        • Vous pouvez également mettre fin à la partie en vidant le paquet avant l'écoulement du temps.\n" +
+                                "\n" +
+                                "Prêt à vous lancer dans cette aventure excitante de la version 1 ? Que le meilleur joueur gagne !");
+                    } else if (reponse2 == 3) {
+                        this.version=2;
+                        int reponse3;
+                        System.out.println("Choisissez votre niveau de difficulté :");
+                        System.out.println("\033[38;5;208m" + "(1)" + "\u001B[0m" + " ***** Facile : 30 secondes");
+                        System.out.println("\033[38;5;208m" + "(2)" + "\u001B[0m" + " ***** Moyen : 20 secondes");
+                        System.out.println("\033[38;5;208m" + "(3)" + "\u001B[0m" + " ***** Difficile : 10 secondes");
+                        do{
+                            reponse3=Ut.saisirEntier();
+                        }while(reponse3 != 1 && reponse3 != 2 && reponse3 != 3);
+                        if(reponse3==1){
+                            this.tempsChoisi=30;
+                        } else if (reponse3==2) {
+                            this.tempsChoisi=20;
+                        } else if (reponse3==3) {
+                            this.tempsChoisi=10;
+                        }
+
+                    } else if (reponse2 == 4) {
+                        System.out.println("Bienvenue dans le mode de jeu n°2 ! Préparez-vous à une expérience palpitante en suivant ces règles dynamiques :\n" +
+                                "\n" +
+                                "    Choisissez votre niveau de difficulté en associant une durée de tour en secondes :\n" +
+                                "        Facile : 30 secondes\n" +
+                                "        Moyen : 20 secondes\n" +
+                                "        Difficile : 10 secondes\n" +
+                                "\n" +
+                                "    Votre mission : trouvez autant d'E3C que possible avant que le temps ne s'épuise à chaque tour.\n" +
+                                "\n" +
+                                "    Les règles spéciales et interactions avec le joueur sont les suivantes :\n" +
+                                "        • À chaque tour, choisissez entre sélectionner un E3C ou remplacer une carte de votre choix.\n" +
+                                "        • Aucune pénalité n'est infligée si vous remplacez une carte, mais elle est retirée du paquet.\n" +
+                                "        • Vous gagnez toujours 3 points en trouvant un E3C, et les trois cartes correspondantes sont retirées et remplacées.\n" +
+                                "        • Si vous faites une erreur en indiquant un E3C, la partie se termine immédiatement.\n" +
+                                "        • Si le temps imparti pour le tour est dépassé, la dernière action n'est pas prise en compte, votre score reste inchangé, et la partie se termine.\n" +
+                                "        • Vous pouvez également mettre fin à la partie en vidant le paquet avant le temps imparti.\n" +
+                                "        • Au début de chaque tour, vous disposez à nouveau de x secondes pour terminer votre tour.\n" +
+                                "\n" +
+                                "Prêt à défier le temps dans la version 2 ? Que la vitesse et la précision soient avec vous !");
+                    }
+                }while(reponse2!=1&&reponse2!=3);
                 System.out.println("Préparez vous au lancement de la partie...");
-                Ut.pause(1000);
+                //Ut.pause(1000);
                 jouerHumain();
                 resetJeu();
             } else if (reponse1 == 2) {

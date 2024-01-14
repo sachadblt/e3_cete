@@ -74,35 +74,4 @@ public class Coordonnees {
 
         return estNombre;
     }
-
-/*
-pour l ext 3.2
-    private static boolean estDansAlphabet(String str) {
-        for (int i=0;i<ext2.Alphabet.values().length;i++) {
-            if (ext2.Alphabet.values()[i].getAbreviation().equals(str)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-
-    public static boolean formatEstValidelettreInt(String input) {
-        boolean estNombre = true;
-        String[] splited = input.split(",");
-        //splitted est un tableau de String qui contient les sous chaines de caracteres contenues dans input et séparées par ','
-        if (splited.length != 2) {
-            System.out.println("Format non valide, saisissez une nouvelle carte");
-            return false;
-        }
-
-        if (!base.Ut.estNombre(splited[1]) || !estDansAlphabet(splited[0])) {
-            return false;
-        }
-
-
-        return estNombre;
-    }
-
-*/
 }
